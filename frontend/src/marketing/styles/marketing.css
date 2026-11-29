@@ -1813,3 +1813,163 @@
     font-size: 18px;
   }
 }
+
+/* Réussir Trust co-branding and scroll-based entrance motion. */
+.landing-site .nav-brand {
+  gap: 12px;
+}
+
+.landing-site .nav-brand-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.landing-site .nav-brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 1;
+}
+
+.landing-site .nav-brand-title {
+  font-family: var(--font-gamuth-display);
+  font-size: 25px;
+}
+
+.landing-site .nav-brand-copy small {
+  margin-top: 4px;
+  color: var(--color-muted-plum);
+  font-family: var(--font-brett);
+  font-size: 8px;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.landing-site .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 620px;
+}
+
+.landing-site .footer-trust-logo-wrap {
+  display: grid;
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f7eddf;
+  padding: 4px;
+}
+
+.landing-site .footer-trust-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.landing-site .ngo-hero__art {
+  display: grid;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  background: #f7eddf;
+  padding: 10px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+}
+
+.landing-site .ngo-hero__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.landing-site .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 680ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.landing-site .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.landing-site .product-hero__copy,
+.landing-site .hero-visual {
+  animation: landing-hero-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-site .hero-visual {
+  animation-delay: 120ms;
+}
+
+@keyframes landing-hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 700px) {
+  .landing-site .footer-brand {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .landing-site .footer-trust-logo-wrap {
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+  }
+
+  .landing-site .nav-brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .landing-site .nav-brand-title {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-site {
+    scroll-behavior: auto;
+  }
+
+  .landing-site .scroll-reveal,
+  .landing-site .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .landing-site .product-hero__copy,
+  .landing-site .hero-visual {
+    animation: none;
+  }
+}
