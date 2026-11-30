@@ -79,23 +79,23 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
   return (
     <aside
       className={mobile
-        ? 'flex h-full w-[min(290px,86vw)] flex-col border-r border-ink/15 bg-warm-parchment'
-        : 'workspace-sidebar hidden h-screen w-[76px] shrink-0 flex-col border-r border-ink/15 bg-warm-parchment md:sticky md:top-0 md:flex xl:w-[280px]'}
+        ? 'flex h-full w-[min(290px,86vw)] flex-col bg-gradient-to-b from-maroon via-[#62151e] to-[#4a1017] text-white'
+        : 'workspace-sidebar hidden h-screen w-[76px] shrink-0 flex-col bg-gradient-to-b from-maroon via-[#62151e] to-[#4a1017] text-white md:sticky md:top-0 md:flex xl:w-[280px]'}
       aria-label="Main navigation"
     >
-      <div className={`flex h-[72px] shrink-0 items-center border-b border-ink/15 ${mobile ? 'justify-between px-5' : 'justify-center xl:justify-start xl:px-5'}`}>
+      <div className={`flex h-[72px] shrink-0 items-center border-b border-white/15 bg-black/10 ${mobile ? 'justify-between px-5' : 'justify-center xl:justify-start xl:px-5'}`}>
         {mobile ? (
           <>
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink text-[17px] font-semibold tracking-tight text-ink">S</span>
-              <span className="min-w-0"><span className="block font-display text-xl leading-none tracking-tight text-ink">Siddhi</span><span className="mt-1 block text-[10px] uppercase tracking-[0.16em] text-graphite">IEP workspace</span></span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent-soft bg-accent-soft text-[17px] font-bold tracking-tight text-maroon shadow-xs">S</span>
+              <span className="min-w-0"><span className="block font-display text-xl leading-none tracking-tight text-white">Siddhi</span><span className="mt-1 block text-[10px] uppercase tracking-[0.16em] text-accent-soft">IEP workspace</span></span>
             </div>
-            <button onClick={onClose} className="rounded-full border border-ink/20 p-2 text-graphite hover:bg-soft-linen" aria-label="Close navigation"><X size={18} /></button>
+            <button onClick={onClose} className="rounded-full border border-white/25 p-2 text-white transition-colors hover:bg-white/15" aria-label="Close navigation"><X size={18} /></button>
           </>
         ) : (
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink text-[17px] font-semibold tracking-tight text-ink" aria-label="Siddhi">S</span>
-            <span className="hidden min-w-0 xl:block"><span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-graphite">Siddhi</span><span className="block text-sm font-medium text-ink">Workspace</span></span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent-soft bg-accent-soft text-[17px] font-bold tracking-tight text-maroon shadow-xs" aria-label="Siddhi">S</span>
+            <span className="hidden min-w-0 xl:block"><span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Siddhi</span><span className="block text-sm font-medium text-accent-soft">Workspace</span></span>
           </div>
         )}
       </div>
@@ -109,16 +109,16 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
             title={item.label}
             aria-label={item.label}
             className={({ isActive }) => mobile
-              ? `flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-5 py-3 text-sm transition-colors ${isActive ? 'bg-ink text-white' : 'text-graphite hover:bg-soft-linen'}`
-              : `group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors xl:h-11 xl:w-full xl:min-w-0 xl:justify-start xl:gap-3 xl:px-5 ${isActive ? 'border-ink bg-ink text-white' : 'border-transparent text-graphite hover:border-pale-stone hover:bg-gallery-white'}`}
+              ? `flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-5 py-3 text-sm font-medium transition-all duration-150 ${isActive ? 'bg-accent-soft text-maroon font-semibold shadow-sm' : 'text-white/85 hover:bg-white/15 hover:text-white'}`
+              : `group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-all duration-150 xl:h-11 xl:w-full xl:min-w-0 xl:justify-start xl:gap-3 xl:px-5 ${isActive ? 'border-accent-soft bg-accent-soft text-maroon font-semibold shadow-sm' : 'border-transparent text-white/85 hover:border-white/20 hover:bg-white/15 hover:text-white'}`}
           >
             <span className="flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5">{item.icon}</span>
             <span className={mobile ? 'block min-w-0 flex-1 whitespace-nowrap' : 'hidden min-w-0 flex-1 whitespace-nowrap xl:block'}>{item.label}</span>
-            {!mobile && <span className="pointer-events-none absolute left-[calc(100%+12px)] z-30 hidden whitespace-nowrap rounded-lg border border-ink/15 bg-gallery-white px-3 py-1.5 text-xs text-ink group-hover:block xl:hidden">{item.label}</span>}
+            {!mobile && <span className="pointer-events-none absolute left-[calc(100%+12px)] z-30 hidden whitespace-nowrap rounded-lg border border-mist-gray bg-white px-3 py-1.5 text-xs font-semibold text-maroon shadow-md group-hover:block xl:hidden">{item.label}</span>}
           </NavLink>
         ))}
       </nav>
-      <div className={mobile ? 'border-t border-ink/15 px-4 py-5 text-xs text-graphite' : 'border-t border-ink/15 py-4 text-center text-[10px] tracking-[0.18em] text-graphite xl:text-left xl:px-6'}>
+      <div className={mobile ? 'border-t border-white/15 bg-black/10 px-4 py-5 text-xs font-medium text-accent-soft' : 'border-t border-white/15 bg-black/10 py-4 text-center text-[10px] font-medium tracking-[0.18em] text-accent-soft xl:text-left xl:px-6'}>
         {mobile ? 'SIDDHI · IEP WORKSPACE' : <><span className="xl:hidden">IEP</span><span className="hidden xl:inline">INDIVIDUALIZED EDUCATION</span></>}
       </div>
     </aside>

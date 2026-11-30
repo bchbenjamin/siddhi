@@ -20,15 +20,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink-black text-white hover:bg-graphite border-transparent rounded-[1000px]',
+    'bg-maroon text-white hover:bg-maroon-dark active:scale-[0.98] border-transparent rounded-[1000px] shadow-xs',
   secondary:
-    'bg-pale-sage text-ink-black hover:bg-opacity-80 border border-stone-border rounded-[100px]',
+    'bg-accent-soft text-deep-blue hover:bg-sky-blue/20 active:scale-[0.98] border border-sky-blue/30 rounded-[100px]',
   outline:
-    'bg-transparent text-ink-black border border-ink-black hover:bg-pale-sage rounded-[100px]',
+    'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-[100px]',
   ghost:
-    'bg-transparent text-ink-black hover:underline border-transparent rounded-[100px]',
+    'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-[100px]',
   danger:
-    'bg-burgundy text-white hover:bg-opacity-90 border-transparent rounded-[1000px]',
+    'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-[1000px]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -73,7 +73,7 @@ interface CardProps {
 
 export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={`bg-white border border-stone-border rounded-lg p-6 ${className}`}>
+    <Tag className={`bg-white border border-mist-gray rounded-lg p-6 shadow-[0_1px_3px_rgba(26,26,31,0.04)] transition-colors duration-200 ${className}`}>
       {children}
     </Tag>
   );
@@ -81,29 +81,29 @@ export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
 
 // --- StatusBadge ---
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-pale-sage text-ink-black',
-  approved: 'bg-pale-sage text-ink-black',
-  draft: 'bg-bone text-slate-gray',
-  in_review: 'bg-lavender-mist text-deep-violet',
-  archived: 'bg-bone text-muted-text',
-  not_started: 'bg-bone text-slate-gray',
-  in_progress: 'bg-lavender-mist text-deep-violet',
-  achieved: 'bg-pale-sage text-ink-black',
-  not_achieved: 'bg-dusty-rose text-ink-black',
-  on_hold: 'bg-bone text-muted-text',
-  scheduled: 'bg-lavender-mist text-deep-violet',
-  revision_required: 'bg-dusty-rose text-ink-black',
-  pending: 'bg-lavender-mist text-deep-violet',
-  rejected: 'bg-dusty-rose text-ink-black',
-  acknowledged: 'bg-pale-sage text-ink-black',
-  present: 'bg-pale-sage text-ink-black',
-  absent: 'bg-dusty-rose text-ink-black',
-  leave: 'bg-lavender-mist text-deep-violet',
-  other: 'bg-bone text-slate-gray',
+  active: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
+  approved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
+  draft: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
+  in_review: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
+  archived: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
+  not_started: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
+  in_progress: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
+  achieved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
+  not_achieved: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
+  on_hold: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
+  scheduled: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
+  revision_required: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
+  pending: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
+  rejected: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
+  acknowledged: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
+  present: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
+  absent: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
+  leave: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
+  other: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] || 'bg-bone text-slate-gray';
+  const color = STATUS_COLORS[status] || 'bg-[#f1f3f7] text-muted-text border border-mist-gray';
   const label = status.replace(/_/g, ' ');
   return (
     <span
@@ -197,14 +197,14 @@ interface DataTableProps<T> {
 
 export function DataTable<T>({ columns, data, keyExtractor, onRowClick }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-bone">
+    <div className="overflow-x-auto rounded-lg border border-mist-gray bg-white shadow-[0_1px_3px_rgba(26,26,31,0.04)]">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-bone bg-bone/50">
+          <tr className="border-b border-maroon/20 bg-maroon">
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-4 py-3 text-left text-xs font-medium text-slate-gray uppercase tracking-wide ${col.className || ''}`}
+                className={`px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wide ${col.className || ''}`}
               >
                 {col.header}
               </th>
@@ -215,7 +215,7 @@ export function DataTable<T>({ columns, data, keyExtractor, onRowClick }: DataTa
           {data.map((row) => (
             <tr
               key={keyExtractor(row)}
-              className={`border-b border-bone last:border-0 hover:bg-bone/30 ${onRowClick ? 'cursor-pointer' : ''}`}
+              className={`border-b border-mist-gray/70 last:border-0 even:bg-zebra-blue hover:bg-accent-soft/75 transition-colors duration-150 ${onRowClick ? 'cursor-pointer' : ''}`}
               onClick={() => onRowClick?.(row)}
             >
               {columns.map((col) => (
@@ -272,28 +272,28 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-[2px] animate-backdrop-in"
       onClick={(e) => e.target === e.currentTarget && close()}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className={`bg-white rounded-lg border border-stone-border w-full ${maxWidth} max-h-[90vh] flex flex-col`}>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-bone">
-          <h2 id="modal-title" className="text-lg font-medium text-ink-black">
+      <div className={`bg-white rounded-lg border border-mist-gray shadow-xl w-full ${maxWidth} max-h-[90vh] flex flex-col animate-modal-in overflow-hidden`}>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-mist-gray bg-zebra-blue/60">
+          <h2 id="modal-title" className="text-lg font-medium text-maroon">
             {title}
           </h2>
           <button
             onClick={close}
             aria-label="Close dialog"
-            className="text-slate-gray hover:text-ink-black transition-colors"
+            className="text-slate-gray hover:text-maroon transition-colors"
           >
             ×
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-2 px-6 py-4 border-t border-bone">{footer}</div>
+          <div className="flex justify-end gap-2 px-6 py-4 border-t border-mist-gray bg-zebra-blue/40">{footer}</div>
         )}
       </div>
     </div>
@@ -427,7 +427,7 @@ export function Avatar({
 
   return (
     <div
-      className={`${cls} rounded-full bg-lavender-mist flex items-center justify-center font-medium text-deep-violet border-2 border-white flex-shrink-0`}
+      className={`${cls} rounded-full bg-accent-soft flex items-center justify-center font-semibold text-maroon border-2 border-maroon/15 flex-shrink-0`}
       aria-label={name}
     >
       {ini}

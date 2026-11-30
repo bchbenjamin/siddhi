@@ -34,7 +34,7 @@ const TERM_LABELS: Record<string, string> = {
   final: 'Final',
 };
 
-const CHART_COLORS = ['#808080', '#bbb2ce', '#d3e5e9', '#65451d', '#453b60'];
+const CHART_COLORS = ['#701923', '#4d99d9', '#c43f30', '#2e5c9e', '#d99933'];
 
 function GoalProgressCard({
   summary,
@@ -94,12 +94,12 @@ function GoalProgressCard({
         <div aria-label="Progress chart" role="img">
           <ResponsiveContainer width="100%" height={80}>
             <BarChart data={chartData} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e6e1" />
-              <XAxis dataKey="term" tick={{ fontSize: 10, fill: '#808080' }} axisLine={false} tickLine={false} />
-              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 10, fill: '#808080' }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#dbdee6" />
+              <XAxis dataKey="term" tick={{ fontSize: 10, fill: '#6b7080' }} axisLine={false} tickLine={false} />
+              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 10, fill: '#6b7080' }} axisLine={false} tickLine={false} />
               <Tooltip
                 formatter={(v: number) => [RATING_LABELS[v] || v, 'Rating']}
-                contentStyle={{ fontSize: 11, border: '1px solid #e5e6e1', borderRadius: 6 }}
+                contentStyle={{ fontSize: 11, border: '1px solid #dbdee6', borderRadius: 6 }}
               />
               <Bar dataKey="rating" radius={[4, 4, 0, 0]}>
                 {chartData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}

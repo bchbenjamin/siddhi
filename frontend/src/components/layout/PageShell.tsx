@@ -145,7 +145,7 @@ export function PageShell({ children }: PageShellProps) {
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="workspace-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-ink/15 bg-warm-parchment/95 px-4 backdrop-blur-sm sm:px-7 lg:px-9">
+        <header className="workspace-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b-2 border-maroon/15 bg-gradient-to-r from-white via-[#f2f7fd] to-maroon-soft/60 px-4 backdrop-blur-md sm:px-7 lg:px-9">
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => {
@@ -153,21 +153,21 @@ export function PageShell({ children }: PageShellProps) {
                 if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) window.history.back();
                 else navigateTo(fallback, { direction: 'back' });
               }}
-              className="hidden rounded-full border border-ink/20 p-2 text-ink transition-colors hover:bg-gallery-white md:inline-flex"
+              className="hidden rounded-full border border-mist-gray p-2 text-ink transition-all duration-150 hover:border-maroon/40 hover:bg-accent-soft hover:text-maroon md:inline-flex"
               aria-label="Go back"
               title="Go back"
             ><ArrowLeft size={17} /></button>
-            <button onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-main-navigation" className="rounded-full border border-ink/20 p-2 text-ink hover:bg-gallery-white md:hidden" aria-label="Open navigation"><Menu size={18} /></button>
+            <button onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-main-navigation" className="rounded-full border border-mist-gray p-2 text-ink transition-colors hover:border-maroon/40 hover:bg-accent-soft hover:text-maroon md:hidden" aria-label="Open navigation"><Menu size={18} /></button>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-graphite">Siddhi workspace</p>
+              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-maroon">Siddhi workspace</p>
               <p className="truncate text-sm font-medium text-ink">{pageTitle}</p>
             </div>
           </div>
           {user && (
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-              {installPrompt && <button onClick={async () => { const prompt = installPrompt; setInstallPrompt(null); await prompt.prompt(); const choice = await prompt.userChoice; if (choice.outcome !== 'accepted') setInstallPrompt(prompt); }} className="hidden items-center gap-2 rounded-full border border-ink/20 bg-gallery-white px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-soft-linen sm:flex" title="Install Siddhi as an app"><Download size={14} /> Install app</button>}
+              {installPrompt && <button onClick={async () => { const prompt = installPrompt; setInstallPrompt(null); await prompt.prompt(); const choice = await prompt.userChoice; if (choice.outcome !== 'accepted') setInstallPrompt(prompt); }} className="hidden items-center gap-2 rounded-full border border-sky-blue/40 bg-accent-soft px-3 py-2 text-xs font-medium text-deep-blue transition-colors hover:bg-sky-blue/20 sm:flex" title="Install Siddhi as an app"><Download size={14} /> Install app</button>}
               {user.roles.length > 1 && (
-                <label className="hidden items-center gap-2 rounded-full border border-ink/20 bg-gallery-white px-3 py-2 text-xs text-graphite sm:flex">
+                <label className="hidden items-center gap-2 rounded-full border border-mist-gray bg-zebra-blue px-3 py-2 text-xs text-graphite sm:flex">
                   <span className="hidden md:inline">Workspace</span>
                   <select
                     aria-label="Switch workspace role"
@@ -178,21 +178,21 @@ export function PageShell({ children }: PageShellProps) {
                       login(selected);
                       navigateTo(selected.landing_route, { replace: true, transition: false });
                     }}
-                    className="max-w-[150px] appearance-none bg-transparent pr-4 text-xs font-medium capitalize text-ink outline-none"
+                    className="max-w-[150px] appearance-none bg-transparent pr-4 text-xs font-medium capitalize text-maroon outline-none"
                   >
                     {user.roles.map((role) => <option key={role} value={role}>{role.replace(/_/g, ' ')}</option>)}
                   </select>
-                  <ChevronDown size={13} />
+                  <ChevronDown size={13} className="text-maroon" />
                 </label>
               )}
-              <button onClick={() => navigateTo('/profile', { direction: 'forward' })} className="flex items-center gap-2 rounded-full p-1.5 pr-2 text-left transition-colors hover:bg-gallery-white" aria-label="Open my profile">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 bg-soft-linen text-xs font-medium text-ink">{initials(user.full_name)}</span>
+              <button onClick={() => navigateTo('/profile', { direction: 'forward' })} className="flex items-center gap-2 rounded-full p-1.5 pr-2 text-left transition-colors hover:bg-accent-soft" aria-label="Open my profile">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-maroon/20 bg-maroon-soft text-xs font-semibold text-maroon">{initials(user.full_name)}</span>
                 <span className="hidden max-w-[155px] sm:block">
                   <span className="block truncate text-xs font-medium text-ink">{user.full_name}</span>
-                  <span className="block truncate text-[11px] capitalize text-graphite">{user.active_role.replace(/_/g, ' ')}</span>
+                  <span className="block truncate text-[11px] capitalize text-deep-blue">{user.active_role.replace(/_/g, ' ')}</span>
                 </span>
               </button>
-              <button onClick={() => logout()} title="Sign out" aria-label="Sign out" className="rounded-full border border-ink/20 p-2 text-graphite transition-colors hover:bg-gallery-white hover:text-ink"><LogOut size={17} /></button>
+              <button onClick={() => logout()} title="Sign out" aria-label="Sign out" className="rounded-full border border-mist-gray p-2 text-graphite transition-colors hover:border-bad/40 hover:bg-dusty-rose hover:text-bad"><LogOut size={17} /></button>
             </div>
           )}
         </header>

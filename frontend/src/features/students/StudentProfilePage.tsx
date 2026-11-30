@@ -15,22 +15,24 @@ function StudentNavLink({
   to,
   icon,
   label,
+  tone = 'bg-maroon-soft text-maroon',
 }: {
   to: string;
   icon: React.ReactNode;
   label: string;
+  tone?: string;
 }) {
   return (
     <Link
       to={to}
-      className="flex items-center justify-between gap-2 p-3 rounded-lg border border-bone
-        hover:border-burnt-amber/40 hover:bg-bone/20 transition-colors"
+      className="flex items-center justify-between gap-2 p-3 rounded-lg border border-mist-gray bg-white
+        card-interactive hover:bg-accent-soft/50"
     >
-      <div className="flex items-center gap-2">
-        <span className="text-burnt-amber" aria-hidden="true">{icon}</span>
-        <span className="text-sm text-ink-black">{label}</span>
+      <div className="flex items-center gap-2.5">
+        <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tone}`} aria-hidden="true">{icon}</span>
+        <span className="text-sm font-medium text-ink-black">{label}</span>
       </div>
-      <ChevronRight size={14} className="text-muted-text" aria-hidden="true" />
+      <ChevronRight size={14} className="text-deep-blue" aria-hidden="true" />
     </Link>
   );
 }
@@ -83,30 +85,30 @@ export default function StudentProfilePage() {
 
   return (
     <>
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="flex items-start gap-4 mb-6">
+      <div className="max-w-4xl mx-auto animate-fade-up">
+        {/* Header Banner */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6 rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue p-6 text-white shadow-md">
           <Avatar name={student.full_name} imageUrl={student.profile_image_path} size="lg" />
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h1 className="text-2xl font-medium text-ink-black tracking-tight">{student.full_name}</h1>
-                <p className="text-sm text-slate-gray mt-0.5">
+                <h1 className="text-2xl font-semibold text-white tracking-tight">{student.full_name}</h1>
+                <p className="text-sm text-accent-soft mt-0.5">
                   {student.grade_class} · {ageFromDob(student.date_of_birth)} years old
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <Button variant="outline" size="sm" loading={exportingPdf} onClick={handleExportPdf}>
+                <Button variant="secondary" size="sm" loading={exportingPdf} onClick={handleExportPdf} className="bg-white text-maroon hover:bg-accent-soft border-transparent">
                   <Download size={14} /> Export PDF
                 </Button>
                 {canEdit && (
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)}>
+                  <Button variant="outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)} className="border-white/50 text-white bg-white/10 hover:bg-white/20 hover:border-white">
                     Edit Profile
                   </Button>
                 )}
               </div>
             </div>
-            {pdfError && <p role="alert" className="mt-2 text-sm text-red-700">{pdfError}</p>}
+            {pdfError && <p role="alert" className="mt-2 text-sm text-amber-200">{pdfError}</p>}
           </div>
         </div>
 
@@ -209,15 +211,15 @@ export default function StudentProfilePage() {
             <Card>
               <h2 className="text-sm font-medium text-slate-gray uppercase tracking-wide mb-3">IEP Sections</h2>
               <div className="space-y-2">
-                <StudentNavLink to={`/students/${student.id}/plop`} icon={<FileText size={16} />} label="PLOP" />
-                <StudentNavLink to={`/students/${student.id}/iep`} icon={<BookOpen size={16} />} label="IEP Goals" />
-                <StudentNavLink to={`/students/${student.id}/progress`} icon={<TrendingUp size={16} />} label="Progress" />
-                <StudentNavLink to={`/students/${student.id}/therapy`} icon={<Heart size={16} />} label="Therapy" />
-                <StudentNavLink to={`/students/${student.id}/accommodations`} icon={<Settings2 size={16} />} label="Accommodations" />
-                <StudentNavLink to={`/students/${student.id}/communications`} icon={<MessageSquare size={16} />} label="Communications" />
-                <StudentNavLink to={`/students/${student.id}/assessments`} icon={<FileText size={16} />} label="Assessments" />
-                <StudentNavLink to={`/students/${student.id}/attendance`} icon={<Calendar size={16} />} label="Attendance" />
-                <StudentNavLink to={`/students/${student.id}/reviews`} icon={<ClipboardCheck size={16} />} label="IEP Reviews" />
+                <StudentNavLink to={`/students/${student.id}/plop`} icon={<FileText size={16} />} label="PLOP" tone="bg-maroon text-white" />
+                <StudentNavLink to={`/students/${student.id}/iep`} icon={<BookOpen size={16} />} label="IEP Goals" tone="bg-deep-blue text-white" />
+                <StudentNavLink to={`/students/${student.id}/progress`} icon={<TrendingUp size={16} />} label="Progress" tone="bg-sky-blue text-white" />
+                <StudentNavLink to={`/students/${student.id}/therapy`} icon={<Heart size={16} />} label="Therapy" tone="bg-teal text-white" />
+                <StudentNavLink to={`/students/${student.id}/accommodations`} icon={<Settings2 size={16} />} label="Accommodations" tone="bg-gold text-white" />
+                <StudentNavLink to={`/students/${student.id}/communications`} icon={<MessageSquare size={16} />} label="Communications" tone="bg-purple text-white" />
+                <StudentNavLink to={`/students/${student.id}/assessments`} icon={<FileText size={16} />} label="Assessments" tone="bg-brand-coral text-white" />
+                <StudentNavLink to={`/students/${student.id}/attendance`} icon={<Calendar size={16} />} label="Attendance" tone="bg-good text-white" />
+                <StudentNavLink to={`/students/${student.id}/reviews`} icon={<ClipboardCheck size={16} />} label="IEP Reviews" tone="bg-info text-white" />
               </div>
             </Card>
 
