@@ -146,8 +146,15 @@ export default function HomePage() {
               <Button href={SIDDHI_PLATFORM_URL} variant="primary">
                 Sign in to Siddhi
               </Button>
-              <span className="product-hero__supporting">
-                Created with Réussir Trust
+              <span className="product-hero__supporting product-hero__collaboration">
+                In collaboration with{" "}
+                <a href="https://atria.edu.in/about-us/" target="_blank" rel="noopener noreferrer">
+                  Atria Institute of Technology
+                </a>
+                <span aria-hidden="true"> × </span>
+                <a href="https://reussirtrust.com/" target="_blank" rel="noopener noreferrer">
+                  Réussir Trust
+                </a>
               </span>
             </div>
           </div>

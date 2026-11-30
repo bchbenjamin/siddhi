@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { DeveloperProfiles } from "./DeveloperProfiles";
 import { EyebrowLabel } from "../../src/marketing/components/EyebrowLabel";
 import { LandingLayout } from "../../src/marketing/LandingLayout";
 
@@ -9,79 +10,6 @@ export const metadata: Metadata = {
   description:
     "The Atria Institute of Technology community, mentors and student developers behind Siddhi.",
 };
-
-const developers = [
-  {
-    number: "01",
-    name: "Aman Faizan",
-    image: "/images/aman-faizan.webp",
-    initials: "AF",
-    bio: "Atria engineering student · FOSSEE Summer Fellow at IIT Bombay.",
-    linkedin: "https://www.linkedin.com/in/aman-faizan-7b46631b4/",
-    github: "https://github.com/Amanfaizz",
-    githubLabel: "Amanfaizz",
-  },
-  {
-    number: "02",
-    name: "BCH Benjamin",
-    image: "/images/bch-benjamin.webp",
-    initials: "BB",
-    bio: "Computer Engineering student at Atria Institute of Technology · Infosys Springboard.",
-    linkedin: "https://www.linkedin.com/in/bchbenjamin/",
-    github: "https://github.com/bchbenjamin",
-    githubLabel: "bchbenjamin",
-  },
-  {
-    number: "03",
-    name: "C Yogeetha",
-    image: "/images/c-yogeetha.webp",
-    initials: "CY",
-    bio: "Python developer and web builder · Creating meaningful web experiences.",
-    linkedin: "https://www.linkedin.com/in/c-yogeetha/",
-    github: "https://github.com/c-yogeetha",
-    githubLabel: "c-yogeetha",
-  },
-  {
-    number: "04",
-    name: "Neha Khan",
-    image: "/images/neha-khan.webp",
-    initials: "NK",
-    bio: "Atria Institute of Technology · CIA Labs and Atria Podcast Club.",
-    linkedin: "https://www.linkedin.com/in/neha-khan04/",
-    github: "https://github.com/NKhan17",
-    githubLabel: "NKhan17",
-  },
-];
-
-function ProfileLinks({
-  linkedin,
-  github,
-}: {
-  linkedin: string;
-  github: string | null;
-}) {
-  return (
-    <div className="developer-card__links">
-      <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
-        <Linkedin size={16} aria-hidden="true" />
-        <span>LinkedIn</span>
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-      {github ? (
-        <a href={github} target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
-          <Github size={16} aria-hidden="true" />
-          <span>GitHub</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-      ) : (
-        <span className="developer-card__link-pending">
-          <Github size={16} aria-hidden="true" />
-          <span>GitHub link pending</span>
-        </span>
-      )}
-    </div>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -184,57 +112,10 @@ export default function AboutPage() {
           <div className="about-section-heading about-section-heading--dark">
             <EyebrowLabel>THE DEVELOPERS</EyebrowLabel>
             <h2>The people who built Siddhi.</h2>
-            <p>
-              Hover over a profile to see a little more about each developer
-              and find their professional profiles.
-            </p>
+            <p>Choose a name to meet the developer and open their professional profiles.</p>
           </div>
 
-          <div className="developer-grid">
-            {developers.map((developer) => (
-              <article className="developer-card" key={developer.number}>
-                <div className="developer-card__base">
-                  <div className="developer-card__topline">
-                    <span>{developer.number} / 04</span>
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="developer-card__role">SIDDHI · DEVELOPER</p>
-                    <h3>{developer.name}</h3>
-                  </div>
-                  <span className="developer-card__hint">HOVER TO MEET THE DEVELOPER</span>
-                </div>
-
-                <div className="developer-card__reveal">
-                  <div className="developer-card__portrait">
-                    {developer.image ? (
-                      <Image
-                        src={developer.image}
-                        alt={developer.name}
-                        width={144}
-                        height={144}
-                        className="developer-card__photo"
-                      />
-                    ) : (
-                      <span className="developer-card__initials" aria-label="Profile photo pending">
-                        {developer.initials}
-                      </span>
-                    )}
-                  </div>
-                  <div className="developer-card__details">
-                    <p className="developer-card__role">THE TEAM</p>
-                    <h3>{developer.name}</h3>
-                    <p className="developer-card__bio">{developer.bio}</p>
-                    <ProfileLinks linkedin={developer.linkedin} github={developer.github} />
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="developer-note">
-            Profiles and links open in LinkedIn and GitHub. Photos are provided by the Siddhi team.
-          </p>
+          <DeveloperProfiles />
         </div>
       </section>
     </LandingLayout>
