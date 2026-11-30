@@ -14,9 +14,9 @@ const developers = [
   {
     number: "01",
     name: "Aman Faizan",
-    image: null,
+    image: "/images/aman-faizan.webp",
     initials: "AF",
-    bio: "Learning full-stack development, with a focus on building clean and functional web experiences.",
+    bio: "Atria engineering student · FOSSEE Summer Fellow at IIT Bombay.",
     linkedin: "https://www.linkedin.com/in/aman-faizan-7b46631b4/",
     github: "https://github.com/Amanfaizz",
     githubLabel: "Amanfaizz",
@@ -24,9 +24,9 @@ const developers = [
   {
     number: "02",
     name: "BCH Benjamin",
-    image: null,
+    image: "/images/bch-benjamin.webp",
     initials: "BB",
-    bio: "Computer Engineering student at Atria, interested in building practical software and learning through team projects.",
+    bio: "Computer Engineering student at Atria Institute of Technology · Infosys Springboard.",
     linkedin: "https://www.linkedin.com/in/bchbenjamin/",
     github: "https://github.com/bchbenjamin",
     githubLabel: "bchbenjamin",
@@ -34,9 +34,9 @@ const developers = [
   {
     number: "03",
     name: "C Yogeetha",
-    image: null,
+    image: "/images/c-yogeetha.webp",
     initials: "CY",
-    bio: "Python developer and web builder, interested in creating useful and meaningful digital experiences.",
+    bio: "Python developer and web builder · Creating meaningful web experiences.",
     linkedin: "https://www.linkedin.com/in/c-yogeetha/",
     github: "https://github.com/c-yogeetha",
     githubLabel: "c-yogeetha",
@@ -44,12 +44,12 @@ const developers = [
   {
     number: "04",
     name: "Neha Khan",
-    image: null,
+    image: "/images/neha-khan.webp",
     initials: "NK",
-    bio: "Involved in research and resource work through CIA Labs, as well as curation and photo-video work with the Atria Podcast Club.",
+    bio: "Atria Institute of Technology · CIA Labs and Atria Podcast Club.",
     linkedin: "https://www.linkedin.com/in/neha-khan04/",
-    github: null,
-    githubLabel: null,
+    github: "https://github.com/NKhan17",
+    githubLabel: "NKhan17",
   },
 ];
 
@@ -179,7 +179,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--light about-developers">
+      <section id="developers" className="section section--light about-developers">
         <div className="page-container">
           <div className="about-section-heading about-section-heading--dark">
             <EyebrowLabel>THE DEVELOPERS</EyebrowLabel>
@@ -233,7 +233,7 @@ export default function AboutPage() {
           </div>
 
           <p className="developer-note">
-            Portrait placeholders are shown until each developer supplies a preferred headshot. The public GitHub avatars were not suitable as personal photos; Neha&apos;s GitHub profile has not been confirmed.
+            Profiles and links open in LinkedIn and GitHub. Photos are provided by the Siddhi team.
           </p>
         </div>
       </section>

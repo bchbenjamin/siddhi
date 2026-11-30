@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SIDDHI_PLATFORM_URL } from "../src/marketing/config";
 import { Button } from "../src/marketing/components/Button";
 import { Card } from "../src/marketing/components/Card";
@@ -150,49 +151,34 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <div className="hero-visual hero-ecosystem" aria-label="Siddhi connects the stages of an individual education plan">
+          <div className="hero-visual hero-ecosystem hero-collaboration" aria-label="Two people working together around a shared learning plan">
             <div className="hero-visual__topline">
-              <span>SIDDHI / CONNECTED SUPPORT</span>
-              <span className="hero-ecosystem__top-note">PLAN · SUPPORT · REVIEW</span>
+              <span>SIDDHI / BUILT AROUND PEOPLE</span>
+              <span className="hero-ecosystem__top-note">LEARN · SUPPORT · GROW</span>
             </div>
 
-            <div className="hero-ecosystem__core">
-              <div className="hero-ecosystem__seal" aria-hidden="true">
-                <span>IEP</span>
-              </div>
+            <div className="hero-collaboration__stage">
+              <div className="hero-collaboration__halo hero-collaboration__halo--one" />
+              <div className="hero-collaboration__halo hero-collaboration__halo--two" />
+              <Image
+                src="/images/iep-collaboration.webp"
+                alt=""
+                width={360}
+                height={360}
+                priority
+                className="hero-collaboration__image"
+              />
+              <span className="hero-collaboration__orbit hero-collaboration__orbit--top">SHARED UNDERSTANDING</span>
+              <span className="hero-collaboration__orbit hero-collaboration__orbit--bottom">INDIVIDUAL PROGRESS</span>
+            </div>
+
+            <div className="hero-collaboration__message">
               <div>
-                <p className="hero-ecosystem__eyebrow">ONE SHARED VIEW</p>
-                <h2>Every part of the plan, connected.</h2>
-                <p>For the people working together around each learner.</p>
+                <p className="hero-ecosystem__eyebrow">A TEAM AROUND EVERY LEARNER</p>
+                <h2>Progress happens together.</h2>
+                <p>Bringing educators, specialists and families onto the same page.</p>
               </div>
-            </div>
-
-            <div className="hero-ecosystem__modules">
-              <article className="hero-ecosystem__module">
-                <span className="hero-ecosystem__module-index">01 / PLAN</span>
-                <strong>Goals & objectives</strong>
-                <p>Individual targets and present levels.</p>
-              </article>
-              <article className="hero-ecosystem__module">
-                <span className="hero-ecosystem__module-index">02 / SUPPORT</span>
-                <strong>Therapy & accommodations</strong>
-                <p>Support delivered across settings.</p>
-              </article>
-              <article className="hero-ecosystem__module">
-                <span className="hero-ecosystem__module-index">03 / MONITOR</span>
-                <strong>Progress & assessments</strong>
-                <p>Notes, evidence and term-wise reviews.</p>
-              </article>
-              <article className="hero-ecosystem__module">
-                <span className="hero-ecosystem__module-index">04 / CONNECT</span>
-                <strong>Families & teams</strong>
-                <p>Communication and shared decisions.</p>
-              </article>
-            </div>
-
-            <div className="hero-ecosystem__footer">
-              <span className="hero-ecosystem__footer-mark" aria-hidden="true">S</span>
-              <span>One coordinated process. A clearer picture of support.</span>
+              <span className="hero-collaboration__mark" aria-hidden="true">S</span>
             </div>
           </div>
         </div>
