@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { ArrowUpRight, Github, Linkedin, X } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 
 const developers = [
   {
@@ -18,7 +17,8 @@ const developers = [
     number: "02",
     name: "BCH Benjamin",
     image: "/images/bch-benjamin.webp",
-    headline: "Infosys Springboard | Computer Engineering, Atria Institute of Technology",
+    headline:
+      "Infosys Springboard | Computer Engineering, Atria Institute of Technology",
     bio: "Computer Engineering student exploring software development, cloud technologies and practical engineering projects.",
     linkedin: "https://www.linkedin.com/in/bchbenjamin/",
     github: "https://github.com/bchbenjamin",
@@ -44,59 +44,57 @@ const developers = [
 ];
 
 export function DeveloperProfiles() {
-  const [active, setActive] = useState<string | null>(null);
-
   return (
     <div className="developer-grid">
-      {developers.map((developer) => {
-        const isOpen = active === developer.number;
-        return (
-          <div className={`developer-profile ${isOpen ? "is-open" : ""}`} key={developer.number}>
-            <button
-              type="button"
-              className="developer-name-chip"
-              aria-expanded={isOpen}
-              aria-controls={`developer-popout-${developer.number}`}
-              onClick={() => setActive(isOpen ? null : developer.number)}
-            >
-              {developer.name}
-            </button>
-            {isOpen && (
-              <section
-                className="developer-popout"
-                id={`developer-popout-${developer.number}`}
-                aria-label={`${developer.name} profile`}
-              >
-                <button
-                  type="button"
-                  className="developer-popout__close"
-                  aria-label="Close profile"
-                  onClick={() => setActive(null)}
+      {developers.map((developer) => (
+        <div className="developer-profile" key={developer.number}>
+          <button
+            type="button"
+            className="developer-name-chip"
+            aria-controls={`developer-popout-${developer.number}`}
+          >
+            {developer.name}
+          </button>
+          <section
+            className="developer-popout"
+            id={`developer-popout-${developer.number}`}
+            aria-label={`${developer.name} profile`}
+          >
+            <div className="developer-popout__portrait">
+              <Image
+                src={developer.image}
+                alt={developer.name}
+                width={176}
+                height={220}
+              />
+            </div>
+            <div className="developer-popout__content">
+              <span className="developer-popout__eyebrow">
+                SIDDHI DEVELOPMENT TEAM · {developer.number}
+              </span>
+              <h3>{developer.name}</h3>
+              <p className="developer-popout__headline">{developer.headline}</p>
+              <p className="developer-popout__bio">{developer.bio}</p>
+              <div className="developer-popout__links">
+                <a
+                  href={developer.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <X size={17} />
-                </button>
-                <div className="developer-popout__portrait">
-                  <Image src={developer.image} alt={developer.name} width={176} height={220} />
-                </div>
-                <div className="developer-popout__content">
-                  <span className="developer-popout__eyebrow">SIDDHI DEVELOPMENT TEAM · {developer.number}</span>
-                  <h3>{developer.name}</h3>
-                  <p className="developer-popout__headline">{developer.headline}</p>
-                  <p className="developer-popout__bio">{developer.bio}</p>
-                  <div className="developer-popout__links">
-                    <a href={developer.linkedin} target="_blank" rel="noopener noreferrer">
-                      <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} />
-                    </a>
-                    <a href={developer.github} target="_blank" rel="noopener noreferrer">
-                      <Github size={15} /> GitHub <ArrowUpRight size={13} />
-                    </a>
-                  </div>
-                </div>
-              </section>
-            )}
-          </div>
-        );
-      })}
+                  <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={developer.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={15} /> GitHub <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      ))}
     </div>
   );
 }
