@@ -25,7 +25,7 @@ export function NavBar() {
         <Link className="nav-brand" href="/" aria-label="Siddhi home" onClick={closeMenu}>
           <Image
             className="nav-brand-logo"
-            src="/images/reussir-trust-logo.webp"
+            src="/images/reussir-trust-official.png"
             alt="Réussir Trust logo"
             width={44}
             height={44}

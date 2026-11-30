@@ -8,7 +8,7 @@ export function Footer() {
         <div className="footer-brand">
           <div className="footer-trust-logo-wrap">
             <Image
-              src="/images/reussir-trust-logo.webp"
+              src="/images/reussir-trust-official.png"
               alt="Réussir Trust — Changing Lives"
               width={104}
               height={104}

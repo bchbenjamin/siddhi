@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SIDDHI_PLATFORM_URL } from "../src/marketing/config";
-import { Badge } from "../src/marketing/components/Badge";
 import { Button } from "../src/marketing/components/Button";
 import { Card } from "../src/marketing/components/Card";
 import { EyebrowLabel } from "../src/marketing/components/EyebrowLabel";
@@ -151,44 +150,50 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <div className="hero-visual" aria-label="Illustrative preview of IEP tracking information">
+          <div className="hero-visual hero-ecosystem" aria-label="Siddhi connects the stages of an individual education plan">
             <div className="hero-visual__topline">
-              <span>SIDDHI / IEP OVERVIEW</span>
-              <Badge surface="dark">Illustrative</Badge>
+              <span>SIDDHI / CONNECTED SUPPORT</span>
+              <span className="hero-ecosystem__top-note">PLAN · SUPPORT · REVIEW</span>
             </div>
-            <div className="hero-visual__profile">
-              <div className="hero-visual__avatar" aria-hidden="true">S</div>
-              <div>
-                <p className="hero-visual__eyebrow">STUDENT PROFILE</p>
-                <p className="hero-visual__student">Sample student</p>
-                <p className="hero-visual__muted">Individual learning plan</p>
-              </div>
-            </div>
-            <div className="hero-visual__rule" />
-            <div className="hero-visual__summary">
-              <div>
-                <span className="hero-visual__eyebrow">IEP GOALS</span>
-                <strong>Annual goals</strong>
+
+            <div className="hero-ecosystem__core">
+              <div className="hero-ecosystem__seal" aria-hidden="true">
+                <span>IEP</span>
               </div>
               <div>
-                <span className="hero-visual__eyebrow">REVIEW</span>
-                <strong>Term review</strong>
+                <p className="hero-ecosystem__eyebrow">ONE SHARED VIEW</p>
+                <h2>Every part of the plan, connected.</h2>
+                <p>For the people working together around each learner.</p>
               </div>
             </div>
-            <div className="hero-visual__progress">
-              <div className="hero-visual__progress-heading">
-                <span>Progress monitoring</span>
-                <span>Illustrative view</span>
-              </div>
-              <div className="hero-visual__progress-track"><span /></div>
-              <div className="hero-visual__progress-labels">
-                <span>Goal tracking</span>
-                <span>By term</span>
-              </div>
+
+            <div className="hero-ecosystem__modules">
+              <article className="hero-ecosystem__module">
+                <span className="hero-ecosystem__module-index">01 / PLAN</span>
+                <strong>Goals & objectives</strong>
+                <p>Individual targets and present levels.</p>
+              </article>
+              <article className="hero-ecosystem__module">
+                <span className="hero-ecosystem__module-index">02 / SUPPORT</span>
+                <strong>Therapy & accommodations</strong>
+                <p>Support delivered across settings.</p>
+              </article>
+              <article className="hero-ecosystem__module">
+                <span className="hero-ecosystem__module-index">03 / MONITOR</span>
+                <strong>Progress & assessments</strong>
+                <p>Notes, evidence and term-wise reviews.</p>
+              </article>
+              <article className="hero-ecosystem__module">
+                <span className="hero-ecosystem__module-index">04 / CONNECT</span>
+                <strong>Families & teams</strong>
+                <p>Communication and shared decisions.</p>
+              </article>
             </div>
-            <p className="hero-visual__disclaimer">
-              Illustrative interface preview. Not a live student record.
-            </p>
+
+            <div className="hero-ecosystem__footer">
+              <span className="hero-ecosystem__footer-mark" aria-hidden="true">S</span>
+              <span>One coordinated process. A clearer picture of support.</span>
+            </div>
           </div>
         </div>
         <div className="product-hero__bottomline" aria-hidden="true">
@@ -295,64 +300,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--light preview-section">
-        <div className="page-container">
-          <SectionHeading
-            eyebrow="A CLOSER LOOK"
-            title="Information that belongs together."
-            description="These illustrative mock-ups show the kinds of records Siddhi is designed to organise. They are not live platform data."
-          />
-          <div className="preview-grid">
-            <Card tone="light" className="preview-card">
-              <div className="preview-card__header">
-                <span>STUDENT PROFILE</span>
-                <Badge surface="light">Illustrative</Badge>
+      <section className="section section--light connected-records-section">
+        <div className="page-container connected-records-layout">
+          <div className="connected-records-intro">
+            <EyebrowLabel>A CONNECTED RECORD</EyebrowLabel>
+            <h2>The details of support, held together.</h2>
+            <p>
+              An individual learning plan brings together many small but
+              important pieces of information. Siddhi keeps those pieces
+              connected across planning, day-to-day support and review.
+            </p>
+          </div>
+          <div className="connected-records-list">
+            <article className="connected-record">
+              <span className="connected-record__number">01</span>
+              <div>
+                <span className="connected-record__eyebrow">UNDERSTAND</span>
+                <h3>Learner context</h3>
+                <p>Strengths, present levels, learning needs and assistive devices.</p>
               </div>
-              <div className="preview-profile">
-                <div className="preview-profile__avatar" aria-hidden="true">S</div>
-                <div>
-                  <strong>Sample student</strong>
-                  <span>Student information</span>
-                </div>
+              <span className="connected-record__tag">PROFILE</span>
+            </article>
+            <article className="connected-record">
+              <span className="connected-record__number">02</span>
+              <div>
+                <span className="connected-record__eyebrow">COORDINATE</span>
+                <h3>Support in practice</h3>
+                <p>Goals, therapy sessions, accommodations and family communication.</p>
               </div>
-              <div className="preview-detail-row"><span>Strengths</span><strong>Profile notes</strong></div>
-              <div className="preview-detail-row"><span>Areas of need</span><strong>Assessment records</strong></div>
-              <div className="preview-detail-row"><span>Assistive devices</span><strong>Support information</strong></div>
-              <p className="preview-card__note">Illustrative layout · No real student data</p>
-            </Card>
-            <Card tone="peach" className="preview-card">
-              <div className="preview-card__header">
-                <span>GOALS & PROGRESS</span>
-                <Badge surface="light">Illustrative</Badge>
+              <span className="connected-record__tag">SUPPORT</span>
+            </article>
+            <article className="connected-record">
+              <span className="connected-record__number">03</span>
+              <div>
+                <span className="connected-record__eyebrow">REFLECT</span>
+                <h3>Progress and review</h3>
+                <p>Assessments, progress notes, team reviews and next steps.</p>
               </div>
-              <div className="preview-goal">
-                <span className="preview-goal__label">ANNUAL GOAL</span>
-                <strong>Individual learning objective</strong>
-                <p>Short-term objectives linked to a student's present level of performance.</p>
-              </div>
-              <div className="preview-detail-row"><span>Progress period</span><strong>Term-wise</strong></div>
-              <div className="preview-detail-row"><span>Monitoring</span><strong>Recorded progress</strong></div>
-              <p className="preview-card__note">Illustrative layout · Not a performance claim</p>
-            </Card>
-            <Card tone="light" className="preview-card">
-              <div className="preview-card__header">
-                <span>SUPPORT & REVIEW</span>
-                <Badge surface="light">Illustrative</Badge>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">T</span>
-                <div><strong>Therapy session</strong><span>Session record</span></div>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">A</span>
-                <div><strong>Accommodation</strong><span>Support adjustment</span></div>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">R</span>
-                <div><strong>IEP review</strong><span>Review and approval record</span></div>
-              </div>
-              <p className="preview-card__note">Illustrative layout · No real records</p>
-            </Card>
+              <span className="connected-record__tag">REVIEW</span>
+            </article>
           </div>
         </div>
       </section>

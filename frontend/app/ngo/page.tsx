@@ -39,7 +39,7 @@ export default function NgoPage() {
           </div>
           <div className="ngo-hero__art">
             <Image
-              src="/images/reussir-trust-logo.webp"
+              src="/images/reussir-trust-official.png"
               alt="Réussir Trust — Changing Lives"
               width={360}
               height={360}

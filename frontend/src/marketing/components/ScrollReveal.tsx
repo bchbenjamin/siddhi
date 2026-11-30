@@ -12,6 +12,9 @@ const REVEAL_SELECTOR = [
   "main > section .ngo-hero__art",
   "main > section .ngo-hero__footnote",
   "main > section .ngo-closing__inner",
+  "main > section .about-institute__logo-panel",
+  "main > section .gratitude-card",
+  "main > section .developer-card",
   "main > section .about-placeholder__inner",
   "main > section .policy-list li",
 ].join(", ");
