@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { SIDDHI_PLATFORM_URL } from "../config";
@@ -22,12 +23,18 @@ export function NavBar() {
     <header className="site-header">
       <div className="nav-container">
         <Link className="nav-brand" href="/" aria-label="Siddhi home" onClick={closeMenu}>
-          <span className="nav-brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
+          <Image
+            className="nav-brand-logo"
+            src="/images/reussir-trust-official.png"
+            alt="Réussir Trust logo"
+            width={44}
+            height={44}
+            priority
+          />
+          <span className="nav-brand-copy">
+            <span className="nav-brand-title">Siddhi</span>
+            <small>by Réussir Trust</small>
           </span>
-          <span>Siddhi</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
