@@ -64,29 +64,32 @@ export default function StudentsListPage() {
             />
           ) : (
             <>
-              <div className="space-y-2">
-                {data.items.map((student) => (
-                  <button
-                    key={student.id}
-                    onClick={() => navigate(`/students/${student.id}`)}
-                    className="w-full flex items-center gap-4 bg-white border border-bone rounded-xl p-4
-                      hover:border-burnt-amber/40 transition-colors text-left"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-pale-sage flex items-center justify-center text-sm font-medium text-ink-black flex-shrink-0">
-                      {student.full_name.charAt(0)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-ink-black truncate">{student.full_name}</p>
+              <div className="space-y-2 animate-stagger">
+                {data.items.map((student, idx) => {
+                  const avatarColors = ['bg-maroon text-white', 'bg-deep-blue text-white', 'bg-sky-blue text-white', 'bg-teal text-white', 'bg-purple text-white', 'bg-brand-coral text-white'];
+                  return (
+                    <button
+                      key={student.id}
+                      onClick={() => navigate(`/students/${student.id}`)}
+                      className="w-full flex items-center gap-4 bg-white border border-mist-gray rounded-xl p-4
+                        card-interactive text-left"
+                    >
+                      <div className={`w-10 h-10 rounded-full ${avatarColors[idx % avatarColors.length]} flex items-center justify-center text-sm font-semibold flex-shrink-0 shadow-xs`}>
+                        {student.full_name.charAt(0)}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-ink-black truncate">{student.full_name}</p>
                       <p className="text-xs text-slate-gray">
                         {student.grade_class} · {ageFromDob(student.date_of_birth)} yrs ·{' '}
                         {student.disability_category}
                       </p>
                     </div>
-                    <div className="hidden sm:block text-xs text-muted-text">
+                    <div className="hidden sm:block text-xs font-mono text-deep-blue bg-accent-soft px-2.5 py-1 rounded-full">
                       {student.admission_number}
                     </div>
                   </button>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Pagination */}

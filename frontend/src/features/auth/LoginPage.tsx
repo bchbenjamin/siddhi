@@ -44,16 +44,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper-white flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen bg-paper-white flex flex-col items-center justify-center px-4 py-8">
       {/* Brand */}
-      <div className="mb-8">
-        <span className="text-sm font-medium text-ink-black tracking-[0.12em]">SIDDHI</span>
+      <div className="mb-7 flex items-center gap-3 animate-fade-up">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-base font-bold text-white shadow-md">S</span>
+        <span className="text-base font-bold text-maroon tracking-[0.16em]">SIDDHI</span>
       </div>
 
-      <div className="w-full max-w-sm">
+      <div className="w-full max-w-sm animate-fade-up">
         {/* Mode selector */}
         <div
-          className="flex rounded-full border border-bone p-1 mb-6 bg-bone/30"
+          className="flex rounded-full border border-mist-gray p-1 mb-5 bg-white shadow-sm"
           role="group"
           aria-label="Login type"
         >
@@ -62,9 +63,9 @@ export default function LoginPage() {
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`flex-1 py-1.5 text-sm font-medium rounded-full transition-colors ${mode === m
-                ? 'bg-white text-ink-black shadow-sm'
-                : 'text-slate-gray hover:text-ink-black'
+              className={`flex-1 py-1.5 text-sm font-medium rounded-full transition-all duration-150 ${mode === m
+                ? 'bg-maroon text-white shadow-xs'
+                : 'text-slate-gray hover:text-maroon'
                 }`}
             >
               {m === 'staff' ? 'School Staff' : m === 'guardian' ? 'Guardian' : 'Student'}
@@ -72,15 +73,18 @@ export default function LoginPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-stone-border rounded-lg p-6">
-          <h1 className="text-lg font-medium text-ink-black mb-1">
-            {mode === 'guardian' ? 'Sign in as Guardian' : mode === 'student' ? 'Sign in as Student' : 'Sign in as School Staff'}
-          </h1>
-          <p className="text-sm text-slate-gray mb-5">
-            {mode === 'guardian'
-              ? "Access your children's IEP records and progress."
-              : mode === 'student' ? "Sign in to view your student profile." : 'Manage IEP plans, goals, and student progress.'}
-          </p>
+        <div className="bg-white border border-mist-gray rounded-xl overflow-hidden shadow-[0_14px_34px_-12px_rgba(112,25,35,0.22)]">
+          <div className="bg-maroon px-6 py-5 text-white">
+            <h1 className="text-lg font-semibold text-white mb-1">
+              {mode === 'guardian' ? 'Sign in as Guardian' : mode === 'student' ? 'Sign in as Student' : 'Sign in as School Staff'}
+            </h1>
+            <p className="text-xs text-maroon-soft">
+              {mode === 'guardian'
+                ? "Access your children's IEP records and progress."
+                : mode === 'student' ? "Sign in to view your student profile." : 'Manage IEP plans, goals, and student progress.'}
+            </p>
+          </div>
+          <div className="p-6">
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
             <Field
@@ -129,10 +133,11 @@ export default function LoginPage() {
           <div className="mt-4 text-center">
             <a
               href="/forgot-password"
-              className="text-xs text-slate-gray hover:text-ink-black underline"
+              className="text-xs font-medium text-deep-blue hover:text-maroon underline"
             >
               Forgot password?
             </a>
+          </div>
           </div>
         </div>
       </div>

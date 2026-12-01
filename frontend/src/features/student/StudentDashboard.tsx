@@ -9,12 +9,16 @@ function Detail({ label, value }: { label: string; value?: string | null }) {
 export default function StudentDashboard() {
   const { user } = useAuth();
   const { data, isLoading, isError } = useQuery<StudentSelfProfile>({ queryKey: ['student-self-profile'], queryFn: () => api.get('/student/me') });
-  return <div className="mx-auto w-full max-w-3xl space-y-6">
-    <div><p className="text-xs uppercase tracking-[0.16em] text-graphite">Student portal</p><h1 className="mt-2 font-display text-3xl text-ink">Hello, {data?.full_name ?? user?.full_name}</h1><p className="mt-2 text-sm text-graphite">Your personal student profile.</p></div>
+  return <div className="mx-auto w-full max-w-3xl space-y-6 animate-fade-up">
+    <div className="rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-5 text-white shadow-md">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-soft">Student portal</p>
+      <h1 className="mt-1 font-display text-3xl text-white">Hello, {data?.full_name ?? user?.full_name}</h1>
+      <p className="mt-1 text-sm text-accent-soft/90">Your personal student profile.</p>
+    </div>
     {isLoading && <p className="text-sm text-graphite">Loading your profile…</p>}
-    {isError && <p className="rounded-lg bg-dusty-rose/20 px-4 py-3 text-sm text-error-text" role="alert">We could not load your student profile. Please try again later.</p>}
-    {data && <section className="rounded-xl border border-stone-border bg-white p-5 sm:p-7">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-medium text-ink">{data.full_name}</h2><p className="mt-1 text-sm text-graphite">{data.grade_class}</p></div><span className="rounded-full bg-bone/50 px-3 py-1 text-xs text-graphite">{data.admission_number}</span></div>
+    {isError && <p className="rounded-lg bg-dusty-rose px-4 py-3 text-sm text-error-text" role="alert">We could not load your student profile. Please try again later.</p>}
+    {data && <section className="rounded-xl border border-mist-gray border-t-4 border-t-maroon bg-white p-5 sm:p-7 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-ink">{data.full_name}</h2><p className="mt-1 text-sm text-deep-blue font-medium">{data.grade_class}</p></div><span className="rounded-full bg-accent-soft border border-sky-blue/30 px-3 py-1 text-xs font-semibold text-deep-blue">{data.admission_number}</span></div>
       <Detail label="Date of birth" value={(() => {
     if (!data?.date_of_birth) return '';
     const d = new Date(data.date_of_birth);
