@@ -29,3 +29,6 @@ seed_credentials.json
 .env*
 
 *.tsbuildinfo
+.cache/
+*.wav
+*.webm

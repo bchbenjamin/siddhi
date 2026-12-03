@@ -426,3 +426,18 @@ class AuditLog(Base):
     before_snapshot: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
     after_snapshot: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)
+
+
+class PronunciationAttempt(Base):
+    __tablename__ = "pronunciation_attempts"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    school_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("schools.id", ondelete="RESTRICT"), nullable=False, index=True)
+    student_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("students.id", ondelete="CASCADE"), nullable=False, index=True)
+    word: Mapped[str] = mapped_column(String(100), nullable=False)
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_phonemes: Mapped[str] = mapped_column(String(200), nullable=False)
+    recognized_phonemes: Mapped[str] = mapped_column(String(200), nullable=False)
+    score: Mapped[int] = mapped_column(Integer, nullable=False)
+    primary_tip: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    attempted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)

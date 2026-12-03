@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useAuth } from '../../app/AuthContext';
+import PronunciationPractice from './PronunciationPractice';
 interface StudentSelfProfile { full_name: string; admission_number: string; grade_class: string; date_of_birth: string; strengths?: string | null; learning_style?: string | null; languages_known?: string | null; assistive_devices?: string | null; }
 function Detail({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;
@@ -27,5 +28,6 @@ export default function StudentDashboard() {
       <Detail label="My strengths" value={data.strengths} /><Detail label="Learning preferences" value={data.learning_style} />
       <Detail label="Languages" value={data.languages_known} /><Detail label="Learning tools" value={data.assistive_devices} />
     </section>}
+    <PronunciationPractice />
   </div>;
 }

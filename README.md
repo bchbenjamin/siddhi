@@ -124,6 +124,21 @@ The accounts and records are synthetic. Never use these credentials on the produ
 - Authentication: `/api/v1/auth/*`
 - The browser calls same-origin Next.js routes; no separate API origin or CORS configuration is required.
 
+## Pronunciation Practice (Student Dashboard)
+
+Students have access to a **Pronunciation Practice** aid inside the Student Dashboard (`GET /api/v1/student/pronunciation/words`, `POST /api/v1/student/pronunciation/attempt`):
+
+- **4 Difficulty Levels:** 130 words (with a 12-word Starter Set per level), syllable breakdowns, and normal/slow Web Speech API playback.
+- **Indian English Leniency & Rule-Based Tips:** Accepts valid Indian English phoneme variants and provides child-friendly articulation tips.
+- **DPDP Act 2023 Compliance:** Raw minor audio is processed ephemerally in memory and never saved to disk or database; only attempt metadata (`word`, `level`, `score`, `primary_tip`, `attempted_at`) is stored in `pronunciation_attempts`.
+- **Optional Speech Microservice (`backend/speech_service/`):** Powered by `facebook/wav2vec2-lv-60-espeak-cv-ft`, `espeak-ng`, and `ffmpeg`. Set `SPEECH_SERVICE_URL` in `.env` (if unset, the Next.js route uses a local preview fallback):
+
+```bash
+cd backend/speech_service
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8001
+```
+
 ## Database
 
 The PostgreSQL schema and relationships are documented in [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md). Apply schema migrations with:
