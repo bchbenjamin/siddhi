@@ -1,82 +1,77 @@
-# Frontify — Style Reference
-> Warm atelier with orange punctuation — a museum catalog rendered in cream and ink, where a single warm orange acts as the only raised voice in an otherwise hushed room.
+# Descript — Style Reference
+> Broadcast booth meets editorial press — deep burgundy theater dark, editorial serif headlines, coral on-air signals.
 
-**Theme:** light
+**Theme:** mixed
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Frontify operates as an editorial brand-management workspace: a warm cream canvas (#f0f0eb) holds white card surfaces and dark teal hero moments, with a single vivid orange (#ff3b00) acting as functional punctuation rather than decorative color. Typography carries the identity — a high-contrast serif display face (Cranny) sets an editorial, near-print tone at 40–96px, while a clean grotesque (ABC Diatype) handles all interface text at 14–18px with positive tracking. The system avoids heavy shadows and gradients, relying on warm neutrals, hairline borders, and comfortable 8px-base spacing to create a calm, considered density. Components feel lightweight: 8px card radii, pill buttons at 24–40px, ghost controls, and image-forward compositions where brand assets become the hero content.
+Descript's visual language is deep burgundy darkness cut by coral-red action — like the interior of a recording booth where the walls absorb everything and only the signal glows. The #390a1a near-black burgundy dominates 70% of the hero, creating a theater-dark immersion that makes the coral-red CTA (#f73b3b) feel like an on-air indicator light. Headlines use Gamuth Display, a custom editorial serif at 88px — an unusual choice for a SaaS product that signals craft and content creation rather than enterprise utility. The light sections (#faf8f7, a warm off-white) provide contrast between dark bands without ever going pure white, keeping the palette unified in warmth. Tag labels like 'AI VIDEO EDITOR' use Brett, a custom typeface with wide 0.04em tracking that mimics broadcast chyron styling.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Warm Parchment | `#f0f0eb` | `--color-warm-parchment` | Page canvas, hero section dividers, large surface fills — warm cream replaces stark white to soften the entire interface |
-| Gallery White | `#ffffff` | `--color-gallery-white` | Card surfaces, elevated panels, button text on dark fills — pure white reserved for objects sitting on the cream canvas |
-| Soft Linen | `#e1e1db` | `--color-soft-linen` | Secondary card surface, subtle background fills behind grouped content |
-| Mist Gray | `#d7d7cf` | `--color-mist-gray` | Subtle background fills, body section dividers |
-| Pale Stone | `#cbcbc5` | `--color-pale-stone` | Light hairline borders on neutral surfaces |
-| Ash Gray | `#bfbfb8` | `--color-ash-gray` | Icon strokes, secondary borders, muted decorative elements |
-| Graphite Warm | `#575753` | `--color-graphite-warm` | Secondary card text, muted card labels |
-| Charcoal Warm | `#464643` | `--color-charcoal-warm` | Body-level borders, secondary text on warm surfaces |
-| Ink | `#111110` | `--color-ink` | Primary text, hairline borders across all surfaces, filled button background — the structural neutral that carries nearly all interface weight |
-| Signal Orange | `#ff3b00` | `--color-signal-orange` | Sole chromatic accent — highlights, active tags, icon fills, decorative punctuation. Used sparingly to make functional moments feel switched on against the warm monochrome |
-| Deep Teal | `#042a2b` | `--color-deep-teal` | Gray outline accent for tags, dividers, and focused UI edges. |
-
-## Accessibility — Text Contrast
-
-All text, including secondary labels, helper text, metadata, disabled-looking status labels, and table annotations, must remain clearly readable against its rendered background. Use Ink (`#111110`) for primary text and Charcoal Warm (`#464643`) for secondary text on Gallery White (`#ffffff`) and Warm Parchment (`#f0f0eb`). Graphite Warm (`#575753`) is acceptable for secondary text only where the rendered contrast remains readable. Ash Gray (`#bfbfb8`), Pale Stone (`#cbcbc5`), Mist Gray (`#d7d7cf`), and Soft Linen (`#e1e1db`) are for borders, fills, and decorative details—not text on light surfaces. Do not reduce text opacity to create hierarchy; establish hierarchy with weight, size, and spacing instead. Status badges and metadata must use a foreground/background pair with sufficient contrast.
+| Broadcast Burgundy | `#390a1a` | `--color-broadcast-burgundy` | Hero backgrounds, primary dark surface — creates the theater-dark immersion that makes coral CTAs read as on-air signals |
+| On-Air Coral | `#f73b3b` | `--color-on-air-coral` | Primary CTA buttons, active section labels — the single vivid signal against deep burgundy dark |
+| Hot Take Red | `#ff5340` | `--color-hot-take-red` | Inline text highlights, secondary accent emphasis in body copy |
+| Plum Mid | `#651a39` | `--color-plum-mid` | Nav hover states, secondary button backgrounds — one step lighter than Broadcast Burgundy for interactive depth |
+| Deep Violet | `#0c0b5f` | `--color-deep-violet` | Inline links and callout text in light sections — a cool contrast to the otherwise warm palette |
+| Soft Violet | `#8787e0` | `--color-soft-violet` | Underlord AI feature accent — used on AI chat interface send button |
+| Pale Peach | `#ffe8db` | `--color-pale-peach` | Card backgrounds for feature cards in warm sections |
+| Blush Mist | `#f1eaed` | `--color-blush-mist` | Card backgrounds for testimonial and feature content cards in light sections |
+| Studio Black | `#190308` | `--color-studio-black` | Deepest background layer, nav overlay backgrounds |
+| Ink Dark | `#1a1a1a` | `--color-ink-dark` | Body text, nav text — used across all surfaces |
+| Warm Parchment | `#faf8f7` | `--color-warm-parchment` | Light section page backgrounds, button text on dark — deliberately off-white to maintain warmth against burgundy |
+| Pure White | `#ffffff` | `--color-pure-white` | Button text on coral CTAs, card surfaces in chat UI |
+| Dusty Rose | `#a28993` | `--color-dusty-rose` | Secondary body text, de-emphasized labels on dark surfaces |
+| Border Mauve | `#907580` | `--color-border-mauve` | Card borders, dividers, input borders on dark surfaces |
+| Fog Gray | `#e5e7eb` | `--color-fog-gray` | Borders and dividers on light surfaces, button borders |
+| Muted Plum | `#583f4a` | `--color-muted-plum` | Mid-dark card backgrounds in dark sections |
+| Steel Mauve | `#d1c7cb` | `--color-steel-mauve` | Shadows, secondary text on light surfaces |
 
 ## Tokens — Typography
 
-### Cranny — Display and editorial heading face — high-contrast serif used for hero headlines and section titles at 40–96px. Weight 300 at display sizes creates a whisper-soft authority; weight 400 carries through subheadings. This is the brand's typographic signature: an editorial serif in a sea of SaaS grotesques. · `--font-cranny`
-- **Substitute:** Fraunces, Playfair Display, or DM Serif Display
-- **Weights:** 300, 400
-- **Sizes:** 16, 18, 20, 24, 28, 32, 40, 61, 80, 96px
-- **Line height:** 0.91, 1.00, 1.10, 1.30, 1.50
-- **Letter spacing:** -0.0070em at display (80–96px), 0.0100em at small sizes
-- **Role:** Display and editorial heading face — high-contrast serif used for hero headlines and section titles at 40–96px. Weight 300 at display sizes creates a whisper-soft authority; weight 400 carries through subheadings. This is the brand's typographic signature: an editorial serif in a sea of SaaS grotesques.
+### Booton — Primary workhorse across UI — nav, body copy, buttons, captions, and feature labels. Weight 600 for subheadings and card titles; weight 400 for body and nav. The custom design gives it a warmth that distinguishes it from commodity grotesques like Inter. · `--font-booton`
+- **Substitute:** Source Sans Pro, IBM Plex Sans
+- **Weights:** 400, 600
+- **Sizes:** 16px, 18px, 20px, 24px, 56px
+- **Line height:** 1.10–1.56
+- **Letter spacing:** -0.32px at 16px (−0.02em applied across all sizes)
+- **OpenType features:** `"calt", "liga"`
+- **Role:** Primary workhorse across UI — nav, body copy, buttons, captions, and feature labels. Weight 600 for subheadings and card titles; weight 400 for body and nav. The custom design gives it a warmth that distinguishes it from commodity grotesques like Inter.
 
-### ABC Diatype — Primary interface and body text — neutral grotesque handling nav, buttons, inputs, body copy, and card labels. The +0.01em positive tracking is unusually generous for a grotesque and creates a calm, considered rhythm in body text. · `--font-abc-diatype`
-- **Substitute:** Inter, Söhne, or GT America
-- **Weights:** 400, 500
-- **Sizes:** 14, 18px
-- **Line height:** 1.00, 1.30, 1.35, 1.50
-- **Letter spacing:** 0.0100em (0.14px at 14px, 0.18px at 18px)
-- **Role:** Primary interface and body text — neutral grotesque handling nav, buttons, inputs, body copy, and card labels. The +0.01em positive tracking is unusually generous for a grotesque and creates a calm, considered rhythm in body text.
-
-### Satoshi — Secondary body fallback for specific micro-copy contexts · `--font-satoshi`
-- **Substitute:** DM Sans or Manrope
+### Gamuth Display — Hero and section headings only. A custom editorial serif — the signature choice that marks Descript as a content creation tool, not enterprise SaaS. Weight 400 at 88px is confident restraint; most SaaS hero fonts lean heavy. · `--font-gamuth-display`
+- **Substitute:** Playfair Display, Fraunces
 - **Weights:** 400
-- **Sizes:** 14px
-- **Line height:** 1.30
-- **Letter spacing:** 0.0100em
-- **Role:** Secondary body fallback for specific micro-copy contexts
+- **Sizes:** 40px, 56px, 88px
+- **Line height:** 1.10–1.20
+- **OpenType features:** `"calt", "liga"`
+- **Role:** Hero and section headings only. A custom editorial serif — the signature choice that marks Descript as a content creation tool, not enterprise SaaS. Weight 400 at 88px is confident restraint; most SaaS hero fonts lean heavy.
 
-### Cabinetgrotesk — Bold display variant for emphasis and large numerals — tighter, heavier counterpoint to the editorial Cranny · `--font-cabinetgrotesk`
-- **Substitute:** Cabinet Grotesk (Indus Type) or General Sans Bold
-- **Weights:** 500, 700
-- **Sizes:** 16, 40px
-- **Line height:** 1.00, 1.20
-- **Letter spacing:** 0.0100em
-- **Role:** Bold display variant for emphasis and large numerals — tighter, heavier counterpoint to the editorial Cranny
+### Brett — Section eyebrow labels only (e.g. 'AI VIDEO EDITOR', 'AI VIDEO AGENT'). Wide 0.04em tracking mimics broadcast chyron or print section slugs — the only place positive letter-spacing appears in the system. · `--font-brett`
+- **Substitute:** Courier Prime, Space Mono
+- **Weights:** 400
+- **Sizes:** 18px
+- **Line height:** 1.00–1.56
+- **Letter spacing:** 0.72px at 18px (0.04em)
+- **OpenType features:** `"calt", "liga"`
+- **Role:** Section eyebrow labels only (e.g. 'AI VIDEO EDITOR', 'AI VIDEO AGENT'). Wide 0.04em tracking mimics broadcast chyron or print section slugs — the only place positive letter-spacing appears in the system.
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 14px | 1.3 | 0.14px | `--text-caption` |
-| body | — | — | 18px | 1.35 | 0.18px | `--text-body` |
-| subheading | — | — | 24px | 1.3 | 0.24px | `--text-subheading` |
-| heading-sm | — | — | 32px | 1.2 | 0.32px | `--text-heading-sm` |
-| heading | — | — | 40px | 1.1 | 0.4px | `--text-heading` |
-| heading-lg | — | — | 61px | 1 | -0.43px | `--text-heading-lg` |
-| display | — | — | 80px | 0.95 | -0.56px | `--text-display` |
-| display-xl | — | — | 96px | 0.91 | -0.67px | `--text-display-xl` |
+| caption | — | — | 16px | 1.5 | -0.32px | `--text-caption` |
+| body-sm | — | — | 18px | 1.56 | -0.36px | `--text-body-sm` |
+| body | — | — | 20px | 1.5 | -0.4px | `--text-body` |
+| subheading | — | — | 24px | 1.33 | -0.48px | `--text-subheading` |
+| heading-sm | — | — | 40px | 1.2 | — | `--text-heading-sm` |
+| heading | — | — | 56px | 1.1 | — | `--text-heading` |
+| display | — | — | 88px | 1.1 | — | `--text-display` |
 
 ## Tokens — Spacing & Shapes
 
-**Base unit:** 8px
+**Base unit:** 4px
 
 **Density:** comfortable
 
@@ -84,168 +79,190 @@ All text, including secondary labels, helper text, metadata, disabled-looking st
 
 | Name | Value | Token |
 |------|-------|-------|
+| 4 | 4px | `--spacing-4` |
 | 8 | 8px | `--spacing-8` |
+| 12 | 12px | `--spacing-12` |
 | 16 | 16px | `--spacing-16` |
+| 20 | 20px | `--spacing-20` |
 | 24 | 24px | `--spacing-24` |
+| 28 | 28px | `--spacing-28` |
 | 32 | 32px | `--spacing-32` |
 | 40 | 40px | `--spacing-40` |
 | 48 | 48px | `--spacing-48` |
-| 64 | 64px | `--spacing-64` |
+| 72 | 72px | `--spacing-72` |
 | 80 | 80px | `--spacing-80` |
-| 128 | 128px | `--spacing-128` |
-| 160 | 160px | `--spacing-160` |
+| 88 | 88px | `--spacing-88` |
+| 96 | 96px | `--spacing-96` |
+| 104 | 104px | `--spacing-104` |
+| 152 | 152px | `--spacing-152` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| tags | 9999px |
-| cards | 8px |
-| images | 18px |
-| nav-pills | 32px |
-| buttons-lg | 40px |
-| buttons-sm | 24px |
+| cards | 4px |
+| badges | 100px |
+| inputs | 8px |
+| buttons | 12px |
+| buttonsPill | 9999px |
+
+### Shadows
+
+| Name | Value | Token |
+|------|-------|-------|
+| sm | `rgba(0, 0, 0, 0.16) 0px 2px 4px 0px` | `--shadow-sm` |
 
 ### Layout
 
 - **Page max-width:** 1200px
-- **Section gap:** 80px
-- **Card padding:** 32px
-- **Element gap:** 8-16px
+- **Section gap:** 80-120px
+- **Element gap:** 16px
 
 ## Components
 
-### Top Navigation Bar
-**Role:** Persistent site navigation
+### Primary CTA Button
+**Role:** Main conversion action — 'Get started for free'
 
-Horizontal bar on #f0f0eb background. Left: logo + dropdown menu items (Platform, Customers, Partnerships, Resources). Right: text link (Pricing), language selector (EN), ghost Login button (outlined pill, 32px radius), and filled Demo button (Ink #111110, white text, 32px radius, 12px 20px padding). Height ~64px.
+Background #f73b3b, text #fff7fd (warm white), border-radius 12px, padding 16px 32px. Booton weight 600 at 18px. No border. The coral against dark backgrounds is the loudest element in the hierarchy.
 
-### Dark Hero Section
-**Role:** Primary landing section
+### Dark Pill Icon Button
+**Role:** Media controls and compact icon actions in dark sections
 
-Full-bleed #042a2b background with centered content. Display heading at 80–96px Cranny weight 300, white text, -0.67px letter-spacing. Subtext at 18px ABC Diatype weight 400, white at ~80% opacity. Button row below with 16px gap. Optional centered product preview image with 18px radius and 80% width constraint.
+Background #390a1a, border-radius 9999px, padding 12px all sides. Square-ish pill with icon only. #651a39 variant used for hover/active state.
 
-### Filled Dark Button
-**Role:** Primary action
+### Sign Up Nav Button
+**Role:** Primary nav conversion CTA
 
-Ink (#111110) background, white text, ABC Diatype 14px weight 500, 0.14px letter-spacing. Padding 12px 20px, border-radius 24px (compact) or 40px (large). No border, no shadow. Used for 'Book demo' and 'Demo' CTAs.
+Background #651a39 (Plum Mid), text white, border-radius 12px, padding 12px 20px. Sits in sticky white nav — creates a warm burgundy-to-plum contrast against #faf8f7 nav background.
 
-### Ghost Button
-**Role:** Secondary action
+### Eyebrow Label
+**Role:** Section category tags above hero headings
 
-Transparent background with 1px border in white (on dark hero) or Ink (on light sections). ABC Diatype 14px weight 400, 0.14px letter-spacing. Padding 12px 20px, border-radius 24px. Includes optional arrow icon (▷) after label. Used for 'See the platform', 'Login'.
+Brett typeface, 18px, 0.04em letter-spacing, #f73b3b (On-Air Coral) on dark surfaces, uppercase. No background, no border. Used exclusively to introduce section headings.
 
-### Logo Bar
-**Role:** Social proof / partner display
+### Feature Card — Blush
+**Role:** Feature description cards in light sections
 
-Horizontal row of partner logos on cream canvas, evenly distributed. Logos in black or grayscale, no color treatment. Comfortable spacing between logos, sits as a full-width strip between hero and feature sections.
+Background #f1eaed (Blush Mist), border-radius 4px, padding 24px 24px 32px, no shadow. Booton 600 for card title at 20px, Booton 400 for body at 16px, #1a1a1a text.
 
-### Feature Heading Block
-**Role:** Section introduction
+### Feature Card — Peach
+**Role:** Alternate feature cards with warmer tint
 
-Centered text stack on cream canvas. Heading at 40–61px Cranny weight 300–400, Ink color. Subtext at 18px ABC Diatype weight 400, Graphite (#575753). Gap between heading and subtext: 16–24px. Section padding: 80px vertical.
+Background #ffe8db (Pale Peach), border-radius 4px, padding 24px 24px 32px, no shadow. Same typography treatment as Blush card.
 
-### Upload Drop Zone
-**Role:** File interaction surface
+### Testimonial Card
+**Role:** Social proof quotes in grid layout on dark background
 
-Dashed border (1px, #cbcbc5), cream background, 8px radius. Centered icon + label stack. ABC Diatype 18px weight 400 for label, Graphite color. Minimum height ~320px.
+Background #583f4a (Muted Plum), border-radius 4px, padding 24px. Booton 400 at 16px, text #faf8f7. Subtle border-color #907580. No shadow.
 
-### Media Library Card
-**Role:** Content container for image grid
+### AI Chat Interface Card
+**Role:** Product UI preview showing Underlord AI assistant
 
-White (#ffffff) surface, 8px radius, 32px internal padding. Contains breadcrumb header (Nobrand > Libraries > Media in 14px ABC Diatype, #575753 with chevron separators) and 4×2 image grid below.
+Background #ffffff, border-radius 12px, box-shadow rgba(0,0,0,0.16) 0px 2px 4px. Inner message bubbles use #cdcdfe (muted violet) for AI messages, #8787e0 for send button. Booton 400 at 16px.
 
-### Overlapping Image Tile
-**Role:** Gallery thumbnail
+### Nav Bar
+**Role:** Sticky top navigation
 
-18px border-radius, no border. Arranged in grid with 2–3° random rotation and ~8px overlap between adjacent tiles. Creates a casual, editorial scrapbook feel rather than a rigid grid.
+Background #faf8f7, border-bottom #e5e7eb 1px. Text #1a1a1a at 16px Booton 400. Dropdown chevrons as inline icons. Max-height 50px. Contains wordmark (Descript logo with stacked-lines icon in #f73b3b), text nav links, and Sign Up pill button in #651a39.
 
-### Pill Tag
-**Role:** Filter or metadata label
+### Social Proof Logo Strip
+**Role:** Trust logos (Canva, Figma, Spotify, etc.)
 
-White background, 1px border in Pale Stone (#cbcbc5), ABC Diatype 12–14px weight 400, Ink text. Fully rounded (9999px radius). Padding 6px 12px. Used for format tags (PNG) and action labels (Magic hour).
+Full-width band on #390a1a background. Logos rendered in #faf8f7 or desaturated white at reduced opacity. Booton 400 16px label text above in #a28993.
 
-### Breadcrumb
-**Role:** Navigation path indicator
+### Category Tag Badge
+**Role:** Filter tags and feature category pills
 
-Inline horizontal list, 14px ABC Diatype weight 400. Items in Graphite (#575753) separated by chevron (›) in Ash Gray (#bfbfb8). First item preceded by small logo icon. No background, sits at top of content cards.
+Border 1px solid #907580, background transparent, border-radius 100px, padding 6px 12px. Booton 400 at 14-16px, text #faf8f7 on dark / #1a1a1a on light. Used in Awards card to show product category labels.
 
-### CTA Card with Glass Overlay
-**Role:** Action prompt on image
+### Awards Recognition Card
+**Role:** G2 award display in testimonials section
 
-Semi-transparent panel (rgba(255,255,255,0.85)) with 18px radius overlaid on hero photography. Contains pill tags and a Signal Orange action button. The orange button is a small square with rounded corners (8px) and a white sparkle/star icon — the only place where orange carries visual weight.
+Background #faf8f7, border-radius 4px, padding 24px. Contains G2 badge images, year label in #f73b3b (Brett 18px), category tag badges with transparent background and #907580 borders.
 
 ## Do's and Don'ts
 
 ### Do
-- Use Cranny weight 300 for all display headlines — the whisper-soft serif is the brand's typographic signature
-- Set all interface text in ABC Diatype with 0.0100em positive tracking (0.14px at 14px, 0.18px at 18px)
-- Use #f0f0eb Warm Parchment as the page canvas; reserve #ffffff Gallery White exclusively for cards sitting on the canvas
-- Apply 8px radius to all content cards, 24–40px radius to buttons (24px compact, 40px hero-scale)
-- Use #ff3b00 Signal Orange only for small functional moments (active tags, icon accents, single CTA button) — never for large fills or backgrounds
-- Maintain 80px section gaps on the cream canvas; use the dark #042a2b surface sparingly for full-bleed editorial moments
-- Separate components with 1px hairline borders in Ink (#111110) rather than drop shadows
+- Use Gamuth Display weight 400 for all H1/H2 hero headlines — never bold or weight 700
+- Precede every major section heading with a Brett 18px, 0.04em tracked eyebrow label in #f73b3b
+- Apply #f73b3b background with 12px border-radius and 16px/32px padding for all primary CTAs
+- Pair #390a1a dark sections immediately with #faf8f7 light sections — maintain alternating band rhythm
+- Use 4px border-radius for all cards; reserve 12px for floating UI components and modals
+- Set Booton letter-spacing to −0.02em (negative) across all body sizes — never neutral or positive tracking except in Brett eyebrows
+- Use #583f4a as the elevated card surface on dark #390a1a backgrounds — never pure black or white cards on dark sections
 
 ### Don't
-- Don't use drop shadows or elevation stacks — depth comes from warm neutral layering and hairline borders only
-- Don't use Cranny for body text or interface labels — it is a display face only; pair with ABC Diatype
-- Don't apply Signal Orange to large fills, page sections, or text — it loses meaning when used at scale
-- Don't use pure #000000 for text or borders — Ink (#111110) is the structural black; reserve #000000 for SVG fills only
-- Don't center-align body copy or multi-line text longer than 60 characters — display headlines and short labels only
-- Don't use standard 4px or 6px radii on cards — the system uses 8px minimum for content surfaces
-- Don't introduce additional chromatic accents; the system is warm-monochrome with one orange voice
+- Never use a pure white (#ffffff) page background — all light surfaces use #faf8f7 (Warm Parchment)
+- Never apply Gamuth Display to body copy, captions, or UI labels — it is heading-only at 40px minimum
+- Never use the coral CTA (#f73b3b) for more than one button per screen — it functions as a single focal signal
+- Never add drop shadows to section cards — background-color contrast alone defines elevation on card surfaces
+- Never use a generic sans-serif substitute for Booton without applying −0.02em letter-spacing — positive or zero tracking breaks the warmth
+- Never place green, blue, or teal semantic colors in the UI — the system has no cool-hued semantic states; use only the warm coral/burgundy/violet palette
+- Never use border-radius above 12px on cards or sections — 9999px is reserved exclusively for compact icon pill buttons
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Canvas | `#f0f0eb` | Base page background — warm cream replaces stark white |
-| 1 | Card | `#ffffff` | Content cards, feature panels sitting on the canvas |
-| 2 | Elevated Card | `#e1e1db` | Secondary grouped content, subtle background variation |
-| 3 | Dark Surface | `#042a2b` | Hero sections and editorial dark moments |
+| 0 | Studio Dark | `#190308` | Deepest background — used behind logo strip and page footer |
+| 1 | Broadcast Burgundy | `#390a1a` | Hero and primary dark sections — dominant dark surface |
+| 2 | Muted Plum | `#583f4a` | Cards and elevated containers on dark backgrounds |
+| 3 | Warm Parchment | `#faf8f7` | Light section backgrounds, nav bar — the opposing pole to the dark surfaces |
+| 4 | Blush Mist | `#f1eaed` | Cards and containers on light section backgrounds |
+| 5 | Pure White | `#ffffff` | UI components like chat cards that need maximum contrast on any surface |
 
 ## Elevation
 
-The system deliberately avoids drop shadows as a structural tool. Depth is communicated through warm neutral layering (#f0f0eb → #ffffff → #e1e1db), hairline borders in #111110, and the occasional dark-teal surface (#042a2b) for dramatic contrast. Components sit on flat planes separated by 1px borders rather than lifted by shadow.
+- **AI Chat Card:** `rgba(0, 0, 0, 0.16) 0px 2px 4px 0px`
+- **Nav Dropdown:** `rgba(0, 0, 0, 0.16) 0px 2px 4px 0px`
 
 ## Imagery
 
-Image-forward and editorial: full-bleed cinematic photography in dark hero sections (lifestyle, atmospheric, often silhouetted figures against skies), contained 18px-radius image grids with slight rotation and overlap (2 rows of 4 in the media library view), and brand-asset thumbnails presented as gallery objects. Photography is warm-toned, high-contrast, and treated as content rather than decoration — the images ARE the page, not illustrations of it. No flat illustration system; visuals are either photographic or absent.
+Product UI screenshots are the primary visual asset — shown as floating cards partially cropped, overlapping, presented at perspective to simulate depth. No lifestyle photography in screenshots; the product interface IS the visual. UI previews show the Descript editor with real transcript text, building credibility through product exposure. G2 badge art (flat, illustrative award icons) appears in the social proof section. Icons use a filled-with-outline hybrid style at approximately 20-24px, monocolor matching the surface text color. The Underlord AI chat component is showcased as a standalone card with a clean white background floating against the dark hero — product-as-hero framing. All imagery is contained within rounded-corner cards (12px) rather than full-bleed, maintaining the 'exhibit behind glass' feel.
 
 ## Layout
 
-Max-width 1200px centered content on a warm cream canvas. The page opens with a full-bleed dark hero (#042a2b background) containing a centered serif headline at 80–96px, a subtext line, and two buttons (filled + ghost). Below, sections alternate on the cream canvas with generous 80px vertical gaps. Logo bars sit as horizontal strips with comfortable spacing. Feature sections use centered headline → subtext → visual stack. The media library view shows a 4×2 image grid with intentional 2–3° rotation and overlap between tiles, framed by a single rounded card container.
+Max-width approximately 1200px, centered with generous horizontal padding. Hero is full-bleed #390a1a burgundy dark spanning 100vh with centered headline stack and single CTA. Below hero, alternating dark (#390a1a) and light (#faf8f7) horizontal bands create a clear rhythm — dark for brand immersion, light for feature explanation. Feature sections use 2-3 column card grids with 24px gaps. Testimonials use a 2-column card grid on dark background with an awards card occupying the left column. Social proof logo strip is full-bleed single row between hero and feature sections. Navigation is sticky white bar at top with left-aligned wordmark and right-aligned utility links + CTA button. Section headings are always centered with eyebrow label above and subtext below, max-width ~640px for readability.
 
 ## Agent Prompt Guide
 
-## Quick Color Reference
-- Canvas/page background: #f0f0eb (Warm Parchment)
-- Card surface: #ffffff (Gallery White)
-- Primary text & borders: #111110 (Ink)
-- Secondary text: #575753 (Graphite Warm)
-- Dark hero surface: #042a2b (Deep Teal)
-- Accent (small functional moments only): #ff3b00 (Signal Orange)
-- primary action: #111110 (filled action)
+**Quick Color Reference**
+- Page background (light): #faf8f7
+- Page background (dark): #390a1a
+- Primary body text: #1a1a1a
+- Primary CTA: #f73b3b
+- Border / divider: #e5e7eb (light surfaces), #907580 (dark surfaces)
+- Accent / AI feature: #8787e0
 
-## Example Component Prompts
+**Example Component Prompts**
 
-1. **Dark Hero Section**: Full-bleed #042a2b background, centered. Display headline at 80px Cranny weight 300, #ffffff, letter-spacing -0.56px. Subtext at 18px ABC Diatype weight 400, white at 85% opacity. Two buttons below with 16px gap: filled Ink (#111110, white text, 24px radius, 12px 20px padding) and ghost (transparent, 1px white border, white text, 24px radius, 12px 20px padding).
+1. Hero Section (dark): Full-width #390a1a background. Eyebrow label in Brett 18px #f73b3b, 0.04em letter-spacing, uppercase. Headline in Gamuth Display weight 400 at 88px, #faf8f7, line-height 1.1, centered. Subtext in Booton 400 18px #a28993, max-width 560px centered. Single CTA button: #f73b3b background, #ffffff text, Booton 600 18px, 12px radius, 16px top/bottom 32px left/right padding.
 
-2. **Feature Section Block**: Cream #f0f0eb background, 80px vertical padding. Centered heading at 40px Cranny weight 400, #111110, 0.40px letter-spacing. Subtext at 18px ABC Diatype weight 400, #575753, 16px gap below heading. Max content width 640px.
+2. Feature Card (light section): Background #f1eaed, border-radius 4px, padding 24px 24px 32px. Title in Booton 600 20px #1a1a1a. Body in Booton 400 16px #1a1a1a, line-height 1.5. No shadow, no border.
 
-3. **Media Library Card**: White #ffffff surface, 8px radius, 32px padding. Breadcrumb at top in 14px ABC Diatype #575753 separated by › in #bfbfb8. Below: 4-column image grid with 18px-radius tiles, 8px gaps, optional 2–3° rotation on each tile.
+3. Testimonial Card (dark section): Background #583f4a, border-radius 4px, padding 24px, border 1px #907580. Quote text in Booton 400 16px #faf8f7, line-height 1.56. Author name in Booton 600 16px #faf8f7 with small avatar circle.
 
-4. **Top Navigation Bar**: #f0f0eb background, 64px height. Left cluster: logo + ABC Diatype 14px weight 500 nav items in #111110 with 24px gaps. Right cluster: text link (Pricing), language selector, ghost Login button (1px #111110 border, 32px radius, 12px 16px padding), filled Demo button (#111110 bg, white text, 32px radius, 12px 16px padding).
+4. Nav Bar: Background #faf8f7, 1px bottom border #e5e7eb. Left: Descript wordmark with #f73b3b icon. Center: Booton 400 16px #1a1a1a nav links with dropdown arrows. Right: 'Sign in' in Booton 400 16px #1a1a1a, 'Sign up' button in #651a39 background, #ffffff text, 12px radius, 12px 20px padding.
 
-5. **Pill Tag Filter**: White background, 1px border in #cbcbc5, 9999px radius, 6px 12px padding. ABC Diatype 14px weight 400 in #111110. For the orange variant: #ff3b00 background, white text, no border, 8px radius (square-ish, not pill) with a small white sparkle icon.
+5. Section Eyebrow + Heading (light section): Eyebrow in Brett 400 18px #f73b3b, 0.04em tracking, centered. Heading in Gamuth Display 400 56px #1a1a1a, line-height 1.1, centered, margin-top 8px. Subtext in Booton 400 18px #1a1a1a at 70% opacity, max-width 560px centered, margin-top 16px.
+
+## Three-Font Discipline
+
+This system uses exactly three typefaces with non-overlapping roles — a strict hierarchy:
+
+1. **Gamuth Display** — headings only (40px+). Never in UI, never in body, never in captions.
+2. **Brett** — eyebrow labels only (18px, tracked wide). Never for body, never for headings.
+3. **Booton** — everything else: nav, body, buttons, cards, captions, UI text.
+
+Violating these boundaries — e.g. using Gamuth Display for a card title at 24px, or Brett for a body paragraph — breaks the system's editorial authority. Substitute fonts should maintain this same three-tier structure.
 
 ## Similar Brands
 
-- **Webflow** — Same dark-hero-into-light-sections rhythm with large editorial display type and warm neutrals
-- **Linear** — Comfortable 8px-base density, hairline borders on flat surfaces, and restraint around color
-- **Pitch** — Editorial serif headlines paired with a single warm accent color and image-forward presentations
-- **Arc Browser** — Warm cream canvas with deep dark contrast sections and oversized editorial typography
-- **Notion** — Comfortable spacing, soft card radii, and a calm near-monochrome palette with minimal elevation
+- **Rive** — Same mixed dark/light banded layout with a single vivid accent color on otherwise neutral-dark hero sections
+- **Framer** — Custom editorial serif for SaaS hero headlines combined with product-UI-as-hero visual strategy
+- **Loom** — Creator-tool SaaS with dark brand sections, coral/warm CTAs, and video product screenshot previews
+- **Pitch** — Deep dark brand color as primary surface with warm off-white light sections and editorial type scale
+- **Runway ML** — AI creative tool using dark theatrical hero + single bright CTA + product interface showcase as primary imagery
 
 ## Quick Start
 
@@ -254,97 +271,101 @@ Max-width 1200px centered content on a warm cream canvas. The page opens with a 
 ```css
 :root {
   /* Colors */
-  --color-warm-parchment: #f0f0eb;
-  --color-gallery-white: #ffffff;
-  --color-soft-linen: #e1e1db;
-  --color-mist-gray: #d7d7cf;
-  --color-pale-stone: #cbcbc5;
-  --color-ash-gray: #bfbfb8;
-  --color-graphite-warm: #575753;
-  --color-charcoal-warm: #464643;
-  --color-ink: #111110;
-  --color-signal-orange: #ff3b00;
-  --color-deep-teal: #042a2b;
+  --color-broadcast-burgundy: #390a1a;
+  --color-on-air-coral: #f73b3b;
+  --color-hot-take-red: #ff5340;
+  --color-plum-mid: #651a39;
+  --color-deep-violet: #0c0b5f;
+  --color-soft-violet: #8787e0;
+  --color-pale-peach: #ffe8db;
+  --color-blush-mist: #f1eaed;
+  --color-studio-black: #190308;
+  --color-ink-dark: #1a1a1a;
+  --color-warm-parchment: #faf8f7;
+  --color-pure-white: #ffffff;
+  --color-dusty-rose: #a28993;
+  --color-border-mauve: #907580;
+  --color-fog-gray: #e5e7eb;
+  --color-muted-plum: #583f4a;
+  --color-steel-mauve: #d1c7cb;
 
   /* Typography — Font Families */
-  --font-cranny: 'Cranny', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-abc-diatype: 'ABC Diatype', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-satoshi: 'Satoshi', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-cabinetgrotesk: 'Cabinetgrotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-booton: 'Booton', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-gamuth-display: 'Gamuth Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brett: 'Brett', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 14px;
-  --leading-caption: 1.3;
-  --tracking-caption: 0.14px;
-  --text-body: 18px;
-  --leading-body: 1.35;
-  --tracking-body: 0.18px;
+  --text-caption: 16px;
+  --leading-caption: 1.5;
+  --tracking-caption: -0.32px;
+  --text-body-sm: 18px;
+  --leading-body-sm: 1.56;
+  --tracking-body-sm: -0.36px;
+  --text-body: 20px;
+  --leading-body: 1.5;
+  --tracking-body: -0.4px;
   --text-subheading: 24px;
-  --leading-subheading: 1.3;
-  --tracking-subheading: 0.24px;
-  --text-heading-sm: 32px;
+  --leading-subheading: 1.33;
+  --tracking-subheading: -0.48px;
+  --text-heading-sm: 40px;
   --leading-heading-sm: 1.2;
-  --tracking-heading-sm: 0.32px;
-  --text-heading: 40px;
+  --text-heading: 56px;
   --leading-heading: 1.1;
-  --tracking-heading: 0.4px;
-  --text-heading-lg: 61px;
-  --leading-heading-lg: 1;
-  --tracking-heading-lg: -0.43px;
-  --text-display: 80px;
-  --leading-display: 0.95;
-  --tracking-display: -0.56px;
-  --text-display-xl: 96px;
-  --leading-display-xl: 0.91;
-  --tracking-display-xl: -0.67px;
+  --text-display: 88px;
+  --leading-display: 1.1;
 
   /* Typography — Weights */
-  --font-weight-light: 300;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
 
   /* Spacing */
-  --spacing-unit: 8px;
+  --spacing-unit: 4px;
+  --spacing-4: 4px;
   --spacing-8: 8px;
+  --spacing-12: 12px;
   --spacing-16: 16px;
+  --spacing-20: 20px;
   --spacing-24: 24px;
+  --spacing-28: 28px;
   --spacing-32: 32px;
   --spacing-40: 40px;
   --spacing-48: 48px;
-  --spacing-64: 64px;
+  --spacing-72: 72px;
   --spacing-80: 80px;
-  --spacing-128: 128px;
-  --spacing-160: 160px;
+  --spacing-88: 88px;
+  --spacing-96: 96px;
+  --spacing-104: 104px;
+  --spacing-152: 152px;
 
   /* Layout */
   --page-max-width: 1200px;
-  --section-gap: 80px;
-  --card-padding: 32px;
-  --element-gap: 8-16px;
+  --section-gap: 80-120px;
+  --element-gap: 16px;
 
   /* Border Radius */
   --radius-md: 4px;
   --radius-lg: 8px;
   --radius-xl: 12px;
-  --radius-2xl: 18px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
-  --radius-3xl-3: 40px;
+  --radius-full: 100px;
+  --radius-full-2: 9999px;
 
   /* Named Radii */
-  --radius-tags: 9999px;
-  --radius-cards: 8px;
-  --radius-images: 18px;
-  --radius-nav-pills: 32px;
-  --radius-buttons-lg: 40px;
-  --radius-buttons-sm: 24px;
+  --radius-cards: 4px;
+  --radius-badges: 100px;
+  --radius-inputs: 8px;
+  --radius-buttons: 12px;
+  --radius-buttonspill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: rgba(0, 0, 0, 0.16) 0px 2px 4px 0px;
 
   /* Surfaces */
-  --surface-canvas: #f0f0eb;
-  --surface-card: #ffffff;
-  --surface-elevated-card: #e1e1db;
-  --surface-dark-surface: #042a2b;
+  --surface-studio-dark: #190308;
+  --surface-broadcast-burgundy: #390a1a;
+  --surface-muted-plum: #583f4a;
+  --surface-warm-parchment: #faf8f7;
+  --surface-blush-mist: #f1eaed;
+  --surface-pure-white: #ffffff;
 }
 ```
 
@@ -353,69 +374,75 @@ Max-width 1200px centered content on a warm cream canvas. The page opens with a 
 ```css
 @theme {
   /* Colors */
-  --color-warm-parchment: #f0f0eb;
-  --color-gallery-white: #ffffff;
-  --color-soft-linen: #e1e1db;
-  --color-mist-gray: #d7d7cf;
-  --color-pale-stone: #cbcbc5;
-  --color-ash-gray: #bfbfb8;
-  --color-graphite-warm: #575753;
-  --color-charcoal-warm: #464643;
-  --color-ink: #111110;
-  --color-signal-orange: #ff3b00;
-  --color-deep-teal: #042a2b;
+  --color-broadcast-burgundy: #390a1a;
+  --color-on-air-coral: #f73b3b;
+  --color-hot-take-red: #ff5340;
+  --color-plum-mid: #651a39;
+  --color-deep-violet: #0c0b5f;
+  --color-soft-violet: #8787e0;
+  --color-pale-peach: #ffe8db;
+  --color-blush-mist: #f1eaed;
+  --color-studio-black: #190308;
+  --color-ink-dark: #1a1a1a;
+  --color-warm-parchment: #faf8f7;
+  --color-pure-white: #ffffff;
+  --color-dusty-rose: #a28993;
+  --color-border-mauve: #907580;
+  --color-fog-gray: #e5e7eb;
+  --color-muted-plum: #583f4a;
+  --color-steel-mauve: #d1c7cb;
 
   /* Typography */
-  --font-cranny: 'Cranny', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-abc-diatype: 'ABC Diatype', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-satoshi: 'Satoshi', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-cabinetgrotesk: 'Cabinetgrotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-booton: 'Booton', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-gamuth-display: 'Gamuth Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brett: 'Brett', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 14px;
-  --leading-caption: 1.3;
-  --tracking-caption: 0.14px;
-  --text-body: 18px;
-  --leading-body: 1.35;
-  --tracking-body: 0.18px;
+  --text-caption: 16px;
+  --leading-caption: 1.5;
+  --tracking-caption: -0.32px;
+  --text-body-sm: 18px;
+  --leading-body-sm: 1.56;
+  --tracking-body-sm: -0.36px;
+  --text-body: 20px;
+  --leading-body: 1.5;
+  --tracking-body: -0.4px;
   --text-subheading: 24px;
-  --leading-subheading: 1.3;
-  --tracking-subheading: 0.24px;
-  --text-heading-sm: 32px;
+  --leading-subheading: 1.33;
+  --tracking-subheading: -0.48px;
+  --text-heading-sm: 40px;
   --leading-heading-sm: 1.2;
-  --tracking-heading-sm: 0.32px;
-  --text-heading: 40px;
+  --text-heading: 56px;
   --leading-heading: 1.1;
-  --tracking-heading: 0.4px;
-  --text-heading-lg: 61px;
-  --leading-heading-lg: 1;
-  --tracking-heading-lg: -0.43px;
-  --text-display: 80px;
-  --leading-display: 0.95;
-  --tracking-display: -0.56px;
-  --text-display-xl: 96px;
-  --leading-display-xl: 0.91;
-  --tracking-display-xl: -0.67px;
+  --text-display: 88px;
+  --leading-display: 1.1;
 
   /* Spacing */
+  --spacing-4: 4px;
   --spacing-8: 8px;
+  --spacing-12: 12px;
   --spacing-16: 16px;
+  --spacing-20: 20px;
   --spacing-24: 24px;
+  --spacing-28: 28px;
   --spacing-32: 32px;
   --spacing-40: 40px;
   --spacing-48: 48px;
-  --spacing-64: 64px;
+  --spacing-72: 72px;
   --spacing-80: 80px;
-  --spacing-128: 128px;
-  --spacing-160: 160px;
+  --spacing-88: 88px;
+  --spacing-96: 96px;
+  --spacing-104: 104px;
+  --spacing-152: 152px;
 
   /* Border Radius */
   --radius-md: 4px;
   --radius-lg: 8px;
   --radius-xl: 12px;
-  --radius-2xl: 18px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
-  --radius-3xl-3: 40px;
+  --radius-full: 100px;
+  --radius-full-2: 9999px;
+
+  /* Shadows */
+  --shadow-sm: rgba(0, 0, 0, 0.16) 0px 2px 4px 0px;
 }
 ```

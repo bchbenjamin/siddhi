@@ -34,8 +34,8 @@ async function handleResponse<T>(res: Response, path: string): Promise<T> {
   if (res.status === 401 && path !== '/auth/login') {
     // The login page intentionally calls /auth/me without a session.
     // Redirect only when an authenticated page loses its session.
-    if (window.location.pathname !== '/login') {
-      window.location.href = '/login';
+    if (path !== '/auth/me' && path !== '/auth/refresh' && path !== '/auth/logout' && !['/login', '/forgot-password', '/reset-password'].includes(window.location.pathname)) {
+      window.dispatchEvent(new Event('siddhi:session-expired'));
     }
     throw new ApiError(401, 'Session expired');
   }
@@ -71,6 +71,16 @@ function buildUrl(path: string, params?: RequestOptions['params']): string {
   return url.pathname + url.search;
 }
 
+let refreshInFlight: Promise<boolean> | undefined;
+function refreshOnce(): Promise<boolean> {
+  if (!refreshInFlight) {
+    refreshInFlight = fetch(buildUrl('/auth/refresh'), { method: 'POST', credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(15000) })
+      .then(response => response.ok)
+      .finally(() => { refreshInFlight = undefined; });
+  }
+  return refreshInFlight;
+}
+
 async function request<T>(path: string, opts: RequestOptions = {}, allowRefresh = true): Promise<T> {
   const { body, params, headers = {}, ...rest } = opts;
 
@@ -91,17 +101,15 @@ async function request<T>(path: string, opts: RequestOptions = {}, allowRefresh 
   const url = buildUrl(path, params);
   const res = await fetch(url, {
     credentials: 'include',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(30000),
     headers: finalHeaders,
     body: finalBody,
     ...rest,
   });
 
-  if (res.status === 401 && allowRefresh && path !== '/auth/refresh' && path !== '/auth/login') {
-    const refreshResponse = await fetch(buildUrl('/auth/refresh'), {
-      method: 'POST',
-      credentials: 'include',
-    });
-    if (refreshResponse.ok) {
+  if (res.status === 401 && allowRefresh && path !== '/auth/refresh' && path !== '/auth/login' && path !== '/auth/logout') {
+    if (await refreshOnce()) {
       return request<T>(path, opts, false);
     }
   }

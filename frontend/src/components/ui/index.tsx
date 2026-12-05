@@ -4,11 +4,11 @@
 import React from 'react';
 const { useCallback, useEffect, useId, useRef } = React;
 import type { ElementType } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Inbox, AlertCircle, X } from 'lucide-react';
 import { RATING_LABELS } from '../../lib/utils';
 
 // --- Button ---
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'inverse' | 'inverse-outline';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -20,15 +20,19 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-maroon text-white hover:bg-maroon-dark active:scale-[0.98] border-transparent rounded-[1000px] shadow-xs',
+    'bg-plum-mid text-white hover:bg-maroon active:scale-[0.98] border-transparent rounded-xl',
   secondary:
-    'bg-accent-soft text-deep-blue hover:bg-sky-blue/20 active:scale-[0.98] border border-sky-blue/30 rounded-[100px]',
+    'bg-accent-soft text-deep-blue hover:bg-sky-blue/20 active:scale-[0.98] border border-sky-blue/30 rounded-xl',
   outline:
-    'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-[100px]',
+    'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-xl',
   ghost:
-    'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-[100px]',
+    'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-xl',
+  inverse:
+    'bg-white text-maroon border border-transparent hover:bg-blush-mist active:scale-[0.98]',
+  'inverse-outline':
+    'bg-white/10 text-white border border-white/50 hover:bg-white/20 hover:border-white active:scale-[0.98]',
   danger:
-    'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-[1000px]',
+    'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-xl',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -49,13 +53,14 @@ export function Button({
   return (
     <button
       className={`
-        inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-full px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
+        siddhi-action inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-xl px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
         transition-colors duration-150 focus-visible:outline-none
         focus-visible:ring-2 focus-visible:ring-burnt-amber focus-visible:ring-offset-1
         disabled:opacity-50 disabled:cursor-not-allowed
         ${variantClasses[variant]} ${sizeClasses[size]} ${className}
       `}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       {loading && <Loader2 size={14} className="shrink-0 animate-spin" aria-hidden="true" />}
@@ -73,7 +78,7 @@ interface CardProps {
 
 export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={`bg-white border border-mist-gray rounded-lg p-6 shadow-[0_1px_3px_rgba(26,26,31,0.04)] transition-colors duration-200 ${className}`}>
+    <Tag className={`siddhi-surface bg-white border border-mist-gray rounded-md p-6 transition-colors duration-200 ${className}`}>
       {children}
     </Tag>
   );
@@ -81,29 +86,29 @@ export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
 
 // --- StatusBadge ---
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  approved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  draft: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  in_review: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  archived: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  not_started: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  in_progress: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  achieved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  not_achieved: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  on_hold: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  scheduled: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  revision_required: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  pending: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  rejected: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  acknowledged: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  present: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  absent: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  leave: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  other: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
+  active: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  approved: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  draft: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  in_review: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  archived: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  not_started: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  in_progress: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  achieved: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  not_achieved: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  on_hold: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  scheduled: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  revision_required: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  pending: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  rejected: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  acknowledged: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  present: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  absent: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  leave: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  other: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] || 'bg-[#f1f3f7] text-muted-text border border-mist-gray';
+  const color = STATUS_COLORS[status] || 'bg-[#f1eaed] text-muted-text border border-mist-gray';
   const label = status.replace(/_/g, ' ');
   return (
     <span
@@ -125,8 +130,9 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-      <p className="text-lg font-medium text-slate-gray mb-1">{title}</p>
+    <div className="siddhi-empty flex flex-col items-center justify-center py-12 px-4 text-center">
+      <Inbox size={26} strokeWidth={1.5} className="mb-3 text-muted-text" aria-hidden="true" />
+      <p className="text-lg font-semibold text-ink mb-1">{title}</p>
       {description && (
         <p className="text-sm text-muted-text max-w-sm mb-4">{description}</p>
       )}
@@ -138,7 +144,7 @@ export function EmptyState({
 // --- LoadingState ---
 export function LoadingState({ message = 'Loading…' }: { message?: string }) {
   return (
-    <div className="flex items-center justify-center py-16">
+    <div className="siddhi-loading flex items-center justify-center py-12" role="status" aria-live="polite">
       <Loader2 size={20} className="animate-spin text-burnt-amber mr-2" aria-hidden="true" />
       <span className="text-sm text-slate-gray">{message}</span>
     </div>
@@ -148,7 +154,8 @@ export function LoadingState({ message = 'Loading…' }: { message?: string }) {
 // --- ErrorState ---
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 text-center">
+    <div className="siddhi-error flex flex-col items-center justify-center py-12 px-4 text-center" role="alert">
+      <AlertCircle size={24} strokeWidth={1.5} className="text-error-text mb-3" aria-hidden="true" />
       <p className="text-sm text-error-text mb-3">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
@@ -170,9 +177,9 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
+    <div className="siddhi-page-heading flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
       <div>
-        <h1 className="text-2xl font-medium text-ink-black tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-normal text-ink-black tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-slate-gray mt-0.5">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2 flex-wrap">{actions}</div>}
@@ -197,13 +204,14 @@ interface DataTableProps<T> {
 
 export function DataTable<T>({ columns, data, keyExtractor, onRowClick }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-mist-gray bg-white shadow-[0_1px_3px_rgba(26,26,31,0.04)]">
+    <div className="siddhi-table overflow-x-auto rounded-md border border-mist-gray bg-white" tabIndex={0} role="region" aria-label="Scrollable data table">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-maroon/20 bg-maroon">
             {columns.map((col) => (
               <th
                 key={col.key}
+                scope="col"
                 className={`px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wide ${col.className || ''}`}
               >
                 {col.header}
@@ -216,6 +224,8 @@ export function DataTable<T>({ columns, data, keyExtractor, onRowClick }: DataTa
             <tr
               key={keyExtractor(row)}
               className={`border-b border-mist-gray/70 last:border-0 even:bg-zebra-blue hover:bg-accent-soft/75 transition-colors duration-150 ${onRowClick ? 'cursor-pointer' : ''}`}
+              tabIndex={onRowClick ? 0 : undefined}
+              onKeyDown={onRowClick ? event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onRowClick(row); } } : undefined}
               onClick={() => onRowClick?.(row)}
             >
               {columns.map((col) => (
@@ -243,6 +253,7 @@ interface ModalProps {
 
 export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-w-lg' }: ModalProps) {
   const modalId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const close = useCallback(() => {
@@ -253,9 +264,19 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-
   useEffect(() => {
     if (!open) return;
     window.history.pushState({ ...(window.history.state ?? {}), __siddhiModal: modalId }, '', window.location.href);
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = panelRef.current;
+    const focusable = () => Array.from(panel?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]') ?? []).filter(el => el.getClientRects().length > 0);
+    const focusFrame = window.requestAnimationFrame(() => { (panel?.querySelector<HTMLElement>("input:not([disabled]), textarea:not([disabled]), select:not([disabled])") ?? focusable()[0] ?? panel)?.focus(); });
     const handlePopState = () => onCloseRef.current();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); close(); }
+      if (event.key === 'Tab') {
+        const items = focusable(); const first = items[0]; const last = items[items.length - 1];
+        if (!first) { event.preventDefault(); panel?.focus(); }
+        else if (event.shiftKey && (document.activeElement === first || !panel?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !panel?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('keydown', handleKeyDown);
@@ -266,6 +287,8 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-
       window.removeEventListener('keydown', handleKeyDown);
       if (window.history.state?.__siddhiModal === modalId) window.history.back();
       document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(focusFrame);
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [open, modalId, close]);
 
@@ -276,24 +299,24 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-
       onClick={(e) => e.target === e.currentTarget && close()}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
+      aria-labelledby={modalId+"-title"}
     >
-      <div className={`bg-white rounded-lg border border-mist-gray shadow-xl w-full ${maxWidth} max-h-[90vh] flex flex-col animate-modal-in overflow-hidden`}>
+      <div ref={panelRef} tabIndex={-1} className={`siddhi-dialog-panel bg-white rounded-xl border border-mist-gray shadow-xl w-full ${maxWidth} max-h-[90dvh] flex flex-col animate-modal-in overflow-hidden`}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-mist-gray bg-zebra-blue/60">
-          <h2 id="modal-title" className="text-lg font-medium text-maroon">
+          <h2 id={modalId+"-title"} className="text-lg font-medium text-maroon">
             {title}
           </h2>
           <button
             onClick={close}
             aria-label="Close dialog"
-            className="text-slate-gray hover:text-maroon transition-colors"
+            className="siddhi-icon-button text-slate-gray hover:text-maroon transition-colors"
           >
-            ×
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-2 px-6 py-4 border-t border-mist-gray bg-zebra-blue/40">{footer}</div>
+          <div className="flex flex-wrap justify-end gap-2 px-6 py-4 border-t border-mist-gray bg-zebra-blue/40">{footer}</div>
         )}
       </div>
     </div>
@@ -336,7 +359,7 @@ export function Input({
   return (
     <input
       className={`w-full px-3 py-2 text-sm border rounded-lg bg-white text-ink-black
-        placeholder:text-muted-text focus:outline-none focus:ring-2 focus:ring-deep-violet/30
+        placeholder:text-muted-text focus:ring-2 focus:ring-deep-violet/30
         ${error ? 'border-burgundy' : 'border-pale-sage'} ${className}`}
       {...props}
     />
@@ -351,7 +374,7 @@ export function Textarea({
   return (
     <textarea
       className={`w-full px-3 py-2 text-sm border rounded-lg bg-white text-ink-black
-        placeholder:text-muted-text focus:outline-none focus:ring-2 focus:ring-deep-violet/30
+        placeholder:text-muted-text focus:ring-2 focus:ring-deep-violet/30
         resize-y min-h-20
         ${error ? 'border-burgundy' : 'border-pale-sage'} ${className}`}
       {...props}
@@ -474,4 +497,19 @@ export function ConfirmDialog({
       <p className="text-sm text-slate-gray">{message}</p>
     </Modal>
   );
+}
+
+export function LearningSummary({ summary }: { summary: { total_students: number; active_plans: number; total_goals: number; achieved_goals: number } }) {
+  const metrics = [
+    ['Students', summary.total_students], ['Active IEPs', summary.active_plans],
+    ['Learning goals', summary.total_goals], ['Goals achieved', summary.achieved_goals],
+  ] as const;
+  const percent = summary.total_goals > 0 ? Math.round(100 * summary.achieved_goals / summary.total_goals) : null;
+  return <section className="siddhi-learning-summary" aria-label="Learning overview">
+    <dl className="siddhi-metric-strip">{metrics.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value.toLocaleString('en-IN')}</dd></div>)}</dl>
+    <div className="siddhi-attainment">
+      <div><h2>Goal attainment</h2><p>{summary.achieved_goals} of {summary.total_goals} goals achieved</p></div>
+      {percent !== null ? <div className="siddhi-attainment-chart"><progress aria-label="Goal attainment" value={Math.min(summary.achieved_goals, summary.total_goals)} max={summary.total_goals}/><span>{percent}%</span></div> : <p>No goals recorded yet</p>}
+    </div>
+  </section>;
 }

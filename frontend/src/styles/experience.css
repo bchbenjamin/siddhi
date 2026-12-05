@@ -1,0 +1,107 @@
+/* Internal UI: docs/DESIGN.md, editorial hierarchy and functional motion. */
+:root { --siddhi-ease: cubic-bezier(.22,1,.36,1); --siddhi-radius: 4px; }
+.siddhi-workspace, .siddhi-auth { background: #faf8f7; color: #1a1a1a; letter-spacing: -.02em; }
+.siddhi-workspace .workspace-header { border-bottom: 1px solid #e5e7eb; box-shadow: none; }
+.siddhi-workspace .workspace-page { min-width: 0; }
+.siddhi-workspace .workspace-page h2, .siddhi-workspace .workspace-page h3, .siddhi-workspace .workspace-page h4 { font-family: 'Source Sans 3 Variable', sans-serif; font-weight: 600; }
+.siddhi-surface { border-radius: 4px; box-shadow: none; }
+.siddhi-page-heading { padding-bottom: 20px; border-bottom: 1px solid #e5e7eb; }
+.siddhi-page-heading h1 { font-family: 'Fraunces Variable', Georgia, serif; font-size: clamp(2.5rem,4vw,3.5rem); font-weight: 400; line-height: 1.1; color: #390a1a; }
+.siddhi-eyebrow { font: 400 .75rem/1.5 'Space Mono', monospace; letter-spacing: .04em; color: #a32138; margin-bottom: 8px; }
+.siddhi-action { border-radius: 12px; transition: background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 120ms var(--siddhi-ease); }
+.siddhi-action:focus-visible,.card-interactive:focus-visible { outline: 3px solid #0c0b5f; outline-offset: 3px; }
+.siddhi-workspace-hero { border-radius: 4px; box-shadow: none; padding: clamp(20px,4vw,36px); }
+.siddhi-workspace-hero h1 { font-family: 'Fraunces Variable',Georgia,serif; font-size: clamp(2.5rem,4vw,3.5rem); line-height: 1.12; font-weight: 400; letter-spacing: 0; }
+.siddhi-sidebar nav a { border-radius: 4px; box-shadow: none; }
+.siddhi-sidebar nav a[aria-current="page"] { position: relative; }
+.siddhi-sidebar nav a[aria-current="page"]::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:3px; background:#f73b3b; border-radius:2px; }
+.siddhi-table th { background: #390a1a; }
+.siddhi-table td { vertical-align: middle; }
+.siddhi-auth-panel { border-radius:12px; box-shadow: 0 2px 4px #00000029; }
+.siddhi-auth-title { font-family: 'Fraunces Variable', Georgia, serif; font-size: 2.5rem; font-weight:400; line-height:1.1; }
+.siddhi-auth .siddhi-action[type="submit"] { background:#f73b3b; color:#190308; }
+.siddhi-auth .siddhi-action[type="submit"]:hover { background:#ff5340; }
+.siddhi-student-home > section { border-radius:4px; box-shadow:none; }
+.siddhi-student-home > section > div { overflow-wrap:anywhere; }
+.siddhi-workspace [role="dialog"] > div { border-radius:12px; box-shadow:0 2px 4px #00000029; }
+@media (prefers-reduced-motion:no-preference) {
+ .siddhi-mobile-drawer { animation:siddhi-drawer-in 220ms var(--siddhi-ease) both; }
+}
+@keyframes siddhi-drawer-in { from {transform:translateX(-100%);} to {transform:translateX(0);} }
+@media (prefers-reduced-motion:reduce) {
+ .siddhi-action,.card-interactive { transform:none !important; }
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none !important; }
+}
+
+/* Editorial workspace metrics: real counts, one shared presentation. */
+.siddhi-workspace,.siddhi-auth { color-scheme:light; accent-color:#651a39; caret-color:#651a39; }
+.siddhi-workspace .workspace-header { height:64px; }
+.siddhi-workspace .siddhi-page-heading h1 { font-size:clamp(2rem,3.4vw,3rem); text-wrap:balance; }
+.siddhi-dashboard-intro { padding:8px 0 20px; border-bottom:1px solid #d1c7cb; }
+.siddhi-dashboard-intro h1 { font-size:clamp(2.25rem,4vw,3.25rem); line-height:1.12; text-wrap:balance; }
+.siddhi-learning-summary { margin-bottom:32px; background:#f1eaed; border-top:3px solid #390a1a; }
+.siddhi-metric-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; }
+.siddhi-metric-strip > div { padding:clamp(14px,2.5vw,24px); border-right:1px solid #d1c7cb; min-width:0; }
+.siddhi-metric-strip > div:last-child { border-right:0; }
+.siddhi-metric-strip dt { color:#583f4a; font-size:15px; font-weight:600; }
+.siddhi-metric-strip dd { color:#390a1a; font-size:clamp(1.75rem,3vw,2.75rem); font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2; margin-top:6px; overflow-wrap:anywhere; }
+.siddhi-attainment { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:18px 24px; border-top:1px solid #d1c7cb; }
+.siddhi-attainment h2 { font-size:17px; }
+.siddhi-attainment p { color:#583f4a; font-size:14px; }
+.siddhi-attainment-chart { flex:1 1 220px; max-width:440px; display:flex; align-items:center; gap:12px; font-variant-numeric:tabular-nums; color:#390a1a; font-weight:600; }
+.siddhi-attainment-chart progress { width:100%; height:8px; accent-color:#651a39; }
+.siddhi-attainment-chart progress::-webkit-progress-bar { background:#d1c7cb; border-radius:8px; }
+.siddhi-attainment-chart progress::-webkit-progress-value { background:#651a39; border-radius:8px; }
+@media(max-width:640px) {
+ .siddhi-metric-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .siddhi-metric-strip > div:nth-child(2) { border-right:0; }
+ .siddhi-metric-strip > div:nth-child(-n+2) { border-bottom:1px solid #d1c7cb; }
+ .siddhi-attainment { padding:16px; }
+}
+.siddhi-directory-list { border-top:1px solid #d1c7cb; border-bottom:1px solid #d1c7cb; background:#fff; }
+.siddhi-directory-row { display:flex; gap:14px; align-items:center; padding:14px 16px; min-height:68px; border-bottom:1px solid #e5e7eb; text-decoration:none; color:#1a1a1a; transition:background-color 130ms ease; }
+.siddhi-directory-row:last-child { border-bottom:0; }
+.siddhi-directory-row:hover { background:#f1eaed; }
+.siddhi-directory-avatar { width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#f1eaed; color:#651a39; font-weight:600; }
+.siddhi-directory-row:focus-visible { outline:2px solid #0c0b5f; outline-offset:-3px; }
+.siddhi-empty { border:1px dashed #d1c7cb; background:#faf8f7; }
+.siddhi-error { border:1px solid #eac3b6; background:#fff7f3; }
+.siddhi-table { scrollbar-color:#d1c7cb #faf8f7; }
+.siddhi-table tbody tr:focus-visible { outline:2px solid #0c0b5f; outline-offset:-2px; }
+.siddhi-table th { text-transform:none; letter-spacing:0; font-size:14px; white-space:nowrap; }
+.siddhi-icon-button { display:grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:8px; }
+.siddhi-icon-button:hover { background:#f1eaed; }
+.siddhi-workspace input:not([type=checkbox]):not([type=radio]),.siddhi-workspace textarea,.siddhi-workspace select,.siddhi-auth input { font-size:16px; }
+.siddhi-workspace button:focus-visible,.siddhi-workspace a:focus-visible { outline:2px solid #0c0b5f; outline-offset:3px; }
+.siddhi-sidebar a:focus-visible { outline-color:#ffe8db; outline-offset:2px; }
+.siddhi-sidebar nav { gap:6px; }
+.siddhi-workspace .siddhi-dialog-panel { outline:none; }
+@media(max-width:640px) {
+ .siddhi-directory-row { padding:12px; gap:10px; }
+ .siddhi-workspace .siddhi-dialog-panel { max-height:calc(100dvh - 32px); }
+}
+
+/* Popmotion moves the single active marker without affecting layout. */
+.siddhi-sidebar .siddhi-nav-indicator { position:absolute; top:0; left:7px; height:24px; width:3px; background:#f73b3b; border-radius:3px; z-index:2; pointer-events:none; visibility:hidden; }
+.siddhi-sidebar.workspace-sidebar nav a[aria-current="page"]::before { display:none; }
+.siddhi-sidebar nav a { transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; }
+.siddhi-route-content { min-width:0; }
+.siddhi-class-link { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:1px solid #d1c7cb; border-radius:4px; padding:14px 16px; color:#390a1a; text-decoration:none; transition:background-color 140ms ease,border-color 140ms ease; min-height:68px; }
+.siddhi-class-link strong { display:block; font-size:16px; font-weight:600; }
+.siddhi-class-link small { display:block; color:#583f4a; font-size:13px; margin-top:2px; }
+.siddhi-class-link > span:last-child { flex:none; font-size:20px; transition:transform 150ms ease; }
+.siddhi-class-link:hover { border-color:#651a39; background:#f1eaed; }
+@media(prefers-reduced-motion:no-preference) and (hover:hover) { .siddhi-class-link:hover > span:last-child { transform:translateX(3px); } }
+
+/* The sidebar surface belongs to the document, not the viewport. Only its
+   navigation stays sticky; the footer sits at the actual end of the page. */
+.siddhi-workspace { min-height:100vh; min-height:100svh; align-items:stretch; }
+.siddhi-workspace .workspace-sidebar { min-height:0; }
+.siddhi-workspace .workspace-sidebar-sticky {
+  position:sticky; top:0; max-height:100vh; max-height:100dvh;
+}
+.siddhi-workspace .workspace-column { min-height:0; }
+.siddhi-workspace .workspace-header { flex-shrink:0; }
+
+/* Dark banners require a visible focus ring against the surrounding burgundy. */
+.siddhi-workspace-hero .siddhi-action:focus-visible { outline:2px solid #fffaf6; outline-offset:3px; }

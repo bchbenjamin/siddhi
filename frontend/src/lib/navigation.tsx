@@ -8,10 +8,6 @@ import type { Role } from '../types';
 import { useAuth } from '../app/AuthContext';
 
 type NavigationDirection = 'forward' | 'back';
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { finished: Promise<void> };
-};
-
 function resolveInternalPath(path: string) {
   const url = new URL(path, window.location.href);
   if (url.origin !== window.location.origin) return null;
@@ -37,38 +33,9 @@ export function navigateTo(path: string, options?: { replace?: boolean; directio
     else window.history.pushState(null, '', destination);
   };
 
-  if (options?.transition === false) {
-    update();
-    return;
-  }
-  withViewTransition(update, options?.direction ?? 'forward');
-}
-
-export function withViewTransition(update: () => void, direction: NavigationDirection = 'forward') {
-  if (typeof document === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    update();
-    return;
-  }
-
-  const root = document.documentElement;
-  const viewDocument = document as ViewTransitionDocument;
-  root.dataset.navigationDirection = direction;
-  if (!viewDocument.startViewTransition) {
-    update();
-    delete root.dataset.navigationDirection;
-    return;
-  }
-
-  try {
-    const transition = viewDocument.startViewTransition(update);
-    const clearDirection = () => {
-      if (root.dataset.navigationDirection === direction) delete root.dataset.navigationDirection;
-    };
-    void transition.finished.then(clearDirection, clearDirection);
-  } catch {
-    update();
-    delete root.dataset.navigationDirection;
-  }
+  // Update history synchronously; animate only after React commits the destination.
+  window.document.documentElement.dataset.navigationDirection = options?.transition === false ? 'none' : options?.direction ?? 'forward';
+  update();
 }
 
 const featurePreloaders: Record<string, () => Promise<unknown>> = {
@@ -165,7 +132,7 @@ export function prefetchNavigation(path: string, role?: Role | null) {
 }
 
 export function useNavigate() {
-  return React.useCallback((path: string, options?: { replace?: boolean; direction?: NavigationDirection }) => {
+  return React.useCallback((path: string, options?: { replace?: boolean; direction?: NavigationDirection; transition?: boolean }) => {
     navigateTo(path, options);
   }, []);
 }

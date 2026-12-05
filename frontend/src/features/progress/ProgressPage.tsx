@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useParams } from '../../lib/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -34,7 +34,16 @@ const TERM_LABELS: Record<string, string> = {
   final: 'Final',
 };
 
-const CHART_COLORS = ['#701923', '#4d99d9', '#c43f30', '#2e5c9e', '#d99933'];
+const CHART_COLOR = '#651a39';
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(cb: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener('change', cb);
+  return () => query.removeEventListener('change', cb);
+}
+const getReducedMotion = () => window.matchMedia(motionQuery).matches;
+const getServerReducedMotion = () => true;
 
 function GoalProgressCard({
   summary,
@@ -45,6 +54,7 @@ function GoalProgressCard({
   canAdd: boolean;
   onAddEntry: (goalId: string) => void;
 }) {
+  const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, getServerReducedMotion);
   const terms = ['baseline', 'term_1', 'term_2', 'term_3', 'final'];
   const chartData: Array<{ term: string; rating: number }> = terms
     .map(t => ({ term: TERM_LABELS[t], rating: summary[t as 'baseline' | 'term_1' | 'term_2' | 'term_3' | 'final'] }))
@@ -52,16 +62,16 @@ function GoalProgressCard({
 
   return (
     <Card>
-      <div className="flex items-start justify-between mb-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="text-xs font-medium text-charcoal-warm uppercase">{summary.domain}</span>
             <StatusBadge status={summary.goal_status} />
           </div>
           <p className="text-sm text-ink-black">{summary.annual_goal}</p>
         </div>
         {canAdd && (
-          <Button size="sm" variant="outline" className="ml-2 flex-shrink-0" onClick={() => onAddEntry(summary.goal_id)}>
+          <Button size="sm" variant="outline" className="flex-shrink-0" onClick={() => onAddEntry(summary.goal_id)}>
             <Plus size={14} /> Add Progress
           </Button>
         )}
@@ -91,18 +101,18 @@ function GoalProgressCard({
 
       {/* Chart */}
       {chartData.length > 0 && (
-        <div aria-label="Progress chart" role="img">
-          <ResponsiveContainer width="100%" height={80}>
+        <div role="group" aria-label="Progress chart and ratings">
+          <ResponsiveContainer width="100%" height={156}>
             <BarChart data={chartData} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#dbdee6" />
-              <XAxis dataKey="term" tick={{ fontSize: 10, fill: '#6b7080' }} axisLine={false} tickLine={false} />
-              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 10, fill: '#6b7080' }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
+              <XAxis dataKey="term" tick={{ fontSize: 12, fill: '#69505d' }} axisLine={false} tickLine={false} />
+              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 12, fill: '#69505d' }} axisLine={false} tickLine={false} />
               <Tooltip
                 formatter={(v: number) => [RATING_LABELS[v] || v, 'Rating']}
-                contentStyle={{ fontSize: 11, border: '1px solid #dbdee6', borderRadius: 6 }}
+                contentStyle={{ fontSize: 11, border: '1px solid #e5e7eb', borderRadius: 6 }}
               />
-              <Bar dataKey="rating" radius={[4, 4, 0, 0]}>
-                {chartData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
+              <Bar dataKey="rating" radius={[3, 3, 0, 0]} isAnimationActive={!reducedMotion} animationDuration={280} animationEasing="ease-out">
+                {chartData.map((_, i) => <Cell key={i} fill={CHART_COLOR} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>

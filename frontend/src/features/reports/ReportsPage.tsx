@@ -5,7 +5,7 @@ import { api, downloadBlob } from '../../lib/api';
 import type { ReportsSummary } from '../../types';
 import { useAuth } from '../../app/AuthContext';
 import {
-  PageHeader, Card, LoadingState, ErrorState, Button, Modal,
+  PageHeader, LearningSummary, LoadingState, ErrorState, Button, Modal,
   Field, Input
 } from '../../components/ui';
 import { getErrorMessage, todayISODate } from '../../lib/utils';
@@ -24,7 +24,7 @@ export default function ReportsPage() {
   const [includeDiagnosis, setIncludeDiagnosis] = useState(false);
   const [includeGuardianContact, setIncludeGuardianContact] = useState(false);
 
-  const { data: summary, isLoading, error } = useQuery<ReportsSummary>({
+  const { data: summary, isLoading, error, refetch } = useQuery<ReportsSummary>({
     queryKey: ['reports-summary', user?.active_role ?? 'unknown'],
     queryFn: () => api.get('/reports/summary'),
   });
@@ -68,38 +68,21 @@ export default function ReportsPage() {
         />
 
         {isLoading && <LoadingState />}
-        {error && <ErrorState message="Unable to load report summary." />}
+        {error && <ErrorState message="Unable to load report summary." onRetry={() => refetch()} />}
 
         {summary && (
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-stagger">
-              <Card className="p-4 text-center bg-[#f9e8ea] border-maroon/25 card-interactive">
-                <p className="text-2xl font-bold text-maroon">{summary.total_students}</p>
-                <p className="text-xs font-semibold text-maroon/80 uppercase tracking-wide mt-1">Students</p>
-              </Card>
-              <Card className="p-4 text-center bg-[#e2effc] border-sky-blue/35 card-interactive">
-                <p className="text-2xl font-bold text-deep-blue">{summary.active_plans}</p>
-                <p className="text-xs font-semibold text-deep-blue/80 uppercase tracking-wide mt-1">Active IEPs</p>
-              </Card>
-              <Card className="p-4 text-center bg-[#fdf1dc] border-gold/35 card-interactive">
-                <p className="text-2xl font-bold text-[#7c510d]">{summary.total_goals}</p>
-                <p className="text-xs font-semibold text-[#9a6714] uppercase tracking-wide mt-1">Total Goals</p>
-              </Card>
-              <Card className="p-4 text-center bg-[#e3f6eb] border-good/30 card-interactive">
-                <p className="text-2xl font-bold text-[#127a38]">{summary.achieved_goals}</p>
-                <p className="text-xs font-semibold text-[#127a38] uppercase tracking-wide mt-1">Goals Achieved</p>
-              </Card>
-            </div>
+            <LearningSummary summary={summary} />
 
             {summary.students.length > 0 && (
               <>
                 <h2 className="text-base font-semibold text-maroon mb-3">Student Summary</h2>
-                <div className="overflow-x-auto rounded-lg border border-mist-gray bg-white shadow-xs">
+                <div className="siddhi-table overflow-x-auto rounded-md border border-mist-gray bg-white" tabIndex={0} role="region" aria-label="Student report table">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-maroon/20 bg-maroon text-white">
                         {['Student', 'Grade', 'Disability', 'IEP', 'Goals', 'Achieved', 'Attainment %'].map(h => (
-                          <th key={h} className="px-4 py-3 text-left text-xs text-white font-semibold uppercase tracking-wide">{h}</th>
+                          <th key={h} scope="col" className="px-4 py-3 text-left text-xs text-white font-semibold uppercase tracking-wide">{h}</th>
                         ))}
                       </tr>
                     </thead>

@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from '../../lib/navigation';
+import { useNavigate, Link } from '../../lib/navigation';
 import { api } from '../../lib/api';
 import type { ReportsSummary } from '../../types';
 import { useAuth } from '../../app/AuthContext';
-import { Card, LoadingState, ErrorState, StatusBadge } from '../../components/ui';
-import { Users, BookOpen, TrendingUp, ClipboardCheck } from 'lucide-react';
+import { LearningSummary, LoadingState, ErrorState, StatusBadge } from '../../components/ui';
+
 
 export default function StaffDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { data, isLoading, error } = useQuery<ReportsSummary>({
+  const { data, isLoading, error, refetch } = useQuery<ReportsSummary>({
     queryKey: ['reports-summary', user?.active_role ?? 'unknown'],
     queryFn: () => api.get('/reports/summary'),
   });
@@ -29,47 +29,17 @@ export default function StaffDashboard() {
   return (
     <>
       <div className="max-w-5xl mx-auto">
-        <div className="mb-6 rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-5 text-white shadow-md animate-fade-up">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-soft">{roleName} · Dashboard</p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-white">{greeting}</h1>
+        <div className="mb-6 siddhi-dashboard-intro">
+          <p className="text-sm font-medium text-muted-text capitalize">{roleName} · Dashboard</p>
+          <h1 className="mt-1 font-display text-maroon">{greeting}</h1>
         </div>
 
         {isLoading && <LoadingState />}
-        {error && <ErrorState message="Unable to load dashboard data." />}
+        {error && <ErrorState message="Unable to load dashboard data." onRetry={() => refetch()} />}
 
         {data && (
           <>
-            {/* Summary tiles */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-stagger">
-              <Card className="p-4 border-maroon/25 bg-[#f9e8ea] card-interactive">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-maroon text-white shadow-xs"><Users size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-maroon uppercase tracking-wide">Students</span>
-                </div>
-                <p className="text-2xl font-bold text-maroon">{data.total_students}</p>
-              </Card>
-              <Card className="p-4 border-sky-blue/35 bg-[#e2effc] card-interactive">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-deep-blue text-white shadow-xs"><BookOpen size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-deep-blue uppercase tracking-wide">Active IEPs</span>
-                </div>
-                <p className="text-2xl font-bold text-deep-blue">{data.active_plans}</p>
-              </Card>
-              <Card className="p-4 border-gold/35 bg-[#fdf1dc] card-interactive">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold text-white shadow-xs"><TrendingUp size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-[#9a6714] uppercase tracking-wide">Total Goals</span>
-                </div>
-                <p className="text-2xl font-bold text-[#7c510d]">{data.total_goals}</p>
-              </Card>
-              <Card className="p-4 border-good/30 bg-[#e3f6eb] card-interactive">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-good text-white shadow-xs"><ClipboardCheck size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-[#127a38] uppercase tracking-wide">Achieved</span>
-                </div>
-                <p className="text-2xl font-bold text-[#127a38]">{data.achieved_goals}</p>
-              </Card>
-            </div>
+            <LearningSummary summary={data} />
 
             {showClassOverview ? (
               <section className="animate-fade-up">
@@ -78,14 +48,13 @@ export default function StaffDashboard() {
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-deep-blue border border-sky-blue/30">{classes.length} classes</span>
                 </div>
                 {classes.length === 0 ? <p className="text-sm text-graphite">No active students registered yet.</p> : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 animate-stagger">
-                    {classes.map((item, idx) => {
-                      const accents = ['border-l-maroon', 'border-l-deep-blue', 'border-l-sky-blue', 'border-l-teal', 'border-l-gold', 'border-l-purple'];
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {classes.map((item) => {
                       return (
-                        <button key={item.grade_class} onClick={() => navigate(`/students?grade_class=${encodeURIComponent(item.grade_class)}`)} className={`flex items-center justify-between gap-3 rounded-lg border border-mist-gray border-l-4 ${accents[idx % accents.length]} bg-gallery-white p-4 text-left card-interactive`}>
-                          <span className="min-w-0"><span className="block text-sm font-semibold text-ink">{item.grade_class}</span><span className="mt-1 block text-xs text-graphite">{item.count} {item.count === 1 ? 'student' : 'students'}</span></span>
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-deep-blue" aria-hidden="true">→</span>
-                        </button>
+                        <Link key={item.grade_class} to={`/students?grade_class=${encodeURIComponent(item.grade_class)}`} className="siddhi-class-link">
+                          <span className="min-w-0"><strong>{item.grade_class}</strong><small>{item.count} {item.count === 1 ? 'student' : 'students'}</small></span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
                       );
                     })}
                   </div>

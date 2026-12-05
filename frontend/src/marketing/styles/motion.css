@@ -1,0 +1,173 @@
+/* One actual surface morphs from each name pill into its profile. */
+.landing-site .team-morph-stage {
+  position:relative; padding:16px 0 calc(24px + var(--morph-space,0px));
+  transition:padding-bottom 360ms cubic-bezier(.22,1,.36,1); overflow-anchor:none;
+}
+.landing-site .team-morph-row { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; position:relative; }
+.landing-site .morph-slot { position:relative; min-width:0; flex:none; }
+.landing-site .morph-sizer,.landing-site .morph-name { font:400 18px/1.3 var(--font-gamuth-display); }
+.landing-site .morph-sizer { display:block; padding:13px 20px; visibility:hidden; white-space:nowrap; }
+.landing-site .morph-shell {
+  position:absolute; z-index:1; left:0; top:0; width:100%; height:100%;
+  border:1px solid #d1c7cb; border-radius:28px; background:#fffaf6; color:#390a1a;
+  overflow:hidden; box-shadow:0 2px 8px #390a1a0b;
+  transition:left 360ms cubic-bezier(.22,1,.36,1),top 360ms cubic-bezier(.22,1,.36,1),
+    width 360ms cubic-bezier(.22,1,.36,1),height 360ms cubic-bezier(.22,1,.36,1),
+    border-radius 360ms cubic-bezier(.22,1,.36,1),background-color 180ms,box-shadow 180ms;
+}
+.landing-site .morph-shell[data-expanded=true] {
+  z-index:3; left:var(--morph-x,0px); top:var(--morph-y,0px); width:var(--morph-width,100%);
+  height:var(--morph-height,100%); border-radius:24px; background:#f1eaed; box-shadow:0 12px 32px #390a1a15;
+}
+.landing-site .morph-shell[data-snap=true] { transition:none; }
+.landing-site .morph-name { position:absolute; inset:0 0 auto; width:100%; height:100%; display:block; color:inherit; background:transparent; border:0; text-align:left; cursor:pointer; }
+.landing-site .morph-name>span { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; transition:top 300ms cubic-bezier(.22,1,.36,1),left 300ms cubic-bezier(.22,1,.36,1),transform 300ms cubic-bezier(.22,1,.36,1),font-size 300ms; }
+.landing-site .morph-shell[data-expanded=true] .morph-name { height:64px; }
+.landing-site .morph-shell[data-expanded=true] .morph-name>span { top:20px; left:22px; transform:none; font-size:27px; line-height:1.1; }
+.landing-site .morph-close { position:absolute; right:20px; top:22px; opacity:0; pointer-events:none; }
+.landing-site .morph-shell[data-expanded=true] .morph-close { opacity:1; }
+.landing-site .morph-shell:has(:focus-visible) { outline:2px solid #0c0b5f; outline-offset:3px; }
+.landing-site .morph-shell:not([data-expanded=true]):hover { background:#f1eaed; border-color:#907580; }
+.landing-site .morph-details {
+  position:absolute; top:64px; left:0; width:var(--morph-width,400px);
+  display:grid; grid-template-columns:156px minmax(0,1fr); gap:22px; align-items:center;
+  padding:0 22px 22px; box-sizing:border-box; color:#390a1a;
+  opacity:0; visibility:hidden; pointer-events:none; transform:translateY(6px);
+  transition:opacity 120ms ease,transform 180ms ease,visibility 0s 180ms;
+}
+.landing-site .morph-shell[data-expanded=true] .morph-details {
+  opacity:1; visibility:visible; pointer-events:auto; transform:none;
+  transition:opacity 190ms 90ms ease,transform 220ms 90ms ease,visibility 0s;
+}
+.landing-site .morph-portrait { aspect-ratio:4/5; border-radius:14px; overflow:hidden; background:#d1c7cb; }
+.landing-site .morph-portrait img { display:block; width:100%; height:100%; object-fit:cover; }
+.landing-site .morph-copy { display:grid; gap:9px; min-width:0; }
+.landing-site .morph-copy p { margin:0; color:#583f4a; font-size:15px; line-height:1.45; }
+.landing-site .morph-copy .morph-eyebrow { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+.landing-site .morph-copy .morph-headline { font-weight:700; color:#390a1a; }
+.landing-site .morph-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:5px; }
+.landing-site .morph-links a { display:flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid #d1c7cb; border-radius:28px; background:#fffaf6; color:#390a1a; font-size:13px; font-weight:600; text-decoration:none; transition:background-color 150ms; }
+.landing-site .morph-links a:hover { background:#ffe8db; }
+@media(max-width:560px) {
+ .landing-site .morph-sizer,.landing-site .morph-name { font-size:15px; }
+ .landing-site .morph-sizer { padding:12px 16px; }
+ .landing-site .morph-details { grid-template-columns:90px minmax(0,1fr); gap:12px; padding:0 14px 16px; align-items:start; }
+ .landing-site .morph-copy p { font-size:13px; }
+ .landing-site .morph-shell[data-expanded=true] .morph-name>span { font-size:24px; left:14px; }
+ .landing-site .morph-links a { min-height:40px; padding:6px 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .landing-site .team-morph-stage,.landing-site .morph-shell,.landing-site .morph-name>span,.landing-site .morph-details { transition:none!important; transform:none; }
+ .landing-site .morph-shell:not([data-expanded=true]) .morph-name>span { transform:translate(-50%,-50%); }
+}
+
+/* Short, non-competing hero entrance. Keep the illustration at rest afterwards. */
+.landing-site .product-hero__copy,.landing-site .hero-visual { animation-duration:520ms; animation-timing-function:cubic-bezier(.22,1,.36,1); }
+.landing-site .hero-visual { animation-delay:70ms; }
+.landing-site .hero-collaboration__halo,.landing-site .hero-collaboration__image,.landing-site .hero-collaboration__orbit { animation:none; }
+@media(prefers-reduced-motion:reduce) {
+ .landing-site .product-hero__copy,.landing-site .hero-visual { animation:none; }
+}
+
+.landing-site .morph-shell[data-snap=true] .morph-name>span,.landing-site .morph-shell[data-snap=true] .morph-details { transition:none; }
+/* Navigation uses an animated underline, with a persistent route state. */
+.landing-site .nav-links a { position:relative; }
+.landing-site .nav-links a::after {
+ content:""; position:absolute; height:2px; bottom:-6px; left:0; right:0; background:#651a39;
+ transform:scaleX(0); transform-origin:center; transition:transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.landing-site .nav-links a[aria-current=page]::after,.landing-site .nav-links a:hover::after,.landing-site .nav-links a:focus-visible::after { transform:scaleX(1); }
+.landing-site .mobile-nav a[aria-current=page] { text-decoration:underline; text-underline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .landing-site .nav-links a::after { transition:none; } }
+
+/* Continuity: persistent navigation, gentle contact feedback and a calm sticky header. */
+.landing-site { --landing-ease:cubic-bezier(.22,1,.36,1); }
+.landing-site .site-header { transition:box-shadow 220ms ease,border-color 220ms ease; }
+.landing-site .site-header[data-scrolled=true] { box-shadow:0 3px 16px #390a1a0c; border-color:#d1c7cb; }
+.landing-site .nav-links { position:relative; }
+.landing-site .nav-links a[aria-current=page]::after { transform:scaleX(0); }
+.landing-site .nav-links a:hover::after { transform:scaleX(1); opacity:.35; }
+.landing-site .nav-current-indicator { position:absolute; height:2px; bottom:-6px; left:0; background:#651a39; pointer-events:none; border-radius:2px; }
+.landing-site .button { transition:background-color 160ms ease,transform 180ms var(--landing-ease),box-shadow 180ms ease; }
+.landing-site .button:active { transform:scale(.98); }
+.landing-site .button svg,.landing-site .about-institute__visit svg,.landing-site .gratitude-card a svg { transition:transform 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) {
+ .landing-site .button:hover svg,.landing-site .about-institute__visit:hover svg,.landing-site .gratitude-card a:hover svg { transform:translate(2px,-1px); }
+ .landing-site .button:hover { box-shadow:0 4px 12px #19030820; }
+}
+.landing-site .connected-record { transition:background-color 180ms ease; }
+.landing-site .connected-record:hover { padding-inline:2px; }
+.landing-site .connected-record>div { transition:transform 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) { .landing-site .connected-record:hover>div { transform:translateX(3px); } }
+.landing-site .menu-glyph { position:relative; display:block; width:20px; height:20px; }
+.landing-site .menu-glyph i { position:absolute; left:1px; right:1px; top:6px; height:1.5px; border-radius:2px; background:currentColor; transition:transform 220ms var(--landing-ease); }
+.landing-site .menu-glyph i:last-child { top:12px; }
+.landing-site .mobile-menu-button[aria-expanded=true] .menu-glyph i:first-child { transform:translateY(3px) rotate(45deg); }
+.landing-site .mobile-menu-button[aria-expanded=true] .menu-glyph i:last-child { transform:translateY(-3px) rotate(-45deg); }
+@media(max-width:760px) {
+ .landing-site .mobile-nav,.landing-site .mobile-nav[data-open=true] { display:grid; grid-template-rows:0fr; padding:0; gap:0; border:0; opacity:0; visibility:hidden; transition:grid-template-rows 250ms var(--landing-ease),opacity 160ms ease,visibility 0s 250ms; }
+ .landing-site .mobile-nav[data-open=true] { grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows 250ms var(--landing-ease),opacity 160ms ease,visibility 0s; }
+ .landing-site .mobile-nav-inner { min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+ .landing-site .mobile-nav-inner a { margin-inline:16px; min-height:44px; border-top:1px solid #e5e7eb; padding:8px 0; }
+ .landing-site .mobile-nav-inner a:last-child { margin-bottom:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .landing-site .site-header,.landing-site .button,.landing-site .button svg,.landing-site .connected-record,.landing-site .connected-record>div,.landing-site .menu-glyph i,.landing-site .mobile-nav,.landing-site .mobile-nav[data-open=true],.landing-site .about-institute__visit svg,.landing-site .gratitude-card a svg { transition:none!important; }
+ .landing-site .button:hover,.landing-site .button:active,.landing-site .connected-record:hover>div,.landing-site .button:hover svg,.landing-site .about-institute__visit:hover svg,.landing-site .gratitude-card a:hover svg { transform:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .landing-site .about-hero__inner,.landing-site .ngo-hero__copy,.landing-site .ngo-hero__art { animation:landing-page-enter 380ms var(--landing-ease) both; }
+ .landing-site .ngo-hero__art { animation-delay:45ms; }
+}
+@keyframes landing-page-enter { from { opacity:.65;transform:translateY(8px); } to { opacity:1;transform:none; } }
+
+/* Hover choreography. Individual transform properties compose with scroll reveals.
+   Informational cards retain their default cursor and do not pretend to be links. */
+.landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card) {
+  transition:translate 240ms var(--landing-ease),background-color 200ms ease,border-color 200ms ease,box-shadow 240ms ease;
+}
+.landing-site :is(.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow) {
+  transition:color 180ms ease,translate 220ms var(--landing-ease);
+}
+.landing-site .domain-list li { transition:background-color 180ms ease,border-color 180ms ease,translate 200ms var(--landing-ease),color 180ms ease; }
+.landing-site .workflow-step__number { transition:background-color 180ms ease,color 180ms ease,scale 220ms var(--landing-ease); }
+.landing-site .workflow-step__content { transition:translate 220ms var(--landing-ease); }
+.landing-site .workflow-step__connector { transition:opacity 200ms ease; }
+.landing-site .connected-record__tag { transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease; }
+.landing-site .policy-list li { transition:background-color 180ms ease; }
+.landing-site .policy-list strong { transition:translate 200ms var(--landing-ease); }
+.landing-site .ngo-siddhi__principles span { transition:background-color 180ms ease,color 180ms ease; }
+.landing-site :is(.hero-collaboration__image,.ngo-hero__logo,.about-institute__logo) { transition:scale 400ms var(--landing-ease); }
+.landing-site .hero-collaboration__orbit { transition:translate 340ms var(--landing-ease); }
+.landing-site .hero-collaboration__stage { transition:background-color 240ms ease; }
+.landing-site .about-institute__logo-panel { transition:border-color 240ms ease,box-shadow 240ms ease; }
+.landing-site .nav-brand-logo { transition:scale 200ms var(--landing-ease); }
+.landing-site .footer-links a,.landing-site .morph-links a,.landing-site .gratitude-card a,.landing-site .about-institute__visit { transition:color 180ms ease,background-color 180ms ease,text-decoration-color 180ms ease; }
+.landing-site .morph-links a svg:last-child { transition:translate 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) {
+  .landing-site :is(.audience-card,.ngo-impact__card,.gratitude-card):hover { background-color:#ffffff0e; border-color:#ffffff48; }
+  .landing-site :is(.capability-card,.ngo-purpose__card):hover { background-color:#fffaf6; border-color:#b49aa5; box-shadow:0 10px 26px -18px #390a1a50; }
+  .landing-site .domain-list li:hover { background-color:#f1eaed; color:#390a1a; border-color:#b49aa5; }
+  .landing-site .workflow-step:hover .workflow-step__number { background-color:#ffe8db; color:#390a1a; }
+  .landing-site .workflow-step:hover .workflow-step__connector { opacity:1; }
+  .landing-site .connected-record:hover .connected-record__tag { background-color:#390a1a; color:#fffaf6; border-color:#390a1a; }
+  .landing-site .policy-list li:hover { background-color:#ffffff0a; }
+  .landing-site .ngo-siddhi__principles span:hover { background-color:#ffe8db; color:#390a1a; }
+  .landing-site .about-institute__logo-panel:hover { border-color:#b49aa5; box-shadow:0 8px 24px -18px #390a1a50; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card):hover { translate:0 -3px; }
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card):hover > :is(.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow) { translate:3px 0; }
+  .landing-site .domain-list li:hover { translate:0 -2px; }
+  .landing-site .workflow-step:hover .workflow-step__number { scale:1.06; }
+  .landing-site .workflow-step:hover .workflow-step__content,.landing-site .policy-list li:hover strong { translate:4px 0; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__image { scale:1.025; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__orbit--top { translate:0 -4px; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__orbit--bottom { translate:0 4px; }
+  .landing-site .ngo-hero__art:hover .ngo-hero__logo,.landing-site .about-institute__logo-panel:hover .about-institute__logo { scale:1.025; }
+  .landing-site .nav-brand:hover .nav-brand-logo { scale:1.04; }
+  .landing-site .morph-links a:hover svg:last-child { translate:2px -2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card,.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow,.domain-list li,.workflow-step__number,.workflow-step__content,.workflow-step__connector,.connected-record__tag,.policy-list li,.policy-list strong,.ngo-siddhi__principles span,.hero-collaboration__image,.hero-collaboration__orbit,.hero-collaboration__stage,.ngo-hero__logo,.about-institute__logo,.about-institute__logo-panel,.nav-brand-logo,.morph-links a svg) { transition:none!important; translate:none!important; scale:none!important; }
+}

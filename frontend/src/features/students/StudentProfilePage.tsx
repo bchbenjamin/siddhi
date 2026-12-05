@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from '../../lib/navigation';
-import { api } from '../../lib/api';
+import { api, downloadBlob } from '../../lib/api';
 import type { StudentDetail } from '../../types';
 import { useAuth } from '../../app/AuthContext';
 import { LoadingState, ErrorState, Card, Avatar, Button } from '../../components/ui';
@@ -70,16 +70,14 @@ export default function StudentProfilePage() {
     setPdfError(null);
     setExportingPdf(true);
     try {
-      // Cheap logged-in call first: if the short-lived login token has expired, api.ts refreshes it
-      // here, so the plain browser download below doesn't hit a 401.
-      await api.get('/auth/me');
-      // A normal link download (the server sends Content-Disposition: attachment), same as any
-      // other website. The page stays open and the browser saves the file itself.
-      window.location.assign(`/api/v1/students/${student.id}/pdf`);
+      // Fetch through the authenticated API client so expired sessions can refresh.
+      const pdf = await api.get<Blob>(`/students/${student.id}/pdf`);
+      if (!(pdf instanceof Blob) || pdf.type !== 'application/pdf') throw new Error('The report response was not a PDF.');
+      downloadBlob(pdf, `Siddhi_${student.admission_number}.pdf`);
     } catch (err) {
       setPdfError(getErrorMessage(err));
     } finally {
-      setTimeout(() => setExportingPdf(false), 1500);
+      setExportingPdf(false);
     }
   };
 
@@ -87,7 +85,7 @@ export default function StudentProfilePage() {
     <>
       <div className="max-w-4xl mx-auto animate-fade-up">
         {/* Header Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6 rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue p-6 text-white shadow-md">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6 rounded-xl siddhi-workspace-hero bg-maroon p-6 text-white shadow-md">
           <Avatar name={student.full_name} imageUrl={student.profile_image_path} size="lg" />
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -98,11 +96,11 @@ export default function StudentProfilePage() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <Button variant="secondary" size="sm" loading={exportingPdf} onClick={handleExportPdf} className="bg-white text-maroon hover:bg-accent-soft border-transparent">
+                <Button variant="inverse" size="sm" loading={exportingPdf} onClick={handleExportPdf}>
                   <Download size={14} /> Export PDF
                 </Button>
                 {canEdit && (
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)} className="border-white/50 text-white bg-white/10 hover:bg-white/20 hover:border-white">
+                  <Button variant="inverse-outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)}>
                     Edit Profile
                   </Button>
                 )}
