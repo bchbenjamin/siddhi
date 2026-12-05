@@ -29,7 +29,8 @@ MODEL_ID = "facebook/wav2vec2-lv-60-espeak-cv-ft"
 SAMPLE_RATE = 16000
 MIN_DURATION_SEC = 0.25
 MAX_DURATION_SEC = 8.0
-MIN_RMS_ENERGY = 0.008
+MIN_RMS_ENERGY = 0.015
+MIN_PEAK_AMPLITUDE = 0.04
 CONFIDENCE_THRESHOLD = 0.45
 
 _processor = None
@@ -224,7 +225,8 @@ async def analyze(
 
     duration = len(waveform) / SAMPLE_RATE
     rms = float(np.sqrt(np.mean(np.square(waveform)))) if len(waveform) > 0 else 0.0
-    if duration < MIN_DURATION_SEC or duration > MAX_DURATION_SEC or rms < MIN_RMS_ENERGY:
+    peak = float(np.max(np.abs(waveform))) if len(waveform) > 0 else 0.0
+    if duration < MIN_DURATION_SEC or duration > MAX_DURATION_SEC or rms < MIN_RMS_ENERGY or peak < MIN_PEAK_AMPLITUDE:
         return {
             "status": "retry_audio",
             "word": word,
@@ -251,6 +253,18 @@ async def analyze(
     target_ipa = _phonemize_target(word)
     target_tokens = _tokenize_ipa(target_ipa)
     recognized_tokens = _tokenize_ipa(recognized_ipa)
+    if not recognized_tokens:
+        return {
+            "status": "retry_audio",
+            "word": word,
+            "target_phonemes": target_ipa,
+            "recognized_phonemes": "",
+            "score": 0,
+            "grade_label": "Let's try again",
+            "phoneme_diffs": [],
+            "primary_tip": "We only heard background noise. Tap the mic and say the word clearly.",
+            "encouraging_message": "No worries—let's try saying the word one more time.",
+        }
     score, diffs = _align_phonemes(target_tokens, recognized_tokens, leniency=leniency)
 
     # Mark a sound off only when model confidence exceeds threshold
