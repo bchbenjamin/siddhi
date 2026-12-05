@@ -73,21 +73,21 @@ export default function ReportsPage() {
         {summary && (
           <>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-stagger">
-              <Card className="p-4 text-center bg-[#f9e8ea] border-maroon/25 card-interactive">
+              <Card className="p-4 text-center bg-[#f1eaed] border-maroon/25 card-interactive">
                 <p className="text-2xl font-bold text-maroon">{summary.total_students}</p>
                 <p className="text-xs font-semibold text-maroon/80 uppercase tracking-wide mt-1">Students</p>
               </Card>
-              <Card className="p-4 text-center bg-[#e2effc] border-sky-blue/35 card-interactive">
+              <Card className="p-4 text-center bg-[#eeebfa] border-sky-blue/35 card-interactive">
                 <p className="text-2xl font-bold text-deep-blue">{summary.active_plans}</p>
                 <p className="text-xs font-semibold text-deep-blue/80 uppercase tracking-wide mt-1">Active IEPs</p>
               </Card>
-              <Card className="p-4 text-center bg-[#fdf1dc] border-gold/35 card-interactive">
-                <p className="text-2xl font-bold text-[#7c510d]">{summary.total_goals}</p>
-                <p className="text-xs font-semibold text-[#9a6714] uppercase tracking-wide mt-1">Total Goals</p>
+              <Card className="p-4 text-center bg-[#ffe8db] border-gold/35 card-interactive">
+                <p className="text-2xl font-bold text-[#651a39]">{summary.total_goals}</p>
+                <p className="text-xs font-semibold text-[#8c3527] uppercase tracking-wide mt-1">Total Goals</p>
               </Card>
-              <Card className="p-4 text-center bg-[#e3f6eb] border-good/30 card-interactive">
-                <p className="text-2xl font-bold text-[#127a38]">{summary.achieved_goals}</p>
-                <p className="text-xs font-semibold text-[#127a38] uppercase tracking-wide mt-1">Goals Achieved</p>
+              <Card className="p-4 text-center bg-[#f1eaed] border-good/30 card-interactive">
+                <p className="text-2xl font-bold text-[#651a39]">{summary.achieved_goals}</p>
+                <p className="text-xs font-semibold text-[#651a39] uppercase tracking-wide mt-1">Goals Achieved</p>
               </Card>
             </div>
 

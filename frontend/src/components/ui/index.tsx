@@ -20,15 +20,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-maroon text-white hover:bg-maroon-dark active:scale-[0.98] border-transparent rounded-[1000px] shadow-xs',
+    'bg-plum-mid text-white hover:bg-maroon active:scale-[0.98] border-transparent rounded-xl',
   secondary:
-    'bg-accent-soft text-deep-blue hover:bg-sky-blue/20 active:scale-[0.98] border border-sky-blue/30 rounded-[100px]',
+    'bg-accent-soft text-deep-blue hover:bg-sky-blue/20 active:scale-[0.98] border border-sky-blue/30 rounded-xl',
   outline:
-    'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-[100px]',
+    'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-xl',
   ghost:
-    'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-[100px]',
+    'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-xl',
   danger:
-    'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-[1000px]',
+    'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-xl',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export function Button({
   return (
     <button
       className={`
-        siddhi-action inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-full px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
+        siddhi-action inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-xl px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
         transition-colors duration-150 focus-visible:outline-none
         focus-visible:ring-2 focus-visible:ring-burnt-amber focus-visible:ring-offset-1
         disabled:opacity-50 disabled:cursor-not-allowed
@@ -73,7 +73,7 @@ interface CardProps {
 
 export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={`siddhi-surface bg-white border border-mist-gray rounded-lg p-6 shadow-[0_1px_3px_rgba(26,26,31,0.04)] transition-colors duration-200 ${className}`}>
+    <Tag className={`siddhi-surface bg-white border border-mist-gray rounded-md p-6 transition-colors duration-200 ${className}`}>
       {children}
     </Tag>
   );
@@ -81,29 +81,29 @@ export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
 
 // --- StatusBadge ---
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  approved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  draft: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  in_review: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  archived: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  not_started: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
-  in_progress: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  achieved: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  not_achieved: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  on_hold: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  scheduled: 'bg-accent-soft text-deep-blue border border-[#bfdcf7]',
-  revision_required: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  pending: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  rejected: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  acknowledged: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  present: 'bg-[#e8f7ee] text-[#127a38] border border-[#b8e6ca]',
-  absent: 'bg-[#fbecee] text-[#b42332] border border-[#f5c2c7]',
-  leave: 'bg-[#fef5e7] text-[#b35f00] border border-[#fae0b8]',
-  other: 'bg-[#f1f3f7] text-muted-text border border-mist-gray',
+  active: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  approved: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  draft: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  in_review: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  archived: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  not_started: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
+  in_progress: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  achieved: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  not_achieved: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  on_hold: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  scheduled: 'bg-accent-soft text-deep-blue border border-[#d1c7cb]',
+  revision_required: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  pending: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  rejected: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  acknowledged: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  present: 'bg-[#f1eaed] text-[#651a39] border border-[#d1c7cb]',
+  absent: 'bg-[#ffe8db] text-[#a32138] border border-[#edb5a9]',
+  leave: 'bg-[#ffe8db] text-[#8c3527] border border-[#eac3b6]',
+  other: 'bg-[#f1eaed] text-muted-text border border-mist-gray',
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] || 'bg-[#f1f3f7] text-muted-text border border-mist-gray';
+  const color = STATUS_COLORS[status] || 'bg-[#f1eaed] text-muted-text border border-mist-gray';
   const label = status.replace(/_/g, ' ');
   return (
     <span
@@ -172,7 +172,8 @@ export function PageHeader({
   return (
     <div className="siddhi-page-heading flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
       <div>
-        <h1 className="text-2xl font-medium text-ink-black tracking-tight">{title}</h1>
+        <p className="siddhi-eyebrow">SIDDHI / WORKSPACE</p>
+        <h1 className="text-2xl font-normal text-ink-black tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-slate-gray mt-0.5">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2 flex-wrap">{actions}</div>}
@@ -197,7 +198,7 @@ interface DataTableProps<T> {
 
 export function DataTable<T>({ columns, data, keyExtractor, onRowClick }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-mist-gray bg-white shadow-[0_1px_3px_rgba(26,26,31,0.04)]">
+    <div className="siddhi-table overflow-x-auto rounded-md border border-mist-gray bg-white">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-maroon/20 bg-maroon">
@@ -276,11 +277,11 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 'max-
       onClick={(e) => e.target === e.currentTarget && close()}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
+      aria-labelledby={modalId+"-title"}
     >
       <div className={`bg-white rounded-lg border border-mist-gray shadow-xl w-full ${maxWidth} max-h-[90vh] flex flex-col animate-modal-in overflow-hidden`}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-mist-gray bg-zebra-blue/60">
-          <h2 id="modal-title" className="text-lg font-medium text-maroon">
+          <h2 id={modalId+"-title"} className="text-lg font-medium text-maroon">
             {title}
           </h2>
           <button

@@ -21,7 +21,7 @@ function ChildFacts({ child }: { child: GuardianChildCard }) {
         <div><p className="text-[11px] uppercase tracking-[0.14em] text-graphite">Support area</p><p className="mt-1 text-sm font-medium text-ink">{child.disability_category || 'Not recorded'}</p></div>
       </div>
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 rounded-full bg-[#e8f7ee] p-2 text-good"><ShieldCheck size={17} strokeWidth={1.7} /></span>
+        <span className="mt-0.5 rounded-full bg-[#f1eaed] p-2 text-good"><ShieldCheck size={17} strokeWidth={1.7} /></span>
         <div><p className="text-[11px] uppercase tracking-[0.14em] text-graphite">IEP status</p><div className="mt-1">{child.active_iep_status ? <StatusBadge status={child.active_iep_status} /> : <span className="text-sm text-graphite">No active plan</span>}</div></div>
       </div>
       <div className="flex items-start gap-3">
@@ -86,7 +86,7 @@ export default function GuardianDashboard() {
 
   return (
     <>
-      <section className="mb-8 flex flex-col gap-2 rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-6 text-white shadow-md sm:mb-10 animate-fade-up">
+      <section className="mb-8 flex flex-col gap-2 rounded-xl siddhi-workspace-hero bg-maroon px-6 py-6 text-white shadow-md sm:mb-10 animate-fade-up">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-soft">Family workspace</p>
         <h1 className="font-display text-[36px] leading-[1.05] text-white sm:text-[48px]">Your child{children && children.length > 1 ? 'ren' : ''}</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-accent-soft/90 sm:text-base">Choose a child to open their learning and support profile.</p>

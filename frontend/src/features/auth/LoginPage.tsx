@@ -3,9 +3,9 @@ import { useNavigate } from '../../lib/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { api } from '../../lib/api';
+import { api, ApiError } from '../../lib/api';
 import { useAuth } from '../../app/AuthContext';
-import type { LoginResponse } from '../../types';
+import type { LoginResponse, User } from '../../types';
 import { Button, Field, Input } from '../../components/ui';
 
 const schema = z.object({
@@ -36,25 +36,35 @@ export default function LoginPage() {
         password: data.password,
         client_mode: mode,
       });
-      login(res.user);
-      navigate(res.user.landing_route, { replace: true });
+      // A successful password check is not enough: confirm the browser accepted the cookies.
+      let confirmed: User;
+      try { confirmed = await api.get<User>('/auth/me'); }
+      catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          throw new Error('Sign-in succeeded, but the session could not be established. Use HTTPS or localhost through an SSH tunnel, and allow session cookies.');
+        }
+        throw error;
+      }
+      if (confirmed.id !== res.user.id) throw new Error('Session verification failed. Please sign in again.');
+      login(confirmed);
+      navigate(confirmed.landing_route, { replace: true, transition: false });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Sign in failed');
     }
   }
 
   return (
-    <div className="min-h-screen bg-paper-white flex flex-col items-center justify-center px-4 py-8">
+    <div className="siddhi-auth min-h-screen bg-paper-white flex flex-col items-center justify-center px-4 py-8">
       {/* Brand */}
       <div className="mb-7 flex items-center gap-3 animate-fade-up">
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-base font-bold text-white shadow-md">S</span>
         <span className="text-base font-bold text-maroon tracking-[0.16em]">SIDDHI</span>
       </div>
 
-      <div className="w-full max-w-sm animate-fade-up">
+      <div className="w-full max-w-md animate-fade-up">
         {/* Mode selector */}
         <div
-          className="flex rounded-full border border-mist-gray p-1 mb-5 bg-white shadow-sm"
+          className="flex rounded-lg border border-mist-gray p-1 mb-5 bg-blush-mist"
           role="group"
           aria-label="Login type"
         >
@@ -63,7 +73,8 @@ export default function LoginPage() {
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`flex-1 py-1.5 text-sm font-medium rounded-full transition-all duration-150 ${mode === m
+              aria-pressed={mode === m}
+              className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${mode === m
                 ? 'bg-maroon text-white shadow-xs'
                 : 'text-slate-gray hover:text-maroon'
                 }`}
@@ -73,9 +84,9 @@ export default function LoginPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-mist-gray rounded-xl overflow-hidden shadow-[0_14px_34px_-12px_rgba(112,25,35,0.22)]">
+        <div className="siddhi-auth-panel bg-white border border-mist-gray rounded-xl overflow-hidden">
           <div className="bg-maroon px-6 py-5 text-white">
-            <h1 className="text-lg font-semibold text-white mb-1">
+            <h1 className="siddhi-auth-title text-white mb-1">
               {mode === 'guardian' ? 'Sign in as Guardian' : mode === 'student' ? 'Sign in as Student' : 'Sign in as School Staff'}
             </h1>
             <p className="text-xs text-maroon-soft">

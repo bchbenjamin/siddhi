@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { api } from '../lib/api';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { api, ApiError } from '../lib/api';
+import { queryClient } from '../lib/query-client';
 import type { User } from '../types';
 
 interface AuthState {
@@ -23,24 +24,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isAuthenticated: false,
   });
 
+  const revision = useRef(0);
   const refreshUser = useCallback(async () => {
+    const requestRevision = ++revision.current;
     try {
       const user = await api.get<User>('/auth/me');
-      setState({ user, isLoading: false, isAuthenticated: true });
-    } catch {
-      setState({ user: null, isLoading: false, isAuthenticated: false });
+      if (requestRevision === revision.current) setState({ user, isLoading: false, isAuthenticated: true });
+    } catch (error) {
+      if (requestRevision !== revision.current) return;
+      if (error instanceof ApiError && error.status === 401) setState({ user: null, isLoading: false, isAuthenticated: false });
+      else setState(previous => ({ ...previous, isLoading: false }));
     }
   }, []);
 
   useEffect(() => {
-    refreshUser();
+    // Authentication pages do not need a bootstrap session request. Starting one
+    // while credentials are being submitted can race the new session cookie.
+    const publicAuth = ['/login', '/forgot-password', '/reset-password'].includes(window.location.pathname);
+    if (publicAuth) setState(previous => ({ ...previous, isLoading: false }));
+    else void refreshUser();
+    const expired = () => { void refreshUser(); };
+    window.addEventListener("siddhi:session-expired", expired);
+    return () => { revision.current++; window.removeEventListener("siddhi:session-expired", expired); };
   }, [refreshUser]);
 
   const login = useCallback((user: User) => {
+    revision.current++;
+    queryClient.clear();
     setState({ user, isLoading: false, isAuthenticated: true });
   }, []);
 
   const logout = useCallback(async () => {
+    revision.current++;
+    queryClient.clear();
     try {
       await api.post('/auth/logout');
     } catch {

@@ -46,9 +46,9 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper-white flex flex-col items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white border border-bone rounded-xl p-6">
-        <h1 className="text-lg font-medium text-ink-black mb-2">Set New Password</h1>
+    <div className="siddhi-auth min-h-screen bg-paper-white flex flex-col items-center justify-center px-4">
+      <div className="siddhi-auth-panel w-full max-w-md bg-white border border-bone rounded-xl p-8">
+        <h1 className="siddhi-auth-title text-ink-black mb-4">Set New Password</h1>
         {success ? (
           <p className="text-sm text-slate-gray">Password reset! Redirecting to sign in…</p>
         ) : (

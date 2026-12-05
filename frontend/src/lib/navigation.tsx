@@ -165,7 +165,7 @@ export function prefetchNavigation(path: string, role?: Role | null) {
 }
 
 export function useNavigate() {
-  return React.useCallback((path: string, options?: { replace?: boolean; direction?: NavigationDirection }) => {
+  return React.useCallback((path: string, options?: { replace?: boolean; direction?: NavigationDirection; transition?: boolean }) => {
     navigateTo(path, options);
   }, []);
 }

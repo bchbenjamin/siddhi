@@ -11,23 +11,24 @@ type FormValues = z.infer<typeof schema>;
 
 export default function ForgotPasswordPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(schema),
   });
 
   async function onSubmit(data: FormValues) {
-    await api.post('/auth/forgot-password', { email: data.email });
-    setSubmitted(true);
+    setServerError(null);
+    try { await api.post('/auth/forgot-password', { email: data.email }); setSubmitted(true); }
+    catch (err) { setServerError(err instanceof Error ? err.message : 'Unable to request password reset.'); }
   }
 
   return (
-    <div className="min-h-screen bg-paper-white flex flex-col items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white border border-bone rounded-xl p-6">
-        <h1 className="text-lg font-medium text-ink-black mb-2">Reset Password</h1>
+    <div className="siddhi-auth min-h-screen bg-paper-white flex flex-col items-center justify-center px-4">
+      <div className="siddhi-auth-panel w-full max-w-md bg-white border border-bone rounded-xl p-8">
+        <h1 className="siddhi-auth-title text-ink-black mb-4">Reset Password</h1>
         {submitted ? (
           <p className="text-sm text-slate-gray">
-            If that email exists in the system, a reset link has been sent. Check your inbox or the
-            development console.
+            If that email exists in the system, a reset link has been sent. Check your inbox.
           </p>
         ) : (
           <>
@@ -38,6 +39,7 @@ export default function ForgotPasswordPage() {
               <Field label="Email" htmlFor="email" error={errors.email?.message} required>
                 <Input id="email" type="email" autoComplete="email" error={!!errors.email} {...register('email')} />
               </Field>
+              {serverError && <p role="alert" className="text-sm text-error-text">{serverError}</p>}
               <Button type="submit" className="w-full" loading={isSubmitting}>
                 Send reset link
               </Button>

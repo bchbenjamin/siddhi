@@ -12,7 +12,7 @@ export default function StudentDashboard() {
   const { user } = useAuth();
   const { data, isLoading, isError } = useQuery<StudentSelfProfile>({ queryKey: ['student-self-profile'], queryFn: () => api.get('/student/me') });
   return <div ref={motionRef} className="siddhi-student-home mx-auto w-full max-w-4xl space-y-6">
-    <div className="rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-5 text-white shadow-md">
+    <div className="rounded-xl siddhi-workspace-hero bg-maroon px-6 py-5 text-white shadow-md">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-soft">Student portal</p>
       <h1 className="mt-1 font-display text-3xl text-white">Hello, {data?.full_name ?? user?.full_name}</h1>
       <p className="mt-1 text-sm text-accent-soft/90">Your personal student profile.</p>

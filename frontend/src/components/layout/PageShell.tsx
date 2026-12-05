@@ -23,6 +23,7 @@ let historyTransitionTimeout: number | undefined;
 if (typeof window !== 'undefined') {
   window.addEventListener('popstate', (event) => {
     const hasBrowserTransition = Boolean((event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const destination = window.location.pathname;
     if (hasBrowserTransition || !committedPathname || destination === committedPathname) return;
 
@@ -141,11 +142,11 @@ export function PageShell({ children }: PageShellProps) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <button className="absolute inset-0 bg-ink/35" onClick={closeMobileNavigation} aria-label="Close navigation overlay" />
-          <div id="mobile-main-navigation" className="relative z-10 h-full"><Sidebar mobile onNavigate={() => setMobileOpen(false)} onClose={closeMobileNavigation} /></div>
+          <div id="mobile-main-navigation" className="siddhi-mobile-drawer relative z-10 h-full"><Sidebar mobile onNavigate={() => setMobileOpen(false)} onClose={closeMobileNavigation} /></div>
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="workspace-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b-2 border-maroon/15 bg-gradient-to-r from-white via-[#f2f7fd] to-maroon-soft/60 px-4 backdrop-blur-md sm:px-7 lg:px-9">
+        <header className="workspace-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b-2 border-maroon/15 bg-warm-parchment px-4 backdrop-blur-md sm:px-7 lg:px-9">
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => {
@@ -185,7 +186,7 @@ export function PageShell({ children }: PageShellProps) {
                   <ChevronDown size={13} className="text-maroon" />
                 </label>
               )}
-              <button onClick={() => navigateTo('/profile', { direction: 'forward' })} className="flex items-center gap-2 rounded-full p-1.5 pr-2 text-left transition-colors hover:bg-accent-soft" aria-label="Open my profile">
+              <button onClick={() => navigateTo(user.active_role === 'student' ? '/student' : '/profile', { direction: 'forward' })} className="flex items-center gap-2 rounded-full p-1.5 pr-2 text-left transition-colors hover:bg-accent-soft" aria-label="Open my profile">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-maroon/20 bg-maroon-soft text-xs font-semibold text-maroon">{initials(user.full_name)}</span>
                 <span className="hidden max-w-[155px] sm:block">
                   <span className="block truncate text-xs font-medium text-ink">{user.full_name}</span>

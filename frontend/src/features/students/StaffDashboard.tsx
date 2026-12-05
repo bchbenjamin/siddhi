@@ -31,7 +31,7 @@ export default function StaffDashboard() {
   return (
     <>
       <div className="max-w-5xl mx-auto">
-        <div className="mb-6 rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-5 text-white shadow-md animate-fade-up">
+        <div className="mb-6 rounded-xl siddhi-workspace-hero bg-maroon px-6 py-5 text-white shadow-md animate-fade-up">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-soft">{roleName} · Dashboard</p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-white">{greeting}</h1>
         </div>
@@ -43,33 +43,33 @@ export default function StaffDashboard() {
           <>
             {/* Summary tiles */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-stagger">
-              <Card className="p-4 border-maroon/25 bg-[#f9e8ea] card-interactive">
+              <Card className="p-4 border-maroon/25 bg-[#f1eaed] card-interactive">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-maroon text-white shadow-xs"><Users size={17} aria-hidden="true" /></span>
                   <span className="text-xs font-semibold text-maroon uppercase tracking-wide">Students</span>
                 </div>
                 <p className="text-2xl font-bold text-maroon">{data.total_students}</p>
               </Card>
-              <Card className="p-4 border-sky-blue/35 bg-[#e2effc] card-interactive">
+              <Card className="p-4 border-sky-blue/35 bg-[#eeebfa] card-interactive">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-deep-blue text-white shadow-xs"><BookOpen size={17} aria-hidden="true" /></span>
                   <span className="text-xs font-semibold text-deep-blue uppercase tracking-wide">Active IEPs</span>
                 </div>
                 <p className="text-2xl font-bold text-deep-blue">{data.active_plans}</p>
               </Card>
-              <Card className="p-4 border-gold/35 bg-[#fdf1dc] card-interactive">
+              <Card className="p-4 border-gold/35 bg-[#ffe8db] card-interactive">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold text-white shadow-xs"><TrendingUp size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-[#9a6714] uppercase tracking-wide">Total Goals</span>
+                  <span className="text-xs font-semibold text-[#8c3527] uppercase tracking-wide">Total Goals</span>
                 </div>
-                <p className="text-2xl font-bold text-[#7c510d]">{data.total_goals}</p>
+                <p className="text-2xl font-bold text-[#651a39]">{data.total_goals}</p>
               </Card>
-              <Card className="p-4 border-good/30 bg-[#e3f6eb] card-interactive">
+              <Card className="p-4 border-good/30 bg-[#f1eaed] card-interactive">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-good text-white shadow-xs"><ClipboardCheck size={17} aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-[#127a38] uppercase tracking-wide">Achieved</span>
+                  <span className="text-xs font-semibold text-[#651a39] uppercase tracking-wide">Achieved</span>
                 </div>
-                <p className="text-2xl font-bold text-[#127a38]">{data.achieved_goals}</p>
+                <p className="text-2xl font-bold text-[#651a39]">{data.achieved_goals}</p>
               </Card>
             </div>
 
