@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./variables.css";
 @import "./theme.css";
+@import "./experience.css";
 
 html {
   min-height: 100%;

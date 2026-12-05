@@ -136,7 +136,7 @@ export function PageShell({ children }: PageShellProps) {
   };
 
   return (
-    <div className="flex min-h-screen bg-warm-parchment text-ink">
+    <div className="siddhi-workspace flex min-h-screen bg-warm-parchment text-ink">
       <Sidebar />
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">

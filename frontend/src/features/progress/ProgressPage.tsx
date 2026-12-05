@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useParams } from '../../lib/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -36,6 +36,15 @@ const TERM_LABELS: Record<string, string> = {
 
 const CHART_COLORS = ['#701923', '#4d99d9', '#c43f30', '#2e5c9e', '#d99933'];
 
+const motionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(cb: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener('change', cb);
+  return () => query.removeEventListener('change', cb);
+}
+const getReducedMotion = () => window.matchMedia(motionQuery).matches;
+const getServerReducedMotion = () => true;
+
 function GoalProgressCard({
   summary,
   canAdd,
@@ -45,6 +54,7 @@ function GoalProgressCard({
   canAdd: boolean;
   onAddEntry: (goalId: string) => void;
 }) {
+  const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, getServerReducedMotion);
   const terms = ['baseline', 'term_1', 'term_2', 'term_3', 'final'];
   const chartData: Array<{ term: string; rating: number }> = terms
     .map(t => ({ term: TERM_LABELS[t], rating: summary[t as 'baseline' | 'term_1' | 'term_2' | 'term_3' | 'final'] }))
@@ -101,7 +111,7 @@ function GoalProgressCard({
                 formatter={(v: number) => [RATING_LABELS[v] || v, 'Rating']}
                 contentStyle={{ fontSize: 11, border: '1px solid #dbdee6', borderRadius: 6 }}
               />
-              <Bar dataKey="rating" radius={[4, 4, 0, 0]}>
+              <Bar dataKey="rating" radius={[6, 6, 0, 0]} isAnimationActive={!reducedMotion} animationDuration={450} animationEasing="ease-out">
                 {chartData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
               </Bar>
             </BarChart>

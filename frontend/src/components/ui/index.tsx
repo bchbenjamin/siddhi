@@ -49,7 +49,7 @@ export function Button({
   return (
     <button
       className={`
-        inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-full px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
+        siddhi-action inline-flex h-auto min-h-10 w-auto max-w-full min-w-0 flex-nowrap items-center justify-center gap-2 whitespace-normal break-words rounded-full px-5 py-2.5 font-medium text-center leading-snug [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0
         transition-colors duration-150 focus-visible:outline-none
         focus-visible:ring-2 focus-visible:ring-burnt-amber focus-visible:ring-offset-1
         disabled:opacity-50 disabled:cursor-not-allowed
@@ -73,7 +73,7 @@ interface CardProps {
 
 export function Card({ children, className = '', as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={`bg-white border border-mist-gray rounded-lg p-6 shadow-[0_1px_3px_rgba(26,26,31,0.04)] transition-colors duration-200 ${className}`}>
+    <Tag className={`siddhi-surface bg-white border border-mist-gray rounded-lg p-6 shadow-[0_1px_3px_rgba(26,26,31,0.04)] transition-colors duration-200 ${className}`}>
       {children}
     </Tag>
   );
@@ -170,7 +170,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
+    <div className="siddhi-page-heading flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
       <div>
         <h1 className="text-2xl font-medium text-ink-black tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-slate-gray mt-0.5">{subtitle}</p>}

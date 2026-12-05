@@ -1,0 +1,46 @@
+/* Siddhi experience: shared visual hierarchy, no continuous decorative animation. */
+:root {
+  --siddhi-ease: cubic-bezier(.22,1,.36,1);
+  --siddhi-shadow: 0 12px 36px -24px #293e6b50, 0 2px 6px #293e6b08;
+  --siddhi-radius: 18px;
+}
+.siddhi-workspace {
+  background: linear-gradient(145deg,#f8fafc 0%,#e8f2fc 70%,#f6edf0 100%);
+}
+.siddhi-workspace .workspace-header {
+  border-bottom-width: 1px;
+  box-shadow: 0 3px 18px -14px #70192366;
+}
+.siddhi-workspace .workspace-page { min-width: 0; }
+.siddhi-surface {
+  border-radius: var(--siddhi-radius);
+  box-shadow: var(--siddhi-shadow);
+}
+.siddhi-page-heading h1 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--color-maroon);
+}
+.siddhi-page-heading { padding-bottom: 1rem; border-bottom: 1px solid #70192318; }
+.siddhi-action {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--siddhi-ease), box-shadow 160ms ease;
+}
+.siddhi-action:focus-visible, .card-interactive:focus-visible {
+  outline: 3px solid var(--color-deep-blue);
+  outline-offset: 3px;
+}
+.siddhi-student-home > section {
+  border-radius: var(--siddhi-radius);
+  box-shadow: var(--siddhi-shadow);
+}
+.siddhi-student-home > div:first-child {
+  border-radius: var(--siddhi-radius);
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+}
+.siddhi-student-home > section > div { overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .siddhi-action:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 16px -10px #70192380; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .siddhi-action, .card-interactive { transform: none !important; }
+}

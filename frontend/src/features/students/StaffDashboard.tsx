@@ -1,3 +1,4 @@
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '../../lib/navigation';
 import { api } from '../../lib/api';
@@ -7,6 +8,7 @@ import { Card, LoadingState, ErrorState, StatusBadge } from '../../components/ui
 import { Users, BookOpen, TrendingUp, ClipboardCheck } from 'lucide-react';
 
 export default function StaffDashboard() {
+  const [motionRef] = useAutoAnimate<HTMLDivElement>({ duration: 220, easing: "ease-out" });
   const { user } = useAuth();
   const navigate = useNavigate();
   const { data, isLoading, error } = useQuery<ReportsSummary>({
@@ -78,7 +80,7 @@ export default function StaffDashboard() {
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-deep-blue border border-sky-blue/30">{classes.length} classes</span>
                 </div>
                 {classes.length === 0 ? <p className="text-sm text-graphite">No active students registered yet.</p> : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 animate-stagger">
+                  <div ref={motionRef} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {classes.map((item, idx) => {
                       const accents = ['border-l-maroon', 'border-l-deep-blue', 'border-l-sky-blue', 'border-l-teal', 'border-l-gold', 'border-l-purple'];
                       return (

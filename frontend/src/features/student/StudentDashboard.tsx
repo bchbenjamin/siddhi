@@ -1,3 +1,4 @@
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useAuth } from '../../app/AuthContext';
@@ -7,9 +8,10 @@ function Detail({ label, value }: { label: string; value?: string | null }) {
   return <div className="border-b border-ink/10 py-3 last:border-0"><p className="text-xs uppercase tracking-wide text-graphite">{label}</p><p className="mt-1 text-sm text-ink">{value}</p></div>;
 }
 export default function StudentDashboard() {
+  const [motionRef] = useAutoAnimate<HTMLDivElement>({ duration: 220, easing: "ease-out" });
   const { user } = useAuth();
   const { data, isLoading, isError } = useQuery<StudentSelfProfile>({ queryKey: ['student-self-profile'], queryFn: () => api.get('/student/me') });
-  return <div className="mx-auto w-full max-w-3xl space-y-6 animate-fade-up">
+  return <div ref={motionRef} className="siddhi-student-home mx-auto w-full max-w-4xl space-y-6">
     <div className="rounded-xl bg-gradient-to-r from-maroon via-[#7f1e29] to-deep-blue px-6 py-5 text-white shadow-md">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-soft">Student portal</p>
       <h1 className="mt-1 font-display text-3xl text-white">Hello, {data?.full_name ?? user?.full_name}</h1>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '../../lib/navigation';
 import { api } from '../../lib/api';
@@ -77,6 +78,7 @@ function ChildCard({ child, featured = false }: { child: GuardianChildCard; feat
 }
 
 export default function GuardianDashboard() {
+  const [motionRef] = useAutoAnimate<HTMLDivElement>({ duration: 220, easing: "ease-out" });
   const { data: children, isLoading, error, refetch } = useQuery<GuardianChildCard[]>({
     queryKey: ['guardian-children'],
     queryFn: () => api.get('/guardians/me/children'),
@@ -97,7 +99,7 @@ export default function GuardianDashboard() {
           {children.length === 0 && <div className="rounded-lg border border-ink/70 bg-gallery-white"><EmptyState title="No children linked yet" description="Contact your school administration to link your account to your child's profile." /></div>}
           {children.length === 1 && <ChildCard child={children[0]} featured />}
           {children.length >= 2 && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div ref={motionRef} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {children.map((child) => <ChildCard key={child.student_id} child={child} />)}
             </div>
           )}
