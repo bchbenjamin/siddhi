@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, LogOut, ChevronDown, ArrowLeft, Download } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '../../app/AuthContext';
@@ -13,45 +13,6 @@ import type { User } from '../../types';
 
 interface PageShellProps { children: React.ReactNode }
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> };
-type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void | Promise<void>) => { finished: Promise<void> } };
-
-let committedPathname = '';
-let finishHistoryTransition: (() => void) | null = null;
-let historyTransitionTimeout: number | undefined;
-
-// Register before the App Router's popstate handler so we can snapshot the outgoing route.
-if (typeof window !== 'undefined') {
-  window.addEventListener('popstate', (event) => {
-    const hasBrowserTransition = Boolean((event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const destination = window.location.pathname;
-    if (hasBrowserTransition || !committedPathname || destination === committedPathname) return;
-
-    const root = document.documentElement;
-    root.dataset.navigationDirection = 'back';
-    const viewDocument = document as ViewTransitionDocument;
-    if (!viewDocument.startViewTransition) return;
-
-    try {
-      const transition = viewDocument.startViewTransition(() => new Promise<void>((resolve) => {
-        finishHistoryTransition = resolve;
-        historyTransitionTimeout = window.setTimeout(() => {
-          if (finishHistoryTransition === resolve) {
-            finishHistoryTransition = null;
-            resolve();
-          }
-        }, 1200);
-      }));
-      const clearDirection = () => {
-        if (root.dataset.navigationDirection === 'back') delete root.dataset.navigationDirection;
-      };
-      void transition.finished.then(clearDirection, clearDirection);
-    } catch {
-      finishHistoryTransition = null;
-    }
-  }, true);
-}
-
 const sectionNames: Array<[RegExp, string]> = [
   [/^\/guardian$/, 'Family overview'], [/^\/student$/, 'Student portal'], [/^\/profile$/, 'My profile'], [/^\/guardian\/profile$/, 'My profile'],
   [/^\/staff$/, 'Dashboard'], [/^\/students$/, 'Students'], [/^\/attendance$/, 'School attendance'], [/^\/reviews$/, 'IEP reviews'], [/^\/students\/[^/]+$/, 'Student profile'], [/^\/reports$/, 'Reports'],
@@ -67,27 +28,23 @@ export function PageShell({ children }: PageShellProps) {
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const pageTitle = sectionNames.find(([pattern]) => pattern.test(pathname))?.[1] ?? 'Workspace';
 
-  // Commit the route after React has updated the DOM. This resolves an in-flight
-  // browser-history View Transition after the destination page has rendered.
+  const contentRef = useRef<HTMLDivElement>(null);
+  const previousPath = useRef(pathname);
   useLayoutEffect(() => {
+    const changed = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    const direction = document.documentElement.dataset.navigationDirection ?? 'back';
+    delete document.documentElement.dataset.navigationDirection;
+    if (!changed) return;
     window.scrollTo(0, 0);
-    if (finishHistoryTransition) {
-      const finish = finishHistoryTransition;
-      finishHistoryTransition = null;
-      if (historyTransitionTimeout !== undefined) window.clearTimeout(historyTransitionTimeout);
-      historyTransitionTimeout = undefined;
-      finish();
-    } else if (document.documentElement.dataset.navigationDirection === 'back') {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const page = document.querySelector<HTMLElement>('.workspace-page');
-        page?.animate(
-          [{ opacity: 0.82, transform: 'translateX(-18px)' }, { opacity: 1, transform: 'translateX(0)' }],
-          { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        );
-      }
-      delete document.documentElement.dataset.navigationDirection;
-    }
-    committedPathname = pathname;
+    const content = contentRef.current;
+    if (!content || direction === 'none' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Animate one live DOM layer, never a snapshot or a second copy.
+    const animation = content.animate([
+      { opacity: 0.78, transform: `translate3d(${direction === 'back' ? -8 : 8}px,0,0)` },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 190, easing: 'cubic-bezier(.22,1,.36,1)' });
+    return () => animation.cancel();
   }, [pathname]);
 
   useEffect(() => {
@@ -150,17 +107,17 @@ export function PageShell({ children }: PageShellProps) {
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => {
-                const fallback = pathname.startsWith('/students/') ? `/students/${pathname.split('/')[2]}` : user?.active_role === 'guardian' ? '/guardian' : user?.active_role === 'student' ? '/student' : '/staff';
+                const fallback = pathname.startsWith('/students/') && pathname.split('/').length > 3 ? `/students/${pathname.split('/')[2]}` : pathname.startsWith('/students/') && user?.active_role !== 'guardian' ? '/students' : user?.active_role === 'guardian' ? '/guardian' : user?.active_role === 'student' ? '/student' : '/staff';
                 if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) window.history.back();
                 else navigateTo(fallback, { direction: 'back' });
               }}
-              className="hidden rounded-full border border-mist-gray p-2 text-ink transition-all duration-150 hover:border-maroon/40 hover:bg-accent-soft hover:text-maroon md:inline-flex"
+              className="hidden rounded-full border border-mist-gray p-2 text-ink transition-colors duration-150 hover:border-maroon/40 hover:bg-accent-soft hover:text-maroon md:inline-flex"
               aria-label="Go back"
               title="Go back"
             ><ArrowLeft size={17} /></button>
             <button onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-main-navigation" className="rounded-full border border-mist-gray p-2 text-ink transition-colors hover:border-maroon/40 hover:bg-accent-soft hover:text-maroon md:hidden" aria-label="Open navigation"><Menu size={18} /></button>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-maroon">Siddhi workspace</p>
+              <p className="truncate text-xs text-muted-text">Siddhi workspace</p>
               <p className="truncate text-sm font-medium text-ink">{pageTitle}</p>
             </div>
           </div>
@@ -179,7 +136,7 @@ export function PageShell({ children }: PageShellProps) {
                       login(selected);
                       navigateTo(selected.landing_route, { replace: true, transition: false });
                     }}
-                    className="max-w-[150px] appearance-none bg-transparent pr-4 text-xs font-medium capitalize text-maroon outline-none"
+                    className="max-w-[150px] appearance-none bg-transparent pr-4 text-xs font-medium capitalize text-maroon focus-visible:ring-2 focus-visible:ring-deep-violet"
                   >
                     {user.roles.map((role) => <option key={role} value={role}>{role.replace(/_/g, ' ')}</option>)}
                   </select>
@@ -198,7 +155,7 @@ export function PageShell({ children }: PageShellProps) {
           )}
         </header>
         <main className="workspace-page w-full flex-1 px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
-          <div className="mx-auto w-full max-w-[1200px]">{children}</div>
+          <div ref={contentRef} className="siddhi-route-content mx-auto w-full max-w-[1200px]">{children}</div>
         </main>
       </div>
     </div>

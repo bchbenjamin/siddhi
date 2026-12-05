@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate, useSearchParams } from '../../lib/navigation';
-import { Search } from 'lucide-react';
+import { useNavigate, useSearchParams, Link } from '../../lib/navigation';
+import { Search, ChevronRight } from 'lucide-react';
 import { api } from '../../lib/api';
 import type { StudentListResponse } from '../../types';
 import { PageHeader, LoadingState, ErrorState, EmptyState, Button, Input } from '../../components/ui';
@@ -18,7 +18,7 @@ export default function StudentsListPage() {
   const [page, setPage] = useState(1);
   const pageSize = 20;
 
-  const { data, isLoading, error } = useQuery<StudentListResponse>({
+  const { data, isLoading, error, isFetching, refetch, isPlaceholderData } = useQuery<StudentListResponse>({
     queryKey: ['students', search, page, gradeClass],
     queryFn: () =>
       api.get<StudentListResponse>('/students', {
@@ -53,9 +53,9 @@ export default function StudentsListPage() {
       </div>
 
       {isLoading && <LoadingState />}
-      {error && <ErrorState message="Unable to load students." />}
+      {error && <ErrorState message="Unable to load students." onRetry={() => refetch()} />}
 
-      {data && (
+      {data && !error && (
         <>
           {data.items.length === 0 ? (
             <EmptyState
@@ -64,17 +64,12 @@ export default function StudentsListPage() {
             />
           ) : (
             <>
-              <div className="space-y-2 animate-stagger">
-                {data.items.map((student, idx) => {
-                  const avatarColors = ['bg-maroon text-white', 'bg-deep-blue text-white', 'bg-sky-blue text-white', 'bg-teal text-white', 'bg-purple text-white', 'bg-brand-coral text-white'];
+              <div className="siddhi-directory-list" aria-busy={isFetching}>
+                {data.items.map((student) => {
                   return (
-                    <button
-                      key={student.id}
-                      onClick={() => navigate(`/students/${student.id}`)}
-                      className="w-full flex items-center gap-4 bg-white border border-mist-gray rounded-xl p-4
-                        card-interactive text-left"
+                    <Link key={student.id} to={`/students/${student.id}`} className="siddhi-directory-row"
                     >
-                      <div className={`w-10 h-10 rounded-full ${avatarColors[idx % avatarColors.length]} flex items-center justify-center text-sm font-semibold flex-shrink-0 shadow-xs`}>
+                      <div className="siddhi-directory-avatar" aria-hidden="true">
                         {student.full_name.charAt(0)}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -87,7 +82,8 @@ export default function StudentsListPage() {
                     <div className="hidden sm:block text-xs font-mono text-deep-blue bg-accent-soft px-2.5 py-1 rounded-full">
                       {student.admission_number}
                     </div>
-                  </button>
+                    <ChevronRight size={18} className="shrink-0 text-muted-text" aria-hidden="true" />
+                  </Link>
                   );
                 })}
               </div>
@@ -102,7 +98,7 @@ export default function StudentsListPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      disabled={page <= 1}
+                      disabled={page <= 1 || isPlaceholderData}
                       onClick={() => setPage(p => p - 1)}
                     >
                       Previous
@@ -110,7 +106,7 @@ export default function StudentsListPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      disabled={page * pageSize >= data.total}
+                      disabled={page * pageSize >= data.total || isPlaceholderData}
                       onClick={() => setPage(p => p + 1)}
                     >
                       Next

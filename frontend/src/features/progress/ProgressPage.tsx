@@ -34,7 +34,7 @@ const TERM_LABELS: Record<string, string> = {
   final: 'Final',
 };
 
-const CHART_COLORS = ['#390a1a', '#8787e0', '#f73b3b', '#0c0b5f', '#a84b35'];
+const CHART_COLOR = '#651a39';
 
 const motionQuery = '(prefers-reduced-motion: reduce)';
 function subscribeMotion(cb: () => void) {
@@ -62,16 +62,16 @@ function GoalProgressCard({
 
   return (
     <Card>
-      <div className="flex items-start justify-between mb-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="text-xs font-medium text-charcoal-warm uppercase">{summary.domain}</span>
             <StatusBadge status={summary.goal_status} />
           </div>
           <p className="text-sm text-ink-black">{summary.annual_goal}</p>
         </div>
         {canAdd && (
-          <Button size="sm" variant="outline" className="ml-2 flex-shrink-0" onClick={() => onAddEntry(summary.goal_id)}>
+          <Button size="sm" variant="outline" className="flex-shrink-0" onClick={() => onAddEntry(summary.goal_id)}>
             <Plus size={14} /> Add Progress
           </Button>
         )}
@@ -101,18 +101,18 @@ function GoalProgressCard({
 
       {/* Chart */}
       {chartData.length > 0 && (
-        <div aria-label="Progress chart" role="img">
-          <ResponsiveContainer width="100%" height={80}>
+        <div role="group" aria-label="Progress chart and ratings">
+          <ResponsiveContainer width="100%" height={156}>
             <BarChart data={chartData} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
-              <XAxis dataKey="term" tick={{ fontSize: 10, fill: '#69505d' }} axisLine={false} tickLine={false} />
-              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 10, fill: '#69505d' }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="term" tick={{ fontSize: 12, fill: '#69505d' }} axisLine={false} tickLine={false} />
+              <YAxis domain={[0, 4]} ticks={[0, 1, 2, 3, 4]} tick={{ fontSize: 12, fill: '#69505d' }} axisLine={false} tickLine={false} />
               <Tooltip
                 formatter={(v: number) => [RATING_LABELS[v] || v, 'Rating']}
                 contentStyle={{ fontSize: 11, border: '1px solid #e5e7eb', borderRadius: 6 }}
               />
-              <Bar dataKey="rating" radius={[6, 6, 0, 0]} isAnimationActive={!reducedMotion} animationDuration={450} animationEasing="ease-out">
-                {chartData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
+              <Bar dataKey="rating" radius={[3, 3, 0, 0]} isAnimationActive={!reducedMotion} animationDuration={280} animationEasing="ease-out">
+                {chartData.map((_, i) => <Cell key={i} fill={CHART_COLOR} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>

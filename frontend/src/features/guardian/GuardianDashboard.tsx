@@ -44,16 +44,16 @@ function ChildCard({ child, featured = false }: { child: GuardianChildCard; feat
 
   if (featured) {
     return (
-      <button onClick={open} className="group w-full rounded-lg border border-mist-gray border-t-4 border-t-maroon bg-gallery-white p-6 text-left card-interactive focus-visible:outline-none sm:p-8 lg:p-10 animate-fade-up" aria-label={`Open ${child.full_name}'s profile`}>
+      <button onClick={open} className="group w-full rounded-lg border border-mist-gray border-t-4 border-t-maroon bg-gallery-white p-6 text-left card-interactive focus-visible:ring-2 focus-visible:ring-deep-violet sm:p-8 lg:p-10 animate-fade-up" aria-label={`Open ${child.full_name}'s profile`}>
         <div className="grid items-center gap-7 lg:grid-cols-[minmax(230px,0.78fr)_1.22fr] lg:gap-10">
           <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
-            <Avatar name={child.full_name} imageUrl={child.profile_image_path} size="2xl" />
+            <Avatar name={child.full_name} imageUrl={child.profile_image_path} size="lg" />
             <div className="mt-5 min-w-0">
               <p className="font-display text-[32px] leading-tight text-ink sm:text-[40px]">{child.full_name}</p>
               <p className="mt-2 text-sm text-graphite">{age} years old <span className="px-1.5 text-muted-text">·</span> {child.grade_class || 'Class not recorded'}</p>
               <p className="mt-1 text-xs text-graphite">{child.relationship_label || 'Your child'}</p>
             </div>
-            <span className="mt-6 inline-flex min-h-11 min-w-[11rem] shrink-0 items-center justify-center gap-3 rounded-full border border-maroon/40 bg-maroon-soft/60 px-6 py-3 text-sm font-medium text-maroon transition-all duration-150 group-hover:border-maroon group-hover:bg-maroon group-hover:text-white [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0">
+            <span className="mt-6 inline-flex min-h-11 min-w-[11rem] shrink-0 items-center justify-center gap-3 rounded-xl border border-maroon/40 bg-maroon-soft/60 px-6 py-3 text-sm font-medium text-maroon transition-colors duration-150 group-hover:border-maroon group-hover:bg-maroon group-hover:text-white [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0">
               View child profile <ArrowUpRight size={15} />
             </span>
           </div>
@@ -66,13 +66,13 @@ function ChildCard({ child, featured = false }: { child: GuardianChildCard; feat
   }
 
   return (
-    <button onClick={open} className="group flex min-h-[470px] w-full flex-col items-center rounded-lg border border-mist-gray border-t-4 border-t-deep-blue bg-gallery-white p-7 text-center card-interactive focus-visible:outline-none sm:p-8" aria-label={`Open ${child.full_name}'s profile`}>
-      <Avatar name={child.full_name} imageUrl={child.profile_image_path} size="2xl" />
-      <p className="mt-6 font-display text-[30px] leading-tight text-ink">{child.full_name}</p>
+    <button onClick={open} className="group flex min-h-[340px] w-full flex-col items-center rounded-lg border border-mist-gray border-t-2 border-t-maroon bg-gallery-white p-7 text-center card-interactive focus-visible:ring-2 focus-visible:ring-deep-violet sm:p-8" aria-label={`Open ${child.full_name}'s profile`}>
+      <Avatar name={child.full_name} imageUrl={child.profile_image_path} size="lg" />
+      <p className="mt-6 font-display text-[24px] leading-tight text-ink">{child.full_name}</p>
       <p className="mt-2 text-sm text-graphite">{age} years old <span className="px-1.5 text-muted-text">·</span> {child.grade_class || 'Class not recorded'}</p>
       <p className="mt-1 text-xs text-graphite">{child.relationship_label || 'Your child'}</p>
       <div className="mt-8 w-full border-t border-dashed border-mist-gray pt-6 text-left"><ChildFacts child={child} /></div>
-      <span className="mt-auto inline-flex min-h-11 min-w-[11rem] shrink-0 items-center justify-center gap-3 rounded-full border border-maroon/40 bg-maroon-soft/60 px-6 py-3 text-sm font-medium text-maroon transition-all duration-150 group-hover:border-maroon group-hover:bg-maroon group-hover:text-white [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0">View child profile <ChevronRight size={15} /></span>
+      <span className="mt-auto inline-flex min-h-11 min-w-[11rem] shrink-0 items-center justify-center gap-3 rounded-xl border border-maroon/40 bg-maroon-soft/60 px-6 py-3 text-sm font-medium text-maroon transition-colors duration-150 group-hover:border-maroon group-hover:bg-maroon group-hover:text-white [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0">View child profile <ChevronRight size={15} /></span>
     </button>
   );
 }

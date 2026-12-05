@@ -6,6 +6,7 @@ import {
   ClipboardCheck, BarChart2, UserRound,
   X, LayoutDashboard,
 } from 'lucide-react';
+import { NavigationIndicator } from './NavigationIndicator';
 import { NavLink, preloadNavigationChunk } from '../../lib/navigation';
 import { useAuth } from '../../app/AuthContext';
 import type { Role } from '../../types';
@@ -80,10 +81,10 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
     <aside
       className={mobile
         ? 'siddhi-sidebar flex h-full w-[min(290px,86vw)] flex-col bg-maroon text-white'
-        : 'siddhi-sidebar workspace-sidebar hidden h-screen w-[76px] shrink-0 flex-col bg-maroon text-white md:sticky md:top-0 md:flex xl:w-[280px]'}
+        : 'siddhi-sidebar workspace-sidebar hidden h-screen w-[76px] shrink-0 flex-col bg-maroon text-white md:sticky md:top-0 md:flex xl:w-[248px]'}
       aria-label="Main navigation"
     >
-      <div className={`flex h-[72px] shrink-0 items-center border-b border-white/15 bg-black/10 ${mobile ? 'justify-between px-5' : 'justify-center xl:justify-start xl:px-5'}`}>
+      <div className={`flex h-[64px] shrink-0 items-center border-b border-white/15 bg-black/10 ${mobile ? 'justify-between px-5' : 'justify-center xl:justify-start xl:px-5'}`}>
         {mobile ? (
           <>
             <div className="flex min-w-0 items-center gap-3">
@@ -95,11 +96,12 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
         ) : (
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent-soft bg-accent-soft text-[17px] font-bold tracking-tight text-maroon shadow-xs" aria-label="Siddhi">S</span>
-            <span className="hidden min-w-0 xl:block"><span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Siddhi</span><span className="block text-sm font-medium text-accent-soft">Workspace</span></span>
+            <span className="hidden min-w-0 xl:block"><span className="block font-display text-xl text-white">Siddhi</span><span className="block text-xs text-accent-soft">Workspace</span></span>
           </div>
         )}
       </div>
-      <nav className={mobile ? 'flex flex-1 flex-col gap-2 px-4 py-6' : 'flex flex-1 flex-col items-center gap-3 overflow-y-auto px-3 py-6 xl:items-stretch xl:px-4'} aria-label="Sidebar navigation">
+      <nav className={mobile ? 'flex flex-1 flex-col gap-2 px-4 py-6' : 'relative flex flex-1 flex-col items-center gap-3 overflow-y-auto px-3 py-6 xl:items-stretch xl:px-4'} aria-label="Sidebar navigation">
+        {!mobile && <NavigationIndicator />}
         {navItems.map((item) => (
           <NavLink
             key={`${item.label}-${item.to}`}
@@ -109,8 +111,8 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
             title={item.label}
             aria-label={item.label}
             className={({ isActive }) => mobile
-              ? `flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-5 py-3 text-sm font-medium transition-all duration-150 ${isActive ? 'bg-blush-mist text-maroon font-semibold' : 'text-white/85 hover:bg-white/15 hover:text-white'}`
-              : `group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-all duration-150 xl:h-11 xl:w-full xl:min-w-0 xl:justify-start xl:gap-3 xl:px-5 ${isActive ? 'border-blush-mist bg-blush-mist text-maroon font-semibold' : 'border-transparent text-white/85 hover:border-white/20 hover:bg-white/15 hover:text-white'}`}
+              ? `flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-5 py-3 text-sm font-medium transition-colors duration-150 ${isActive ? 'bg-blush-mist text-maroon font-semibold' : 'text-white/85 hover:bg-white/15 hover:text-white'}`
+              : `group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150 xl:h-11 xl:w-full xl:min-w-0 xl:justify-start xl:gap-3 xl:px-5 ${isActive ? 'border-blush-mist bg-blush-mist text-maroon font-semibold' : 'border-transparent text-white/85 hover:border-white/20 hover:bg-white/15 hover:text-white'}`}
           >
             <span className="flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5">{item.icon}</span>
             <span className={mobile ? 'block min-w-0 flex-1 whitespace-nowrap' : 'hidden min-w-0 flex-1 whitespace-nowrap xl:block'}>{item.label}</span>
