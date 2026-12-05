@@ -96,11 +96,11 @@ export default function StudentProfilePage() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <Button variant="secondary" size="sm" loading={exportingPdf} onClick={handleExportPdf} className="bg-white text-maroon hover:bg-accent-soft border-transparent">
+                <Button variant="inverse" size="sm" loading={exportingPdf} onClick={handleExportPdf}>
                   <Download size={14} /> Export PDF
                 </Button>
                 {canEdit && (
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)} className="border-white/50 text-white bg-white/10 hover:bg-white/20 hover:border-white">
+                  <Button variant="inverse-outline" size="sm" onClick={() => navigate(`/students/${student.id}/edit`)}>
                     Edit Profile
                   </Button>
                 )}

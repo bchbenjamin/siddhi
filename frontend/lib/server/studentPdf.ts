@@ -37,21 +37,22 @@ const col = (c: RGB3) => rgb(c[0], c[1], c[2]);
 // Mix a colour with white: amount 0 = original, 1 = white. Used for soft backgrounds.
 const tint = (c: RGB3, amount = 0.86) => rgb(c[0] + (1 - c[0]) * amount, c[1] + (1 - c[1]) * amount, c[2] + (1 - c[2]) * amount);
 
-// Report palette follows docs/DESIGN.md; retain the original report structure and data.
-const ACCENT: RGB3 = [0.2235, 0.0392, 0.102];
-const ACCENT_SOFT: RGB3 = [0.9451, 0.9176, 0.9294];
-const INK: RGB3 = [0.102, 0.102, 0.102];
-const MUTED: RGB3 = [0.3451, 0.2471, 0.2902];
-const GRID: RGB3 = [0.898, 0.9059, 0.9216];
-const ZEBRA: RGB3 = [0.9804, 0.9725, 0.9686];
-const WHITE: RGB3 = [1.0, 1.0, 1.0];
-const GOOD: RGB3 = [0.3961, 0.102, 0.2235];
-const BAD: RGB3 = [0.6392, 0.1294, 0.2196];
-const WARN: RGB3 = [0.549, 0.2078, 0.1529];
-const INFO: RGB3 = [0.0471, 0.0431, 0.3725];
-const NEUTRAL: RGB3 = [0.5647, 0.4588, 0.502];
+const ACCENT: RGB3 = [0.439, 0.098, 0.137]; // MAROON #701923 (sampled from the Reussir Trust website): header band, table headers, section bars
+const ACCENT_SOFT: RGB3 = [0.9, 0.95, 0.99]; // LIGHT BLUE: stat tiles
+const INK: RGB3 = [0.1, 0.1, 0.12];
+const MUTED: RGB3 = [0.42, 0.44, 0.5];
+const GRID: RGB3 = [0.86, 0.87, 0.9];
+const ZEBRA: RGB3 = [0.953, 0.972, 0.992]; // very light blue table stripes
+const WHITE: RGB3 = [1, 1, 1];
+const GOOD: RGB3 = [0.09, 0.64, 0.29];
+const BAD: RGB3 = [0.86, 0.21, 0.27];
+const WARN: RGB3 = [0.92, 0.52, 0.05];
+const INFO: RGB3 = [0.2, 0.5, 0.85];
+const NEUTRAL: RGB3 = [0.55, 0.57, 0.62];
+// Chart line/slice colours, in order: maroon, sky blue, brand red-orange #C43F30, deep blue, gold, teal, purple, grey.
 const SERIES: RGB3[] = [
-  [0.2235, 0.0392, 0.102], [0.5294, 0.5294, 0.8784], [0.9686, 0.2314, 0.2314], [0.0471, 0.0431, 0.3725], [0.6588, 0.2941, 0.2078], [0.5647, 0.4588, 0.502], [0.3961, 0.102, 0.2235], [0.3451, 0.2471, 0.2902],
+  [0.439, 0.098, 0.137], [0.3, 0.6, 0.85], [0.769, 0.247, 0.188], [0.18, 0.36, 0.62],
+  [0.85, 0.6, 0.2], [0.35, 0.65, 0.55], [0.55, 0.4, 0.7], [0.4, 0.4, 0.4],
 ];
 
 // ---------------------------------------------------------------- constants

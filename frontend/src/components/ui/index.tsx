@@ -8,7 +8,7 @@ import { Loader2, Inbox, AlertCircle, X } from 'lucide-react';
 import { RATING_LABELS } from '../../lib/utils';
 
 // --- Button ---
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'inverse' | 'inverse-outline';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -27,6 +27,10 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-white text-maroon border border-maroon/40 hover:bg-maroon-soft hover:border-maroon active:scale-[0.98] rounded-xl',
   ghost:
     'bg-transparent text-deep-blue hover:bg-accent-soft active:scale-[0.98] border-transparent rounded-xl',
+  inverse:
+    'bg-white text-maroon border border-transparent hover:bg-blush-mist active:scale-[0.98]',
+  'inverse-outline':
+    'bg-white/10 text-white border border-white/50 hover:bg-white/20 hover:border-white active:scale-[0.98]',
   danger:
     'bg-bad text-white hover:bg-bad/90 active:scale-[0.98] border-transparent rounded-xl',
 };
