@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { NGO_SITE_URL } from "../../src/marketing/config";
-import { Button } from "../../src/marketing/components/Button";
-import { Card } from "../../src/marketing/components/Card";
-import { EyebrowLabel } from "../../src/marketing/components/EyebrowLabel";
-import { SectionHeading } from "../../src/marketing/components/SectionHeading";
-import { LandingLayout } from "../../src/marketing/LandingLayout";
+import { NGO_SITE_URL } from "../../../src/marketing/config";
+import { Button } from "../../../src/marketing/components/Button";
+import { Card } from "../../../src/marketing/components/Card";
+import { EyebrowLabel } from "../../../src/marketing/components/EyebrowLabel";
+import { SectionHeading } from "../../../src/marketing/components/SectionHeading";
 
 
 export const metadata: Metadata = {
@@ -22,7 +21,7 @@ const impact = [
 
 export default function NgoPage() {
   return (
-    <LandingLayout>
+    <>
       <section className="ngo-hero section--dark">
         <div className="page-container ngo-hero__inner">
           <div className="ngo-hero__copy">
@@ -178,6 +177,6 @@ export default function NgoPage() {
           </Button>
         </div>
       </section>
-    </LandingLayout>
+    </>
   );
 }

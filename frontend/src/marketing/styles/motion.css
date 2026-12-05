@@ -79,3 +79,44 @@
 .landing-site .nav-links a[aria-current=page]::after,.landing-site .nav-links a:hover::after,.landing-site .nav-links a:focus-visible::after { transform:scaleX(1); }
 .landing-site .mobile-nav a[aria-current=page] { text-decoration:underline; text-underline-offset:4px; }
 @media(prefers-reduced-motion:reduce) { .landing-site .nav-links a::after { transition:none; } }
+
+/* Continuity: persistent navigation, gentle contact feedback and a calm sticky header. */
+.landing-site { --landing-ease:cubic-bezier(.22,1,.36,1); }
+.landing-site .site-header { transition:box-shadow 220ms ease,border-color 220ms ease; }
+.landing-site .site-header[data-scrolled=true] { box-shadow:0 3px 16px #390a1a0c; border-color:#d1c7cb; }
+.landing-site .nav-links { position:relative; }
+.landing-site .nav-links a[aria-current=page]::after { transform:scaleX(0); }
+.landing-site .nav-links a:hover::after { transform:scaleX(1); opacity:.35; }
+.landing-site .nav-current-indicator { position:absolute; height:2px; bottom:-6px; left:0; background:#651a39; pointer-events:none; border-radius:2px; }
+.landing-site .button { transition:background-color 160ms ease,transform 180ms var(--landing-ease),box-shadow 180ms ease; }
+.landing-site .button:active { transform:scale(.98); }
+.landing-site .button svg,.landing-site .about-institute__visit svg,.landing-site .gratitude-card a svg { transition:transform 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) {
+ .landing-site .button:hover svg,.landing-site .about-institute__visit:hover svg,.landing-site .gratitude-card a:hover svg { transform:translate(2px,-1px); }
+ .landing-site .button:hover { box-shadow:0 4px 12px #19030820; }
+}
+.landing-site .connected-record { transition:background-color 180ms ease; }
+.landing-site .connected-record:hover { padding-inline:2px; }
+.landing-site .connected-record>div { transition:transform 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) { .landing-site .connected-record:hover>div { transform:translateX(3px); } }
+.landing-site .menu-glyph { position:relative; display:block; width:20px; height:20px; }
+.landing-site .menu-glyph i { position:absolute; left:1px; right:1px; top:6px; height:1.5px; border-radius:2px; background:currentColor; transition:transform 220ms var(--landing-ease); }
+.landing-site .menu-glyph i:last-child { top:12px; }
+.landing-site .mobile-menu-button[aria-expanded=true] .menu-glyph i:first-child { transform:translateY(3px) rotate(45deg); }
+.landing-site .mobile-menu-button[aria-expanded=true] .menu-glyph i:last-child { transform:translateY(-3px) rotate(-45deg); }
+@media(max-width:760px) {
+ .landing-site .mobile-nav,.landing-site .mobile-nav[data-open=true] { display:grid; grid-template-rows:0fr; padding:0; gap:0; border:0; opacity:0; visibility:hidden; transition:grid-template-rows 250ms var(--landing-ease),opacity 160ms ease,visibility 0s 250ms; }
+ .landing-site .mobile-nav[data-open=true] { grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows 250ms var(--landing-ease),opacity 160ms ease,visibility 0s; }
+ .landing-site .mobile-nav-inner { min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+ .landing-site .mobile-nav-inner a { margin-inline:16px; min-height:44px; border-top:1px solid #e5e7eb; padding:8px 0; }
+ .landing-site .mobile-nav-inner a:last-child { margin-bottom:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .landing-site .site-header,.landing-site .button,.landing-site .button svg,.landing-site .connected-record,.landing-site .connected-record>div,.landing-site .menu-glyph i,.landing-site .mobile-nav,.landing-site .mobile-nav[data-open=true],.landing-site .about-institute__visit svg,.landing-site .gratitude-card a svg { transition:none!important; }
+ .landing-site .button:hover,.landing-site .button:active,.landing-site .connected-record:hover>div,.landing-site .button:hover svg,.landing-site .about-institute__visit:hover svg,.landing-site .gratitude-card a:hover svg { transform:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .landing-site .about-hero__inner,.landing-site .ngo-hero__copy,.landing-site .ngo-hero__art { animation:landing-page-enter 380ms var(--landing-ease) both; }
+ .landing-site .ngo-hero__art { animation-delay:45ms; }
+}
+@keyframes landing-page-enter { from { opacity:.65;transform:translateY(8px); } to { opacity:1;transform:none; } }

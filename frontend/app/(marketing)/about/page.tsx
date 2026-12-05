@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { DeveloperProfiles } from "./DeveloperProfiles";
-import { EyebrowLabel } from "../../src/marketing/components/EyebrowLabel";
-import { LandingLayout } from "../../src/marketing/LandingLayout";
+import { EyebrowLabel } from "../../../src/marketing/components/EyebrowLabel";
 
 export const metadata: Metadata = {
   title: "About the Team | Siddhi",
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <LandingLayout>
+    <>
       <section className="about-hero section--dark">
         <div className="page-container about-hero__inner">
           <EyebrowLabel>THE PEOPLE BEHIND SIDDHI</EyebrowLabel>
@@ -118,6 +117,6 @@ export default function AboutPage() {
           <DeveloperProfiles />
         </div>
       </section>
-    </LandingLayout>
+    </>
   );
 }

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   applicationName: 'Siddhi',
   description: 'Individualized Education Program tracking for schools and guardians.',
   manifest: '/manifest.webmanifest',
-  icons: { icon: '/icons/siddhi.svg', apple: '/icons/siddhi.svg' },
+  icons: { icon: [{ url: '/icons/reussir-32.png', sizes: '32x32', type: 'image/png' }, { url: '/icons/reussir-48.png', sizes: '48x48', type: 'image/png' }], apple: '/icons/reussir-180.png' },
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Siddhi' },
   formatDetection: { telephone: false },
 };
