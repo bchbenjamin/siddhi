@@ -15,8 +15,9 @@ export default function StudentDashboard() {
     <div className="rounded-xl siddhi-workspace-hero bg-maroon px-6 py-5 text-white shadow-md">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-soft">Student portal</p>
       <h1 className="mt-1 font-display text-3xl text-white">Hello, {data?.full_name ?? user?.full_name}</h1>
-      <p className="mt-1 text-sm text-accent-soft/90">Your personal student profile.</p>
+      <p className="mt-1 text-sm text-accent-soft/90">Your learning space. Practise speaking and view your profile.</p>
     </div>
+    <PronunciationPractice />
     {isLoading && <LoadingState message="Loading your profile…" />}
     {isError && <ErrorState message="Unable to load your profile." onRetry={() => refetch()} />}
     {data && <section className="siddhi-surface rounded-md border border-mist-gray bg-white p-5 sm:p-7">
@@ -29,6 +30,5 @@ export default function StudentDashboard() {
       <Detail label="My strengths" value={data.strengths} /><Detail label="Learning preferences" value={data.learning_style} />
       <Detail label="Languages" value={data.languages_known} /><Detail label="Learning tools" value={data.assistive_devices} />
     </section>}
-    <PronunciationPractice />
   </div>;
 }

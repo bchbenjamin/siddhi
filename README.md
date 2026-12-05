@@ -130,8 +130,8 @@ Students have access to a **Pronunciation Practice** aid inside the Student Dash
 
 - **4 Difficulty Levels:** 130 words (with a 12-word Starter Set per level), syllable breakdowns, and normal/slow Web Speech API playback.
 - **Indian English Leniency & Rule-Based Tips:** Accepts valid Indian English phoneme variants and provides child-friendly articulation tips.
-- **DPDP Act 2023 Compliance:** Raw minor audio is processed ephemerally in memory and never saved to disk or database; only attempt metadata (`word`, `level`, `score`, `primary_tip`, `attempted_at`) is stored in `pronunciation_attempts`.
-- **Optional Speech Microservice (`backend/speech_service/`):** Powered by `facebook/wav2vec2-lv-60-espeak-cv-ft`, `espeak-ng`, and `ffmpeg`. Set `SPEECH_SERVICE_URL` in `.env` (if unset, the Next.js route uses a local preview fallback):
+- **Audio handling:** Raw minor audio is processed ephemerally in memory and never saved to disk or database; only attempt metadata (`word`, `level`, `score`, `primary_tip`, `attempted_at`) is stored in `pronunciation_attempts`.
+- **Optional Speech Microservice (`backend/speech_service/`):** Powered by `facebook/wav2vec2-lv-60-espeak-cv-ft`, `espeak-ng`, and `ffmpeg`. Set `SPEECH_SERVICE_URL` in `.env` (if unset, word playback and the local word bank remain available; speech checking returns a clear unavailable response rather than an invented score):
 
 ```bash
 cd backend/speech_service

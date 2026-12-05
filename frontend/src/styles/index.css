@@ -2,6 +2,7 @@
 @import "./variables.css";
 @import "./theme.css";
 @import "./experience.css";
+@import "./practice.css";
 
 html {
   min-height: 100%;

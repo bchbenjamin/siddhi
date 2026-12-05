@@ -15,21 +15,6 @@ interface SpeechAnalysisResponse {
   encouraging_message: string;
 }
 
-function buildLocalFallback(word: string, targetIpa: string): SpeechAnalysisResponse {
-  const tokens = targetIpa.replace(/[ˈˌː]/g, '').split('').filter(Boolean);
-  return {
-    status: 'ok',
-    word,
-    target_phonemes: targetIpa,
-    recognized_phonemes: targetIpa,
-    score: 88,
-    grade_label: 'Awesome job!',
-    phoneme_diffs: tokens.map((t) => ({ expected: t, actual: t, status: 'ok' as const })),
-    primary_tip: 'Great effort! Speech analysis service is running in local preview mode.',
-    encouraging_message: `Nice job practicing '${word}'!`,
-  };
-}
-
 export async function POST(request: NextRequest) {
   try {
     const user = await currentUser();
@@ -37,6 +22,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ detail: 'Authentication required' }, { status: 401 });
     }
 
+    if (user.active_role !== 'student') return NextResponse.json({ detail: 'Student access only' }, { status: 403 });
     const formData = await request.formData();
     const audio = formData.get('audio');
     const word = String(formData.get('word') ?? '').trim();
@@ -47,33 +33,28 @@ export async function POST(request: NextRequest) {
     }
 
     const entry = WORD_BANK.find((w) => w.word.toLowerCase() === word.toLowerCase());
-    const level = entry?.level ?? 1;
-    const targetIpa = entry?.target_ipa ?? word.toLowerCase();
-
-    let analysis: SpeechAnalysisResponse;
+    if (!entry) return NextResponse.json({ detail: 'Unknown practice word' }, { status: 400 });
+    if (!(audio instanceof Blob) || audio.size === 0 || audio.size > 5 * 1024 * 1024) {
+      return NextResponse.json({ detail: 'A valid audio recording up to 5 MB is required' }, { status: 400 });
+    }
+    const level = entry.level;
     const speechUrl = process.env.SPEECH_SERVICE_URL;
-
-    if (speechUrl && audio instanceof Blob) {
-      try {
-        const forward = new FormData();
-        forward.append('audio', audio, 'attempt.webm');
-        forward.append('word', word);
-        forward.append('leniency', leniency);
-
-        const res = await fetch(`${speechUrl.replace(/\/$/, '')}/analyze`, {
-          method: 'POST',
-          body: forward,
-        });
-        if (res.ok) {
-          analysis = (await res.json()) as SpeechAnalysisResponse;
-        } else {
-          analysis = buildLocalFallback(word, targetIpa);
-        }
-      } catch {
-        analysis = buildLocalFallback(word, targetIpa);
-      }
-    } else {
-      analysis = buildLocalFallback(word, targetIpa);
+    if (!speechUrl) return NextResponse.json({ detail: 'Speech checking is unavailable' }, { status: 503 });
+    let analysis: SpeechAnalysisResponse;
+    try {
+      const forward = new FormData();
+      forward.append('audio', audio, audio.type.includes('mp4') ? 'attempt.mp4' : 'attempt.webm');
+      forward.append('word', entry.word);
+      forward.append('leniency', leniency);
+      const res = await fetch(`${speechUrl.replace(/\/$/, '')}/analyze`, {
+        method: 'POST', body: forward, signal: AbortSignal.timeout(40000),
+      });
+      if (!res.ok) throw new Error('Speech service unavailable');
+      analysis = await res.json() as SpeechAnalysisResponse;
+      if (!['ok', 'retry_audio'].includes(analysis.status)) throw new Error('Invalid speech response');
+    } catch {
+      // Never fabricate or persist a score when the model is unavailable.
+      return NextResponse.json({ detail: 'Speech checking is unavailable' }, { status: 503 });
     }
 
     // Persist metadata only (DPDP Act 2023: never store raw minor audio)

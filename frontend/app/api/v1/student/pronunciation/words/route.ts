@@ -9,6 +9,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ detail: 'Authentication required' }, { status: 401 });
     }
 
+    if (user.active_role !== 'student') return NextResponse.json({ detail: 'Student access only' }, { status: 403 });
     const levelParam = request.nextUrl.searchParams.get('level');
     const starterOnly = request.nextUrl.searchParams.get('starter_only') === 'true';
 
