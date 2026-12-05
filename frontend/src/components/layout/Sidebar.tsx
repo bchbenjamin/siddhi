@@ -81,9 +81,10 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
     <aside
       className={mobile
         ? 'siddhi-sidebar flex h-full w-[min(290px,86vw)] flex-col bg-maroon text-white'
-        : 'siddhi-sidebar workspace-sidebar hidden h-screen w-[76px] shrink-0 flex-col bg-maroon text-white md:sticky md:top-0 md:flex xl:w-[248px]'}
+        : 'siddhi-sidebar workspace-sidebar hidden w-[76px] shrink-0 self-stretch flex-col bg-maroon text-white md:flex xl:w-[248px]'}
       aria-label="Main navigation"
     >
+      <div className={mobile ? "flex min-h-0 flex-1 flex-col" : "workspace-sidebar-sticky flex min-h-0 flex-col"}>
       <div className={`flex h-[64px] shrink-0 items-center border-b border-white/15 bg-black/10 ${mobile ? 'justify-between px-5' : 'justify-center xl:justify-start xl:px-5'}`}>
         {mobile ? (
           <>
@@ -100,7 +101,7 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
           </div>
         )}
       </div>
-      <nav className={mobile ? 'flex flex-1 flex-col gap-2 px-4 py-6' : 'relative flex flex-1 flex-col items-center gap-3 overflow-y-auto px-3 py-6 xl:items-stretch xl:px-4'} aria-label="Sidebar navigation">
+      <nav className={mobile ? 'flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-6' : 'relative flex min-h-0 flex-1 flex-col items-center gap-3 overflow-y-auto px-3 py-6 xl:items-stretch xl:px-4'} aria-label="Sidebar navigation">
         {!mobile && <NavigationIndicator />}
         {navItems.map((item) => (
           <NavLink
@@ -120,7 +121,8 @@ export function Sidebar({ mobile = false, onNavigate, onClose }: SidebarProps) {
           </NavLink>
         ))}
       </nav>
-      <div className={mobile ? 'border-t border-white/15 bg-black/10 px-4 py-5 text-xs font-medium text-accent-soft' : 'border-t border-white/15 bg-black/10 py-4 text-center text-[10px] font-medium tracking-[0.18em] text-accent-soft xl:text-left xl:px-6'}>
+      </div>
+      <div className={mobile ? 'border-t border-white/15 bg-black/10 px-4 py-5 text-xs font-medium text-accent-soft' : 'mt-auto border-t border-white/15 bg-black/10 py-4 text-center text-[10px] font-medium tracking-[0.18em] text-accent-soft xl:text-left xl:px-6'}>
         {mobile ? 'SIDDHI · IEP WORKSPACE' : <><span className="xl:hidden">IEP</span><span className="hidden xl:inline">INDIVIDUALIZED EDUCATION</span></>}
       </div>
     </aside>

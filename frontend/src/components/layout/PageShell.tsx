@@ -102,7 +102,7 @@ export function PageShell({ children }: PageShellProps) {
           <div id="mobile-main-navigation" className="siddhi-mobile-drawer relative z-10 h-full"><Sidebar mobile onNavigate={() => setMobileOpen(false)} onClose={closeMobileNavigation} /></div>
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="workspace-column flex min-w-0 flex-1 flex-col">
         <header className="workspace-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b-2 border-maroon/15 bg-warm-parchment px-4 backdrop-blur-md sm:px-7 lg:px-9">
           <div className="flex min-w-0 items-center gap-2">
             <button

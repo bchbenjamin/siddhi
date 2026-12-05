@@ -92,3 +92,13 @@
 .siddhi-class-link > span:last-child { flex:none; font-size:20px; transition:transform 150ms ease; }
 .siddhi-class-link:hover { border-color:#651a39; background:#f1eaed; }
 @media(prefers-reduced-motion:no-preference) and (hover:hover) { .siddhi-class-link:hover > span:last-child { transform:translateX(3px); } }
+
+/* The sidebar surface belongs to the document, not the viewport. Only its
+   navigation stays sticky; the footer sits at the actual end of the page. */
+.siddhi-workspace { min-height:100vh; min-height:100svh; align-items:stretch; }
+.siddhi-workspace .workspace-sidebar { min-height:0; }
+.siddhi-workspace .workspace-sidebar-sticky {
+  position:sticky; top:0; max-height:100vh; max-height:100dvh;
+}
+.siddhi-workspace .workspace-column { min-height:0; }
+.siddhi-workspace .workspace-header { flex-shrink:0; }
