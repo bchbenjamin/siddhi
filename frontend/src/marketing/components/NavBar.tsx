@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SIDDHI_PLATFORM_URL } from "../config";
 import { Button } from "./Button";
 
@@ -14,6 +15,7 @@ const navigationLinks = [
 
 export function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   function closeMenu() {
     setMenuOpen(false);
@@ -39,7 +41,7 @@ export function NavBar() {
 
         <nav className="nav-links" aria-label="Primary navigation">
           {navigationLinks.map((item) => (
-            <Link key={item.href} href={item.href}>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
@@ -69,7 +71,7 @@ export function NavBar() {
         data-open={menuOpen}
       >
         {navigationLinks.map((item) => (
-          <Link key={item.href} href={item.href} onClick={closeMenu}>
+          <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined}>
             {item.label}
           </Link>
         ))}

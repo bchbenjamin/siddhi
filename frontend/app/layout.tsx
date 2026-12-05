@@ -6,6 +6,8 @@ import '@fontsource/space-mono/400.css';
 import 'animate.css/source/fading_entrances/fadeInUp.css';
 import '../src/styles/index.css';
 import '../src/marketing/styles/marketing.css';
+import '../src/marketing/styles/motion.css';
+import '../src/styles/login.css';
 import { PWARegister } from '../src/components/PWARegister';
 
 export const metadata: Metadata = {

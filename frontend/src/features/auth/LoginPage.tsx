@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap, HeartHandshake, School } from 'lucide-react';
 import { useNavigate } from '../../lib/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,6 +20,7 @@ type LoginMode = 'guardian' | 'staff' | 'student';
 
 export default function LoginPage() {
   const [mode, setMode] = useState<LoginMode>('staff');
+  const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -53,51 +56,40 @@ export default function LoginPage() {
     }
   }
 
+  const options = [
+    { id: 'staff', label: 'School staff', icon: School },
+    { id: 'guardian', label: 'Guardian', icon: HeartHandshake },
+    { id: 'student', label: 'Student', icon: GraduationCap },
+  ] as const;
   return (
-    <div className="siddhi-auth min-h-screen bg-paper-white flex flex-col items-center justify-center px-4 py-8">
-      {/* Brand */}
-      <div className="mb-7 flex items-center gap-3 animate-fade-up">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-base font-bold text-white shadow-md">S</span>
-        <span className="text-base font-bold text-maroon tracking-[0.16em]">SIDDHI</span>
-      </div>
-
-      <div className="w-full max-w-md animate-fade-up">
-        {/* Mode selector */}
-        <div
-          className="flex rounded-lg border border-mist-gray p-1 mb-5 bg-blush-mist"
-          role="group"
-          aria-label="Login type"
-        >
-          {(['staff', 'guardian', 'student'] as LoginMode[]).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              aria-pressed={mode === m}
-              className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${mode === m
-                ? 'bg-maroon text-white shadow-xs'
-                : 'text-slate-gray hover:text-maroon'
-                }`}
-            >
-              {m === 'staff' ? 'School Staff' : m === 'guardian' ? 'Guardian' : 'Student'}
-            </button>
-          ))}
+    <div className="siddhi-auth login-experience">
+      <aside className="login-story">
+        <a href="/" className="login-brand" aria-label="Siddhi home">
+          <Image src="/images/reussir-trust-official.png" alt="" width={52} height={52}/>
+          <span><strong>Siddhi</strong><small>by Réussir Trust</small></span>
+        </a>
+        <div className="login-story-copy">
+          <p className="login-kicker">Individualized education</p>
+          <h2>Every child’s learning journey matters.</h2>
+          <p>A shared workspace for the people who support it.</p>
+          <Image src="/images/iep-collaboration.webp" width={400} height={240} alt="" className="login-art" />
         </div>
-
-        <div className="siddhi-auth-panel bg-white border border-mist-gray rounded-xl overflow-hidden">
-          <div className="bg-maroon px-6 py-5 text-white">
-            <h1 className="siddhi-auth-title text-white mb-1">
-              {mode === 'guardian' ? 'Sign in as Guardian' : mode === 'student' ? 'Sign in as Student' : 'Sign in as School Staff'}
-            </h1>
-            <p className="text-xs text-maroon-soft">
-              {mode === 'guardian'
-                ? "Access your children's IEP records and progress."
-                : mode === 'student' ? "Sign in to view your student profile." : 'Manage IEP plans, goals, and student progress.'}
-            </p>
+        <p className="login-story-footer">Learning together. Growing together.</p>
+      </aside>
+      <main className="login-main">
+        <a href="/" className="login-back"><ArrowLeft size={17}/> Back to Siddhi</a>
+        <div className="login-form-wrap">
+          <header className="login-heading">
+            <p className="login-kicker">Your workspace</p>
+            <h1>Welcome to Siddhi.</h1>
+            <p>Choose your role and sign in to continue.</p>
+          </header>
+          <div className="login-roles" role="group" aria-label="Login type" style={{'--role-index': options.findIndex(o=>o.id===mode)} as React.CSSProperties}>
+            <span className="login-role-indicator" aria-hidden="true"/>
+            {options.map(({id,label,icon: Icon})=><button key={id} type="button" aria-pressed={mode===id} onClick={()=>{setMode(id);setServerError(null);}} disabled={isSubmitting}><Icon size={21} strokeWidth={1.7}/><span>{label}</span></button>)}
           </div>
-          <div className="p-6">
-
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+          <p className="login-mode-description">{mode === 'guardian' ? "Access your children's IEP records and progress." : mode === 'student' ? "View your personal student profile." : "Manage learning plans, goals and student progress."}</p>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="login-form space-y-5">
             <Field
               label={mode === 'guardian' ? 'Email address' : mode === 'student' ? 'Admission number' : 'Faculty ID'}
               htmlFor="identifier"
@@ -120,38 +112,36 @@ export default function LoginPage() {
               error={errors.password?.message}
               required
             >
+              <div className="login-password">
               <Input
                 id="password"
-                type="password"
+                className="pr-12"
+                type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 placeholder="Your password"
                 error={!!errors.password}
                 {...register('password')}
               />
+              <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)}>{showPassword ? <EyeOff size={20}/> : <Eye size={20}/>}</button>
+              </div>
             </Field>
 
             {serverError && (
-              <p className="text-xs text-error-text bg-dusty-rose/20 rounded-lg px-3 py-2" role="alert">
+              <p className="login-error" role="alert">
                 {serverError}
               </p>
             )}
 
-            <Button type="submit" className="w-full" loading={isSubmitting}>
-              Sign in
+            <Button type="submit" className="w-full login-submit" size="lg" loading={isSubmitting}>
+              Sign in <ArrowRight size={18}/>
             </Button>
           </form>
 
-          <div className="mt-4 text-center">
-            <a
-              href="/forgot-password"
-              className="text-xs font-medium text-deep-blue hover:text-maroon underline"
-            >
-              Forgot password?
-            </a>
-          </div>
-          </div>
+          <div className="login-recovery"><a href="/forgot-password">Forgot password?</a></div>
+          <p className="login-help">Need access? Contact your school administrator.</p>
         </div>
-      </div>
+        <footer className="login-footer">Siddhi · Réussir Trust</footer>
+      </main>
     </div>
   );
 }

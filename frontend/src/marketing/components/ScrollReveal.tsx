@@ -1,78 +1,33 @@
 "use client";
-
 import { useEffect } from "react";
-
-const REVEAL_SELECTOR = [
-  "main > section:not(.product-hero)",
-  "main > section .card",
-  "main > section .workflow-step",
-  "main > section .section-heading",
-  "main > section .problem-callout",
-  "main > section .ngo-hero__copy",
-  "main > section .ngo-hero__art",
-  "main > section .ngo-hero__footnote",
-  "main > section .ngo-closing__inner",
-  "main > section .about-institute__logo-panel",
-  "main > section .gratitude-card",
-  "main > section .developer-card",
-  "main > section .about-placeholder__inner",
-  "main > section .policy-list li",
-].join(", ");
 
 export function ScrollReveal() {
   useEffect(() => {
     const root = document.querySelector(".landing-site");
-    if (!root) return;
-
-    const targets = Array.from(
-      root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!root || !("IntersectionObserver" in window) || preference.matches) return;
+    const animations = new Set<Animation>();
+    // Animate one layer at a time, not sections AND their children.
+    const targets = root.querySelectorAll<HTMLElement>(
+      "main > section:not(.product-hero) .section-heading, .about-section-heading, .ngo-hero__copy, .about-institute__copy, .workflow-step, .gratitude-card"
     );
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      targets.forEach((target) => target.classList.add("is-visible"));
-      return;
-    }
-
-    const siblingIndexes = new Map<Element, number>();
-
-    targets.forEach((target) => {
-      target.classList.add("scroll-reveal");
-
-      const parent = target.parentElement;
-      if (!parent) return;
-
-      const index = siblingIndexes.get(parent) ?? 0;
-      siblingIndexes.set(parent, index + 1);
-      target.style.setProperty(
-        "--reveal-delay",
-        `${Math.min(index, 4) * 75}ms`,
-      );
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const target = entry.target as HTMLElement;
-          target.classList.add("is-visible");
-          observer.unobserve(target);
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -48px 0px",
-      },
-    );
-
-    targets.forEach((target) => observer.observe(target));
-
-    return () => observer.disconnect();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (preference.matches) continue;
+        const animation = entry.target.animate(
+          [{ opacity: .55, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+          { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" }
+        );
+        animations.add(animation);
+        animation.onfinish = animation.oncancel = () => { animations.delete(animation); };
+      }
+    }, { threshold: .12 });
+    targets.forEach(el => { if (el.getBoundingClientRect().top >= window.innerHeight) observer.observe(el); });
+    const stop = () => { if (preference.matches) { observer.disconnect(); animations.forEach(a => a.cancel()); } };
+    preference.addEventListener("change", stop);
+    return () => { observer.disconnect(); animations.forEach(a => a.cancel()); preference.removeEventListener("change", stop); };
   }, []);
-
   return null;
 }
