@@ -120,3 +120,54 @@
  .landing-site .ngo-hero__art { animation-delay:45ms; }
 }
 @keyframes landing-page-enter { from { opacity:.65;transform:translateY(8px); } to { opacity:1;transform:none; } }
+
+/* Hover choreography. Individual transform properties compose with scroll reveals.
+   Informational cards retain their default cursor and do not pretend to be links. */
+.landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card) {
+  transition:translate 240ms var(--landing-ease),background-color 200ms ease,border-color 200ms ease,box-shadow 240ms ease;
+}
+.landing-site :is(.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow) {
+  transition:color 180ms ease,translate 220ms var(--landing-ease);
+}
+.landing-site .domain-list li { transition:background-color 180ms ease,border-color 180ms ease,translate 200ms var(--landing-ease),color 180ms ease; }
+.landing-site .workflow-step__number { transition:background-color 180ms ease,color 180ms ease,scale 220ms var(--landing-ease); }
+.landing-site .workflow-step__content { transition:translate 220ms var(--landing-ease); }
+.landing-site .workflow-step__connector { transition:opacity 200ms ease; }
+.landing-site .connected-record__tag { transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease; }
+.landing-site .policy-list li { transition:background-color 180ms ease; }
+.landing-site .policy-list strong { transition:translate 200ms var(--landing-ease); }
+.landing-site .ngo-siddhi__principles span { transition:background-color 180ms ease,color 180ms ease; }
+.landing-site :is(.hero-collaboration__image,.ngo-hero__logo,.about-institute__logo) { transition:scale 400ms var(--landing-ease); }
+.landing-site .hero-collaboration__orbit { transition:translate 340ms var(--landing-ease); }
+.landing-site .hero-collaboration__stage { transition:background-color 240ms ease; }
+.landing-site .about-institute__logo-panel { transition:border-color 240ms ease,box-shadow 240ms ease; }
+.landing-site .nav-brand-logo { transition:scale 200ms var(--landing-ease); }
+.landing-site .footer-links a,.landing-site .morph-links a,.landing-site .gratitude-card a,.landing-site .about-institute__visit { transition:color 180ms ease,background-color 180ms ease,text-decoration-color 180ms ease; }
+.landing-site .morph-links a svg:last-child { transition:translate 180ms var(--landing-ease); }
+@media(hover:hover) and (pointer:fine) {
+  .landing-site :is(.audience-card,.ngo-impact__card,.gratitude-card):hover { background-color:#ffffff0e; border-color:#ffffff48; }
+  .landing-site :is(.capability-card,.ngo-purpose__card):hover { background-color:#fffaf6; border-color:#b49aa5; box-shadow:0 10px 26px -18px #390a1a50; }
+  .landing-site .domain-list li:hover { background-color:#f1eaed; color:#390a1a; border-color:#b49aa5; }
+  .landing-site .workflow-step:hover .workflow-step__number { background-color:#ffe8db; color:#390a1a; }
+  .landing-site .workflow-step:hover .workflow-step__connector { opacity:1; }
+  .landing-site .connected-record:hover .connected-record__tag { background-color:#390a1a; color:#fffaf6; border-color:#390a1a; }
+  .landing-site .policy-list li:hover { background-color:#ffffff0a; }
+  .landing-site .ngo-siddhi__principles span:hover { background-color:#ffe8db; color:#390a1a; }
+  .landing-site .about-institute__logo-panel:hover { border-color:#b49aa5; box-shadow:0 8px 24px -18px #390a1a50; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card):hover { translate:0 -3px; }
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card):hover > :is(.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow) { translate:3px 0; }
+  .landing-site .domain-list li:hover { translate:0 -2px; }
+  .landing-site .workflow-step:hover .workflow-step__number { scale:1.06; }
+  .landing-site .workflow-step:hover .workflow-step__content,.landing-site .policy-list li:hover strong { translate:4px 0; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__image { scale:1.025; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__orbit--top { translate:0 -4px; }
+  .landing-site .hero-collaboration__stage:hover .hero-collaboration__orbit--bottom { translate:0 4px; }
+  .landing-site .ngo-hero__art:hover .ngo-hero__logo,.landing-site .about-institute__logo-panel:hover .about-institute__logo { scale:1.025; }
+  .landing-site .nav-brand:hover .nav-brand-logo { scale:1.04; }
+  .landing-site .morph-links a:hover svg:last-child { translate:2px -2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .landing-site :is(.audience-card,.capability-card,.ngo-impact__card,.ngo-purpose__card,.gratitude-card,.audience-card__number,.capability-card__number,.ngo-impact__index,.ngo-purpose__label,.gratitude-card__eyebrow,.domain-list li,.workflow-step__number,.workflow-step__content,.workflow-step__connector,.connected-record__tag,.policy-list li,.policy-list strong,.ngo-siddhi__principles span,.hero-collaboration__image,.hero-collaboration__orbit,.hero-collaboration__stage,.ngo-hero__logo,.about-institute__logo,.about-institute__logo-panel,.nav-brand-logo,.morph-links a svg) { transition:none!important; translate:none!important; scale:none!important; }
+}
