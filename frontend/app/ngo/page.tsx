@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { NGO_SITE_URL } from "../../src/marketing/config";
 import { Button } from "../../src/marketing/components/Button";
 import { Card } from "../../src/marketing/components/Card";
@@ -36,14 +37,15 @@ export default function NgoPage() {
               Réussir — French for “to succeed or triumph”.
             </span>
           </div>
-          <div className="ngo-hero__art" aria-hidden="true">
-            <div className="ngo-hero__art-ring ngo-hero__art-ring--outer" />
-            <div className="ngo-hero__art-ring ngo-hero__art-ring--inner" />
-            <div className="ngo-hero__art-core">
-              <span>R</span>
-              <small>RÉUSSIR TRUST</small>
-            </div>
-            <span className="ngo-hero__art-caption">LEARNING · INCLUSION · SKILLING</span>
+          <div className="ngo-hero__art">
+            <Image
+              src="/images/reussir-trust-official.png"
+              alt="Réussir Trust — Changing Lives"
+              width={360}
+              height={360}
+              priority
+              className="ngo-hero__logo"
+            />
           </div>
         </div>
         <div className="page-container ngo-hero__footnote">

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SIDDHI_PLATFORM_URL } from "../src/marketing/config";
-import { Badge } from "../src/marketing/components/Badge";
 import { Button } from "../src/marketing/components/Button";
 import { Card } from "../src/marketing/components/Card";
 import { EyebrowLabel } from "../src/marketing/components/EyebrowLabel";
 import { SectionHeading } from "../src/marketing/components/SectionHeading";
 import { LandingLayout } from "../src/marketing/LandingLayout";
-
 
 export const metadata: Metadata = {
   title: "Siddhi | IEP Tracking Platform",
@@ -17,19 +16,23 @@ export const metadata: Metadata = {
 const audiences = [
   {
     title: "Special and inclusive schools",
-    description: "Bring student plans, classroom support and reviews into one coordinated process.",
+    description:
+      "Bring student plans, classroom support and reviews into one coordinated process.",
   },
   {
     title: "Educators and specialists",
-    description: "Support special educators, therapists, psychologists and other school professionals.",
+    description:
+      "Support special educators, therapists, psychologists and other school professionals.",
   },
   {
     title: "Families and caregivers",
-    description: "Keep parent and guardian communication records connected to each child's plan.",
+    description:
+      "Keep parent and guardian communication records connected to each child's plan.",
   },
   {
     title: "Education organisations",
-    description: "Support resource rooms, early-intervention centres, NGOs and rehabilitation institutions.",
+    description:
+      "Support resource rooms, early-intervention centres, NGOs and rehabilitation institutions.",
   },
 ];
 
@@ -37,52 +40,62 @@ const capabilities = [
   {
     number: "01",
     title: "Student profiles",
-    description: "Keep student information, strengths, areas of need, learning style and assistive devices together.",
+    description:
+      "Keep student information, strengths, areas of need, learning style and assistive devices together.",
   },
   {
     number: "02",
     title: "Present Level of Performance",
-    description: "Record current performance and assessment methods across nine developmental and learning domains.",
+    description:
+      "Record current performance and assessment methods across nine developmental and learning domains.",
   },
   {
     number: "03",
     title: "IEP goals and objectives",
-    description: "Plan annual goals and short-term objectives around each student's individual needs.",
+    description:
+      "Plan annual goals and short-term objectives around each student's individual needs.",
   },
   {
     number: "04",
     title: "Progress monitoring",
-    description: "Follow goal progress by term with scoring, graphs and performance indicators.",
+    description:
+      "Follow goal progress by term with scoring, graphs and performance indicators.",
   },
   {
     number: "05",
     title: "Therapy and support",
-    description: "Record speech, occupational and physical therapy, behaviour support and counselling sessions.",
+    description:
+      "Record speech, occupational and physical therapy, behaviour support and counselling sessions.",
   },
   {
     number: "06",
     title: "Accommodations",
-    description: "Document classroom and examination adjustments, learning materials and assistive technology.",
+    description:
+      "Document classroom and examination adjustments, learning materials and assistive technology.",
   },
   {
     number: "07",
     title: "Family communication",
-    description: "Keep records of parent and guardian meetings, calls, feedback and engagement.",
+    description:
+      "Keep records of parent and guardian meetings, calls, feedback and engagement.",
   },
   {
     number: "08",
     title: "Assessments and attendance",
-    description: "Maintain assessment records and attendance information alongside the student's plan.",
+    description:
+      "Maintain assessment records and attendance information alongside the student's plan.",
   },
   {
     number: "09",
     title: "Reviews and approvals",
-    description: "Coordinate IEP reviews, review schedules and approvals from relevant team members.",
+    description:
+      "Coordinate IEP reviews, review schedules and approvals from relevant team members.",
   },
   {
     number: "10",
     title: "Reports",
-    description: "Prepare term-wise progress reports and export reports in Excel and PDF formats.",
+    description:
+      "Prepare term-wise progress reports and export reports in Excel and PDF formats.",
   },
 ];
 
@@ -102,22 +115,26 @@ const steps = [
   {
     number: "01",
     title: "Create a student profile",
-    description: "Bring key student information, strengths and areas of need into one profile.",
+    description:
+      "Bring key student information, strengths and areas of need into one profile.",
   },
   {
     number: "02",
     title: "Assess and set goals",
-    description: "Record present levels of performance, then define annual goals and short-term objectives.",
+    description:
+      "Record present levels of performance, then define annual goals and short-term objectives.",
   },
   {
     number: "03",
     title: "Track progress and therapy",
-    description: "Monitor progress by term and record therapy, accommodations and communication.",
+    description:
+      "Monitor progress by term and record therapy, accommodations and communication.",
   },
   {
     number: "04",
     title: "Review and report",
-    description: "Bring the team together for IEP reviews, approvals and progress reporting.",
+    description:
+      "Bring the team together for IEP reviews, approvals and progress reporting.",
   },
 ];
 
@@ -146,53 +163,83 @@ export default function HomePage() {
               <Button href={SIDDHI_PLATFORM_URL} variant="primary">
                 Sign in to Siddhi
               </Button>
-              <span className="product-hero__supporting">
-                Created with Réussir Trust
+            </div>
+            <div className="product-hero__collaboration">
+              <span>In collaboration with</span>
+              <a
+                href="https://atria.edu.in/about-us/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Atria Institute of Technology
+              </a>
+              <span
+                className="product-hero__collaboration-x"
+                aria-hidden="true"
+              >
+                ×
+              </span>
+              <a
+                href="https://reussirtrust.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Réussir Trust
+              </a>
+            </div>
+          </div>
+          <div
+            className="hero-visual hero-ecosystem hero-collaboration"
+            aria-label="Two people working together around a shared learning plan"
+          >
+            <div className="hero-visual__topline">
+              <span>SIDDHI / BUILT AROUND PEOPLE</span>
+              <span className="hero-ecosystem__top-note">
+                LEARN · SUPPORT · GROW
+              </span>
+            </div>
+
+            <div className="hero-collaboration__stage">
+              <div className="hero-collaboration__halo hero-collaboration__halo--one" />
+              <div className="hero-collaboration__halo hero-collaboration__halo--two" />
+              <Image
+                src="/images/iep-collaboration.webp"
+                alt=""
+                width={360}
+                height={360}
+                priority
+                className="hero-collaboration__image"
+              />
+              <span className="hero-collaboration__orbit hero-collaboration__orbit--top">
+                SHARED UNDERSTANDING
+              </span>
+              <span className="hero-collaboration__orbit hero-collaboration__orbit--bottom">
+                INDIVIDUAL PROGRESS
+              </span>
+            </div>
+
+            <div className="hero-collaboration__message">
+              <div>
+                <p className="hero-ecosystem__eyebrow">
+                  A TEAM AROUND EVERY LEARNER
+                </p>
+                <h2>Progress happens together.</h2>
+                <p>
+                  Bringing educators, specialists and families onto the same
+                  page.
+                </p>
+              </div>
+              <span className="hero-collaboration__mark" aria-hidden="true">
+                S
               </span>
             </div>
           </div>
-          <div className="hero-visual" aria-label="Illustrative preview of IEP tracking information">
-            <div className="hero-visual__topline">
-              <span>SIDDHI / IEP OVERVIEW</span>
-              <Badge surface="dark">Illustrative</Badge>
-            </div>
-            <div className="hero-visual__profile">
-              <div className="hero-visual__avatar" aria-hidden="true">S</div>
-              <div>
-                <p className="hero-visual__eyebrow">STUDENT PROFILE</p>
-                <p className="hero-visual__student">Sample student</p>
-                <p className="hero-visual__muted">Individual learning plan</p>
-              </div>
-            </div>
-            <div className="hero-visual__rule" />
-            <div className="hero-visual__summary">
-              <div>
-                <span className="hero-visual__eyebrow">IEP GOALS</span>
-                <strong>Annual goals</strong>
-              </div>
-              <div>
-                <span className="hero-visual__eyebrow">REVIEW</span>
-                <strong>Term review</strong>
-              </div>
-            </div>
-            <div className="hero-visual__progress">
-              <div className="hero-visual__progress-heading">
-                <span>Progress monitoring</span>
-                <span>Illustrative view</span>
-              </div>
-              <div className="hero-visual__progress-track"><span /></div>
-              <div className="hero-visual__progress-labels">
-                <span>Goal tracking</span>
-                <span>By term</span>
-              </div>
-            </div>
-            <p className="hero-visual__disclaimer">
-              Illustrative interface preview. Not a live student record.
-            </p>
-          </div>
         </div>
         <div className="product-hero__bottomline" aria-hidden="true">
-          <span>PLAN</span><span>SUPPORT</span><span>MONITOR</span><span>REVIEW</span>
+          <span>PLAN</span>
+          <span>SUPPORT</span>
+          <span>MONITOR</span>
+          <span>REVIEW</span>
         </div>
       </section>
 
@@ -207,10 +254,10 @@ export default function HomePage() {
           <div className="problem-section__copy">
             <p>
               Individualised support involves goals, assessments, progress
-              notes, therapy records, accommodations and regular reviews.
-              When these details sit across separate paper records and
-              spreadsheets, it becomes harder for the people supporting a
-              child to see the whole picture.
+              notes, therapy records, accommodations and regular reviews. When
+              these details sit across separate paper records and spreadsheets,
+              it becomes harder for the people supporting a child to see the
+              whole picture.
             </p>
             <p>
               Siddhi is designed to bring those parts of the IEP process
@@ -218,8 +265,12 @@ export default function HomePage() {
               in one role-aware system.
             </p>
             <div className="problem-callout">
-              <span className="problem-callout__mark" aria-hidden="true">“</span>
-              <p>One connected view of each child's goals, support and progress.</p>
+              <span className="problem-callout__mark" aria-hidden="true">
+                “
+              </span>
+              <p>
+                One connected view of each child's goals, support and progress.
+              </p>
             </div>
           </div>
         </div>
@@ -253,7 +304,11 @@ export default function HomePage() {
           />
           <div className="capability-grid">
             {capabilities.map((item) => (
-              <Card key={item.number} tone={Number(item.number) % 3 === 0 ? "peach" : "light"} className="capability-card">
+              <Card
+                key={item.number}
+                tone={Number(item.number) % 3 === 0 ? "peach" : "light"}
+                className="capability-card"
+              >
                 <span className="capability-card__number">{item.number}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
@@ -264,10 +319,15 @@ export default function HomePage() {
             <div className="domain-panel__intro">
               <EyebrowLabel>PRESENT LEVEL OF PERFORMANCE</EyebrowLabel>
               <h3>Nine domains. A fuller picture.</h3>
-              <p>Record current performance and assessment methods across these areas.</p>
+              <p>
+                Record current performance and assessment methods across these
+                areas.
+              </p>
             </div>
             <ul className="domain-list">
-              {domains.map((domain) => <li key={domain}>{domain}</li>)}
+              {domains.map((domain) => (
+                <li key={domain}>{domain}</li>
+              ))}
             </ul>
           </div>
         </div>
@@ -288,71 +348,63 @@ export default function HomePage() {
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </div>
-                {index < steps.length - 1 ? <span className="workflow-step__connector" aria-hidden="true" /> : null}
+                {index < steps.length - 1 ? (
+                  <span
+                    className="workflow-step__connector"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section section--light preview-section">
-        <div className="page-container">
-          <SectionHeading
-            eyebrow="A CLOSER LOOK"
-            title="Information that belongs together."
-            description="These illustrative mock-ups show the kinds of records Siddhi is designed to organise. They are not live platform data."
-          />
-          <div className="preview-grid">
-            <Card tone="light" className="preview-card">
-              <div className="preview-card__header">
-                <span>STUDENT PROFILE</span>
-                <Badge surface="light">Illustrative</Badge>
+      <section className="section section--light connected-records-section">
+        <div className="page-container connected-records-layout">
+          <div className="connected-records-intro">
+            <EyebrowLabel>A CONNECTED RECORD</EyebrowLabel>
+            <h2>The details of support, held together.</h2>
+            <p>
+              An individual learning plan brings together many small but
+              important pieces of information. Siddhi keeps those pieces
+              connected across planning, day-to-day support and review.
+            </p>
+          </div>
+          <div className="connected-records-list">
+            <article className="connected-record">
+              <span className="connected-record__number">01</span>
+              <div>
+                <span className="connected-record__eyebrow">UNDERSTAND</span>
+                <h3>Learner context</h3>
+                <p>
+                  Strengths, present levels, learning needs and assistive
+                  devices.
+                </p>
               </div>
-              <div className="preview-profile">
-                <div className="preview-profile__avatar" aria-hidden="true">S</div>
-                <div>
-                  <strong>Sample student</strong>
-                  <span>Student information</span>
-                </div>
+              <span className="connected-record__tag">PROFILE</span>
+            </article>
+            <article className="connected-record">
+              <span className="connected-record__number">02</span>
+              <div>
+                <span className="connected-record__eyebrow">COORDINATE</span>
+                <h3>Support in practice</h3>
+                <p>
+                  Goals, therapy sessions, accommodations and family
+                  communication.
+                </p>
               </div>
-              <div className="preview-detail-row"><span>Strengths</span><strong>Profile notes</strong></div>
-              <div className="preview-detail-row"><span>Areas of need</span><strong>Assessment records</strong></div>
-              <div className="preview-detail-row"><span>Assistive devices</span><strong>Support information</strong></div>
-              <p className="preview-card__note">Illustrative layout · No real student data</p>
-            </Card>
-            <Card tone="peach" className="preview-card">
-              <div className="preview-card__header">
-                <span>GOALS & PROGRESS</span>
-                <Badge surface="light">Illustrative</Badge>
+              <span className="connected-record__tag">SUPPORT</span>
+            </article>
+            <article className="connected-record">
+              <span className="connected-record__number">03</span>
+              <div>
+                <span className="connected-record__eyebrow">REFLECT</span>
+                <h3>Progress and review</h3>
+                <p>Assessments, progress notes, team reviews and next steps.</p>
               </div>
-              <div className="preview-goal">
-                <span className="preview-goal__label">ANNUAL GOAL</span>
-                <strong>Individual learning objective</strong>
-                <p>Short-term objectives linked to a student's present level of performance.</p>
-              </div>
-              <div className="preview-detail-row"><span>Progress period</span><strong>Term-wise</strong></div>
-              <div className="preview-detail-row"><span>Monitoring</span><strong>Recorded progress</strong></div>
-              <p className="preview-card__note">Illustrative layout · Not a performance claim</p>
-            </Card>
-            <Card tone="light" className="preview-card">
-              <div className="preview-card__header">
-                <span>SUPPORT & REVIEW</span>
-                <Badge surface="light">Illustrative</Badge>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">T</span>
-                <div><strong>Therapy session</strong><span>Session record</span></div>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">A</span>
-                <div><strong>Accommodation</strong><span>Support adjustment</span></div>
-              </div>
-              <div className="preview-review-row">
-                <span className="preview-review-icon" aria-hidden="true">R</span>
-                <div><strong>IEP review</strong><span>Review and approval record</span></div>
-              </div>
-              <p className="preview-card__note">Illustrative layout · No real records</p>
-            </Card>
+              <span className="connected-record__tag">REVIEW</span>
+            </article>
           </div>
         </div>
       </section>
@@ -374,7 +426,9 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="policy-note">Alignment is not a claim of certification or government endorsement.</p>
+          <p className="policy-note">
+            Alignment is not a claim of certification or government endorsement.
+          </p>
         </div>
       </section>
 
